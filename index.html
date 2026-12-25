@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Tebak Huruf TK — Versi Mobile</title>
-  <meta name="description" content="Game edukasi membaca versi mobile untuk anak TK. Tebak huruf Benar atau Salah dengan suara Bahasa Indonesia, bisa dimainkan offline di HP Android dan iOS." />
+  <title>Calistung TK — Tebak Huruf, Menulis & Berhitung Bersuara</title>
+  <meta name="description" content="Game edukasi Calistung (Membaca, Menulis, Berhitung) versi mobile untuk anak TK lengkap dengan suara Bahasa Indonesia, kuis Benar/Salah, dan papan menebalkan huruf & angka." />
   <meta name="theme-color" content="#FFF6E3" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Tebak Huruf" />
+  <meta name="apple-mobile-web-app-title" content="Calistung TK" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
@@ -33,9 +33,9 @@
   <div class="mobile-shell" id="app-shell">
     <!-- Top Status Header -->
     <header class="mobile-header">
-      <button id="btn-home" class="brand-chip" type="button" aria-label="Beranda Tebak Huruf TK">
+      <button id="btn-home" class="brand-chip" type="button" aria-label="Beranda Calistung TK">
         <span class="brand-emoji" aria-hidden="true">🦉</span>
-        <span class="brand-name">Tebak Huruf TK</span>
+        <span class="brand-name">Calistung TK</span>
       </button>
 
       <div class="header-actions">
@@ -51,7 +51,7 @@
       </div>
     </header>
 
-    <!-- Main Scrollable/Fit Viewport -->
+    <!-- Main Viewport -->
     <main class="mobile-main">
       <!-- SCREEN 1: HOME -->
       <section id="screen-home" class="screen screen-active" aria-labelledby="home-title">
@@ -80,8 +80,8 @@
             </svg>
           </div>
 
-          <h1 id="home-title" class="hero-title">Ayo Belajar Membaca!</h1>
-          <p class="hero-desc">Dengar suara Bubu, lalu ketuk atau geser kartu ke <strong>Benar</strong> atau <strong>Salah</strong>!</p>
+          <h1 id="home-title" class="hero-title">Ayo Belajar Calistung!</h1>
+          <p class="hero-desc">Belajar <strong>Membaca</strong>, <strong>Menulis</strong>, dan <strong>Berhitung</strong> seru bersama Bubu!</p>
 
           <button id="btn-quick-start" class="btn-cta-main" type="button">
             <span aria-hidden="true">▶️</span>
@@ -101,51 +101,124 @@
           <p id="audio-status" class="audio-status hidden" role="status"></p>
         </div>
 
-        <h2 class="section-heading">Pilih Level Bermain</h2>
-        <div class="level-list" role="list">
-          <button class="level-item" data-mode="letters" type="button" role="listitem">
-            <div class="level-icon icon-amber" aria-hidden="true">A</div>
-            <div class="level-info">
-              <div class="level-meta">Level 1</div>
-              <div class="level-name">Tebak Huruf A–Z</div>
-              <div class="level-sub">Cocokkan suara dengan hurufnya</div>
-            </div>
-            <span class="level-arrow" aria-hidden="true">›</span>
-          </button>
+        <!-- Category Filter Chips -->
+        <div class="cat-tabs" role="tablist" aria-label="Kategori Calistung">
+          <button class="cat-chip active" data-cat="all" type="button" role="tab" aria-selected="true">✨ Semua</button>
+          <button class="cat-chip" data-cat="baca" type="button" role="tab" aria-selected="false">📖 Baca</button>
+          <button class="cat-chip" data-cat="hitung" type="button" role="tab" aria-selected="false">🔢 Hitung</button>
+          <button class="cat-chip" data-cat="tulis" type="button" role="tab" aria-selected="false">✏️ Tulis</button>
+        </div>
 
-          <button class="level-item" data-mode="words" type="button" role="listitem">
-            <div class="level-icon icon-green" aria-hidden="true">🍎</div>
-            <div class="level-info">
-              <div class="level-meta">Level 2</div>
-              <div class="level-name">Huruf Awal Kata</div>
-              <div class="level-sub">Tebak huruf awal gambar & kata</div>
-            </div>
-            <span class="level-arrow" aria-hidden="true">›</span>
-          </button>
+        <!-- BACA GROUP -->
+        <div class="level-group" data-group="baca">
+          <h2 class="section-heading">📖 Membaca (Level 1–4)</h2>
+          <div class="level-list" role="list">
+            <button class="level-item" data-mode="letters" type="button" role="listitem">
+              <div class="level-icon icon-amber" aria-hidden="true">A</div>
+              <div class="level-info">
+                <div class="level-meta">Level 1 · Baca</div>
+                <div class="level-name">Tebak Huruf A–Z</div>
+                <div class="level-sub">Cocokkan suara dengan hurufnya</div>
+              </div>
+              <span class="level-arrow" aria-hidden="true">›</span>
+            </button>
 
-          <button class="level-item" data-mode="syllables" type="button" role="listitem">
-            <div class="level-icon icon-blue" aria-hidden="true">BA</div>
-            <div class="level-info">
-              <div class="level-meta">Level 3</div>
-              <div class="level-name">Tebak Suku Kata</div>
-              <div class="level-sub">Latihan membaca ba, bi, bu, ma, mi</div>
-            </div>
-            <span class="level-arrow" aria-hidden="true">›</span>
-          </button>
+            <button class="level-item" data-mode="words" type="button" role="listitem">
+              <div class="level-icon icon-green" aria-hidden="true">🍎</div>
+              <div class="level-info">
+                <div class="level-meta">Level 2 · Baca</div>
+                <div class="level-name">Huruf Awal Kata</div>
+                <div class="level-sub">Tebak huruf awal gambar & kata</div>
+              </div>
+              <span class="level-arrow" aria-hidden="true">›</span>
+            </button>
 
-          <button class="level-item" id="btn-open-learn" type="button" role="listitem">
-            <div class="level-icon icon-warm" aria-hidden="true">🔊</div>
-            <div class="level-info">
-              <div class="level-meta">Latihan Bebas</div>
-              <div class="level-name">Papan Suara A–Z</div>
-              <div class="level-sub">Sentuh huruf untuk dengar suaranya</div>
-            </div>
-            <span class="level-arrow" aria-hidden="true">›</span>
-          </button>
+            <button class="level-item" data-mode="syllables" type="button" role="listitem">
+              <div class="level-icon icon-blue" aria-hidden="true">BA</div>
+              <div class="level-info">
+                <div class="level-meta">Level 3 · Baca</div>
+                <div class="level-name">Tebak Suku Kata</div>
+                <div class="level-sub">Latihan membaca ba, bi, bu, ma, mi</div>
+              </div>
+              <span class="level-arrow" aria-hidden="true">›</span>
+            </button>
+
+            <button class="level-item" data-mode="readwords" type="button" role="listitem">
+              <div class="level-icon icon-rose" aria-hidden="true">⚽</div>
+              <div class="level-info">
+                <div class="level-meta meta-new">Level 4 · Baru!</div>
+                <div class="level-name">Baca Kata Utuh</div>
+                <div class="level-sub">Cocokkan gambar dengan kata (BO-LA)</div>
+              </div>
+              <span class="level-arrow" aria-hidden="true">›</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- HITUNG GROUP -->
+        <div class="level-group" data-group="hitung">
+          <h2 class="section-heading">🔢 Berhitung (Level 5–7)</h2>
+          <div class="level-list" role="list">
+            <button class="level-item" data-mode="numbers" type="button" role="listitem">
+              <div class="level-icon icon-blue" aria-hidden="true">12</div>
+              <div class="level-info">
+                <div class="level-meta meta-new">Level 5 · Hitung</div>
+                <div class="level-name">Kenal Angka 1–20</div>
+                <div class="level-sub">Tebak suara & bentuk angka</div>
+              </div>
+              <span class="level-arrow" aria-hidden="true">›</span>
+            </button>
+
+            <button class="level-item" data-mode="counting" type="button" role="listitem">
+              <div class="level-icon icon-green" aria-hidden="true">⭐</div>
+              <div class="level-info">
+                <div class="level-meta meta-new">Level 6 · Hitung</div>
+                <div class="level-name">Hitung Gambar (1–10)</div>
+                <div class="level-sub">Hitung jumlah buah & benda di kartu</div>
+              </div>
+              <span class="level-arrow" aria-hidden="true">›</span>
+            </button>
+
+            <button class="level-item" data-mode="math" type="button" role="listitem">
+              <div class="level-icon icon-amber" aria-hidden="true">+−</div>
+              <div class="level-info">
+                <div class="level-meta meta-new">Level 7 · Hitung</div>
+                <div class="level-name">Tambah & Kurang TK</div>
+                <div class="level-sub">Penjumlahan & pengurangan seru 1–10</div>
+              </div>
+              <span class="level-arrow" aria-hidden="true">›</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TULIS & LATIHAN GROUP -->
+        <div class="level-group" data-group="tulis">
+          <h2 class="section-heading">✏️ Menulis & Papan Suara</h2>
+          <div class="level-list" role="list">
+            <button class="level-item" id="btn-open-write" type="button" role="listitem">
+              <div class="level-icon icon-teal" aria-hidden="true">✏️</div>
+              <div class="level-info">
+                <div class="level-meta meta-new">Level 8 · Tulis</div>
+                <div class="level-name">Latihan Menulis A–Z & 1–10</div>
+                <div class="level-sub">Tebalkan huruf & angka dengan jari</div>
+              </div>
+              <span class="level-arrow" aria-hidden="true">›</span>
+            </button>
+
+            <button class="level-item" id="btn-open-learn" type="button" role="listitem">
+              <div class="level-icon icon-warm" aria-hidden="true">🔊</div>
+              <div class="level-info">
+                <div class="level-meta">Latihan Bebas</div>
+                <div class="level-name">Papan Suara A–Z & 1–20</div>
+                <div class="level-sub">Sentuh huruf atau angka untuk dengar suara</div>
+              </div>
+              <span class="level-arrow" aria-hidden="true">›</span>
+            </button>
+          </div>
         </div>
       </section>
 
-      <!-- SCREEN 2: ZERO-SCROLL MOBILE GAMEPLAY -->
+      <!-- SCREEN 2: ZERO-SCROLL MOBILE QUIZ GAMEPLAY -->
       <section id="screen-game" class="screen screen-game-fit" aria-live="polite">
         <!-- Compact HUD -->
         <div class="hud-row">
@@ -187,7 +260,7 @@
                 <span aria-hidden="true">🔊</span>
                 <span>Ulangi Suara</span>
               </button>
-              <button id="btn-audio-only" class="btn-audio-pill" type="button" aria-pressed="false" title="Sembunyikan petunjuk huruf di teks soal">
+              <button id="btn-audio-only" class="btn-audio-pill" type="button" aria-pressed="false" title="Sembunyikan petunjuk di teks soal">
                 <span aria-hidden="true">🎧</span>
                 <span>Suara Saja</span>
               </button>
@@ -201,21 +274,29 @@
             <span class="swipe-stamp stamp-benar" id="stamp-benar" aria-hidden="true">✓ BENAR</span>
             <span class="swipe-stamp stamp-salah" id="stamp-salah" aria-hidden="true">✕ SALAH</span>
 
+            <!-- Level 2 & 4 Picture Badge -->
             <div class="word-chip hidden" id="word-visual">
               <span class="word-emoji" id="word-emoji" aria-hidden="true">🍎</span>
               <span class="word-caption" id="word-caption">Apel</span>
             </div>
 
+            <!-- Level 6 Counting Objects Grid / Level 7 Visual Math Helpers -->
+            <div class="visual-objects hidden" id="visual-objects" aria-hidden="true"></div>
+
+            <!-- Main Letter / Word / Number / Equation Display -->
             <button id="stimulus-tile" class="letter-display" type="button" aria-label="Dengarkan suara">
               <span id="stimulus-main" class="letter-main">A</span>
               <span id="stimulus-sub" class="letter-sub">a</span>
             </button>
+
+            <!-- Helper Caption (syllable breakdown or counting dots) -->
+            <div class="stimulus-helper hidden" id="stimulus-helper"></div>
           </div>
 
           <p class="swipe-hint" id="swipe-hint">← Geser kiri: Salah · Geser kanan: Benar →</p>
         </div>
 
-        <!-- Bottom Thumb Zone: Swaps cleanly between Answer Buttons and Feedback+Next -->
+        <!-- Bottom Thumb Zone -->
         <div class="thumb-zone">
           <div class="answer-grid" id="answer-actions">
             <button id="btn-false" class="btn-thumb btn-salah" type="button">
@@ -269,11 +350,14 @@
         </div>
       </section>
 
-      <!-- SCREEN 4: PAPAN SUARA A-Z -->
+      <!-- SCREEN 4: PAPAN SUARA A-Z & ANGKA 1-20 -->
       <section id="screen-learn" class="screen" aria-labelledby="learn-title">
         <div class="learn-top">
-          <h2 id="learn-title" class="section-heading m-0">Papan Suara A–Z</h2>
-          <span class="learn-badge">Sentuh hurufnya 🔊</span>
+          <h2 id="learn-title" class="section-heading m-0">Papan Suara</h2>
+          <div class="seg-toggle" role="tablist" aria-label="Pilih huruf atau angka">
+            <button id="btn-learn-letters" class="seg-btn active" type="button" role="tab" aria-selected="true">Huruf A–Z</button>
+            <button id="btn-learn-numbers" class="seg-btn" type="button" role="tab" aria-selected="false">Angka 1–20</button>
+          </div>
         </div>
 
         <div class="spotlight-card">
@@ -285,14 +369,54 @@
             </div>
             <div class="spotlight-phonetic" id="spotlight-phonetic">Dibaca "a" · A untuk Apel</div>
           </div>
-          <button id="btn-spotlight-speak" class="btn-speak-circle" type="button" aria-label="Ucapkan huruf ini">🔊</button>
+          <button id="btn-spotlight-speak" class="btn-speak-circle" type="button" aria-label="Ucapkan">🔊</button>
         </div>
 
-        <div class="alpha-grid" id="alphabet-grid" role="list" aria-label="Huruf A sampai Z"></div>
+        <div class="alpha-grid" id="alphabet-grid" role="list" aria-label="Daftar huruf atau angka"></div>
+      </section>
+
+      <!-- SCREEN 5: LEVEL 8 — PAPAN MENULIS / TRACING -->
+      <section id="screen-write" class="screen screen-write-fit" aria-labelledby="write-title">
+        <div class="write-top">
+          <button id="btn-write-back" class="hud-back" type="button" aria-label="Kembali ke beranda">←</button>
+          <div class="seg-toggle" role="tablist" aria-label="Mode menulis">
+            <button class="seg-btn active" data-write-set="upper" type="button">ABC</button>
+            <button class="seg-btn" data-write-set="lower" type="button">abc</button>
+            <button class="seg-btn" data-write-set="numbers" type="button">123</button>
+          </div>
+          <button id="btn-write-speak" class="btn-speak-circle-sm" type="button" aria-label="Dengarkan suara">🔊</button>
+        </div>
+
+        <div class="write-info-bar">
+          <span id="write-title" class="write-prompt">Tebalkan huruf <strong>A</strong> (Apel 🍎)</span>
+          <span id="write-counter" class="write-counter">1 / 26</span>
+        </div>
+
+        <div class="canvas-frame" id="canvas-frame">
+          <canvas id="write-canvas" class="write-canvas" aria-label="Area menulis huruf dan angka"></canvas>
+          <div id="write-toast" class="write-toast hidden" role="status">🎉 Bagus sekali!</div>
+        </div>
+
+        <!-- Crayon Colors + Actions -->
+        <div class="write-controls">
+          <div class="crayon-row" role="group" aria-label="Pilih warna krayon">
+            <button class="crayon-dot active" data-color="#E87A35" style="background:#E87A35" type="button" aria-label="Warna Oranye"></button>
+            <button class="crayon-dot" data-color="#2E86DE" style="background:#2E86DE" type="button" aria-label="Warna Biru"></button>
+            <button class="crayon-dot" data-color="#26A65B" style="background:#26A65B" type="button" aria-label="Warna Hijau"></button>
+            <button class="crayon-dot" data-color="#E84393" style="background:#E84393" type="button" aria-label="Warna Merah Muda"></button>
+          </div>
+
+          <div class="write-action-row">
+            <button id="btn-write-prev" class="btn-write-nav" type="button" aria-label="Sebelumnya">←</button>
+            <button id="btn-write-clear" class="btn-write-soft" type="button">🗑️ Hapus</button>
+            <button id="btn-write-check" class="btn-write-done" type="button">⭐ Selesai!</button>
+            <button id="btn-write-next" class="btn-write-nav" type="button" aria-label="Berikutnya">→</button>
+          </div>
+        </div>
       </section>
     </main>
 
-    <!-- Native-Style Bottom Tab Navigation (hidden during active quiz) -->
+    <!-- Native-Style Bottom Tab Navigation (4 Calistung Tabs) -->
     <nav class="bottom-nav" id="bottom-nav" aria-label="Navigasi utama">
       <button class="nav-tab active" data-tab="home" type="button">
         <span class="nav-icon" aria-hidden="true">🏠</span>
@@ -302,9 +426,13 @@
         <span class="nav-icon" aria-hidden="true">🎮</span>
         <span class="nav-label">Main</span>
       </button>
+      <button class="nav-tab" data-tab="write" type="button">
+        <span class="nav-icon" aria-hidden="true">✏️</span>
+        <span class="nav-label">Menulis</span>
+      </button>
       <button class="nav-tab" data-tab="learn" type="button">
         <span class="nav-icon" aria-hidden="true">🔊</span>
-        <span class="nav-label">Papan A–Z</span>
+        <span class="nav-label">Suara</span>
       </button>
     </nav>
   </div>

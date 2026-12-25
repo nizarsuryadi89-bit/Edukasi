@@ -1,7 +1,7 @@
 /* =========================================================
-   Tebak Huruf TK — Mobile-First PWA Logic
-   Swipe gestures, haptic feedback, iOS/Android audio unlock,
-   Indonesian Web Speech API + Web Audio API SFX + PWA SW.
+   Calistung TK — Mobile-First PWA Logic
+   Membaca (Level 1-4), Berhitung (Level 5-7), Menulis (Level 8),
+   Papan Suara A-Z & 1-20, Indonesian Web Speech + Web Audio SFX.
    ========================================================= */
 
 (() => {
@@ -37,31 +37,26 @@
   ];
 
   const WORD_ITEMS = [
-    { letter: 'A', word: 'Apel', emoji: '🍎' },
-    { letter: 'B', word: 'Bola', emoji: '⚽' },
-    { letter: 'B', word: 'Balon', emoji: '🎈' },
-    { letter: 'B', word: 'Bebek', emoji: '🦆' },
-    { letter: 'C', word: 'Ceri', emoji: '🍒' },
-    { letter: 'D', word: 'Domba', emoji: '🐑' },
-    { letter: 'G', word: 'Gajah', emoji: '🐘' },
-    { letter: 'H', word: 'Harimau', emoji: '🐯' },
-    { letter: 'I', word: 'Ikan', emoji: '🐟' },
-    { letter: 'J', word: 'Jeruk', emoji: '🍊' },
-    { letter: 'K', word: 'Kucing', emoji: '🐱' },
-    { letter: 'K', word: 'Kura-kura', emoji: '🐢' },
-    { letter: 'L', word: 'Lebah', emoji: '🐝' },
-    { letter: 'M', word: 'Mobil', emoji: '🚗' },
-    { letter: 'M', word: 'Matahari', emoji: '🌞' },
-    { letter: 'N', word: 'Nanas', emoji: '🍍' },
-    { letter: 'P', word: 'Pisang', emoji: '🍌' },
-    { letter: 'P', word: 'Payung', emoji: '☂️' },
-    { letter: 'R', word: 'Rumah', emoji: '🏠' },
-    { letter: 'S', word: 'Sapi', emoji: '🐄' },
-    { letter: 'S', word: 'Stroberi', emoji: '🍓' },
-    { letter: 'T', word: 'Topi', emoji: '🎩' },
-    { letter: 'U', word: 'Ular', emoji: '🐍' },
-    { letter: 'W', word: 'Wortel', emoji: '🥕' },
-    { letter: 'Z', word: 'Zebra', emoji: '🦓' }
+    { letter: 'A', word: 'Apel', syllables: 'A · pel', emoji: '🍎', decoys: ['Bola', 'Atap', 'Ikan'] },
+    { letter: 'B', word: 'Bola', syllables: 'Bo · la', emoji: '⚽', decoys: ['Balon', 'Baju', 'Roda'] },
+    { letter: 'B', word: 'Balon', syllables: 'Ba · lon', emoji: '🎈', decoys: ['Bola', 'Bebek', 'Topi'] },
+    { letter: 'B', word: 'Bebek', syllables: 'Be · bek', emoji: '🦆', decoys: ['Bola', 'Ikan', 'Sapi'] },
+    { letter: 'C', word: 'Ceri', syllables: 'Ce · ri', emoji: '🍒', decoys: ['Jeruk', 'Apel', 'Sapi'] },
+    { letter: 'D', word: 'Domba', syllables: 'Dom · ba', emoji: '🐑', decoys: ['Sapi', 'Gajah', 'Bola'] },
+    { letter: 'G', word: 'Gajah', syllables: 'Ga · jah', emoji: '🐘', decoys: ['Sapi', 'Domba', 'Rumah'] },
+    { letter: 'I', word: 'Ikan', syllables: 'I · kan', emoji: '🐟', decoys: ['Apel', 'Ular', 'Bebek'] },
+    { letter: 'J', word: 'Jeruk', syllables: 'Je · ruk', emoji: '🍊', decoys: ['Apel', 'Ceri', 'Nanas'] },
+    { letter: 'K', word: 'Kucing', syllables: 'Ku · cing', emoji: '🐱', decoys: ['Sapi', 'Gajah', 'Bebek'] },
+    { letter: 'L', word: 'Lebah', syllables: 'Le · bah', emoji: '🐝', decoys: ['Rumah', 'Ikan', 'Ular'] },
+    { letter: 'M', word: 'Mobil', syllables: 'Mo · bil', emoji: '🚗', decoys: ['Bola', 'Rumah', 'Topi'] },
+    { letter: 'N', word: 'Nanas', syllables: 'Na · nas', emoji: '🍍', decoys: ['Apel', 'Pisang', 'Jeruk'] },
+    { letter: 'P', word: 'Pisang', syllables: 'Pi · sang', emoji: '🍌', decoys: ['Apel', 'Nanas', 'Payung'] },
+    { letter: 'P', word: 'Payung', syllables: 'Pa · yung', emoji: '☂️', decoys: ['Pisang', 'Topi', 'Balon'] },
+    { letter: 'R', word: 'Rumah', syllables: 'Ru · mah', emoji: '🏠', decoys: ['Mobil', 'Bola', 'Topi'] },
+    { letter: 'S', word: 'Sapi', syllables: 'Sa · pi', emoji: '🐄', decoys: ['Domba', 'Kucing', 'Bola'] },
+    { letter: 'T', word: 'Topi', syllables: 'To · pi', emoji: '🎩', decoys: ['Bola', 'Sapi', 'Payung'] },
+    { letter: 'U', word: 'Ular', syllables: 'U · lar', emoji: '🐍', decoys: ['Ikan', 'Lebah', 'Gajah'] },
+    { letter: 'W', word: 'Wortel', syllables: 'Wor · tel', emoji: '🥕', decoys: ['Apel', 'Pisang', 'Nanas'] }
   ];
 
   const SYLLABLES = [
@@ -86,16 +81,57 @@
     { text: 'TI', read: 'ti', spell: 'te i', decoys: ['TA', 'DI', 'SI', 'KI'] }
   ];
 
+  const NUMBERS_ID = [
+    { num: 1, name: 'Satu', emoji: '⭐' },
+    { num: 2, name: 'Dua', emoji: '🍎' },
+    { num: 3, name: 'Tiga', emoji: '🎈' },
+    { num: 4, name: 'Empat', emoji: '🦆' },
+    { num: 5, name: 'Lima', emoji: '🌸' },
+    { num: 6, name: 'Enam', emoji: '🍓' },
+    { num: 7, name: 'Tujuh', emoji: '🐟' },
+    { num: 8, name: 'Delapan', emoji: '🍊' },
+    { num: 9, name: 'Sembilan', emoji: '🦋' },
+    { num: 10, name: 'Sepuluh', emoji: '⚽' },
+    { num: 11, name: 'Sebelas', emoji: '🌟' },
+    { num: 12, name: 'Dua Belas', emoji: '🍒' },
+    { num: 13, name: 'Tiga Belas', emoji: '🍌' },
+    { num: 14, name: 'Empat Belas', emoji: '🥕' },
+    { num: 15, name: 'Lima Belas', emoji: '🎈' },
+    { num: 16, name: 'Enam Belas', emoji: '🍎' },
+    { num: 17, name: 'Tujuh Belas', emoji: '⭐' },
+    { num: 18, name: 'Delapan Belas', emoji: '🐝' },
+    { num: 19, name: 'Sembilan Belas', emoji: '🌸' },
+    { num: 20, name: 'Dua Puluh', emoji: '🎉' }
+  ];
+
+  const COUNT_THEMES = [
+    { name: 'Apel', emoji: '🍎' },
+    { name: 'Bintang', emoji: '⭐' },
+    { name: 'Bola', emoji: '⚽' },
+    { name: 'Balon', emoji: '🎈' },
+    { name: 'Bebek', emoji: '🦆' },
+    { name: 'Ikan', emoji: '🐟' },
+    { name: 'Bunga', emoji: '🌸' },
+    { name: 'Stroberi', emoji: '🍓' },
+    { name: 'Jeruk', emoji: '🍊' },
+    { name: 'Kupu-kupu', emoji: '🦋' }
+  ];
+
   const PRAISE = ['Hebat sekali!', 'Pintar!', 'Keren banget!', 'Wah, betul!', 'Bagus sekali!'];
   const ROUND_LENGTH = 10;
 
   const state = {
     screen: 'home',
-    mode: 'letters',
+    mode: 'letters', // letters | words | syllables | readwords | numbers | counting | math
     caseMode: 'both',
     voiceEnabled: true,
     sfxEnabled: true,
     audioOnly: false,
+    learnTab: 'letters', // letters | numbers
+    writeSet: 'upper', // upper | lower | numbers
+    writeIndex: 0,
+    writeColor: '#E87A35',
+    writeStrokePoints: 0,
     questions: [],
     currentIndex: 0,
     score: 0,
@@ -114,10 +150,13 @@
       home: $('screen-home'),
       game: $('screen-game'),
       result: $('screen-result'),
-      learn: $('screen-learn')
+      learn: $('screen-learn'),
+      write: $('screen-write')
     },
     bottomNav: $('bottom-nav'),
     navTabs: document.querySelectorAll('.nav-tab'),
+    catChips: document.querySelectorAll('.cat-chip'),
+    levelGroups: document.querySelectorAll('.level-group'),
     btnHome: $('btn-home'),
     btnCaseToggle: $('btn-case-toggle'),
     caseLabel: $('case-label'),
@@ -128,6 +167,7 @@
     audioStatus: $('audio-status'),
     btnInstallPwa: $('btn-install-pwa'),
     btnOpenLearn: $('btn-open-learn'),
+    btnOpenWrite: $('btn-open-write'),
     modeButtons: document.querySelectorAll('.level-item[data-mode]'),
 
     btnBackMenu: $('btn-back-menu'),
@@ -146,9 +186,11 @@
     wordVisual: $('word-visual'),
     wordEmoji: $('word-emoji'),
     wordCaption: $('word-caption'),
+    visualObjects: $('visual-objects'),
     stimulusTile: $('stimulus-tile'),
     stimulusMain: $('stimulus-main'),
     stimulusSub: $('stimulus-sub'),
+    stimulusHelper: $('stimulus-helper'),
     answerActions: $('answer-actions'),
     feedbackSheet: $('feedback-sheet'),
     feedbackIcon: $('feedback-icon'),
@@ -166,23 +208,38 @@
     btnPlayAgain: $('btn-play-again'),
     btnChooseMode: $('btn-choose-mode'),
 
+    btnLearnLetters: $('btn-learn-letters'),
+    btnLearnNumbers: $('btn-learn-numbers'),
     spotlightLetter: $('spotlight-letter'),
     spotlightEmoji: $('spotlight-emoji'),
     spotlightWord: $('spotlight-word'),
     spotlightPhonetic: $('spotlight-phonetic'),
     btnSpotlightSpeak: $('btn-spotlight-speak'),
     alphabetGrid: $('alphabet-grid'),
+
+    btnWriteBack: $('btn-write-back'),
+    writeSetButtons: document.querySelectorAll('[data-write-set]'),
+    btnWriteSpeak: $('btn-write-speak'),
+    writeTitle: $('write-title'),
+    writeCounter: $('write-counter'),
+    canvasFrame: $('canvas-frame'),
+    writeCanvas: $('write-canvas'),
+    writeToast: $('write-toast'),
+    crayonDots: document.querySelectorAll('.crayon-dot'),
+    btnWritePrev: $('btn-write-prev'),
+    btnWriteNext: $('btn-write-next'),
+    btnWriteClear: $('btn-write-clear'),
+    btnWriteCheck: $('btn-write-check'),
+
     confettiCanvas: $('confetti-canvas')
   };
 
-  // --- Haptic Vibration (Android / Mobile) ---
+  // --- Haptic Vibration ---
   function vibrate(pattern) {
-    try {
-      if (navigator.vibrate) navigator.vibrate(pattern);
-    } catch (_) {}
+    try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (_) {}
   }
 
-  // --- Web Audio API SFX + Reliable Mobile Unlock ---
+  // --- Web Audio API SFX + Mobile Unlock ---
   let audioCtx = null;
 
   function ensureAudioCtx() {
@@ -196,12 +253,9 @@
   function unlockMobileAudio() {
     const ctx = ensureAudioCtx();
     if (ctx) {
-      if (ctx.state === 'suspended') {
-        ctx.resume().catch(() => {});
-      }
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
       if (!state.audioUnlocked) {
         try {
-          // iOS Safari hardware audio unlock via silent 1-sample buffer
           const buf = ctx.createBuffer(1, 1, 22050);
           const src = ctx.createBufferSource();
           src.buffer = buf;
@@ -212,9 +266,7 @@
     }
     state.audioUnlocked = true;
     if ('speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.getVoices();
-      } catch (_) {}
+      try { window.speechSynthesis.getVoices(); } catch (_) {}
     }
   }
 
@@ -237,11 +289,8 @@
     if (!state.sfxEnabled) return;
     const ctx = ensureAudioCtx();
     if (!ctx) return;
-
     if (ctx.state === 'suspended') {
-      ctx.resume()
-        .then(() => scheduleTone(ctx, freq, duration, type, offset, peak))
-        .catch(() => {});
+      ctx.resume().then(() => scheduleTone(ctx, freq, duration, type, offset, peak)).catch(() => {});
     } else {
       scheduleTone(ctx, freq, duration, type, offset, peak);
     }
@@ -264,8 +313,7 @@
     );
   };
 
-  // --- Indonesian Voice Synthesizer (Fixed Chrome/Safari/Mobile TTS) ---
-  // Keep strong reference so Chrome/Safari does not garbage-collect active utterances
+  // --- Indonesian Voice Synthesizer ---
   const activeUtterances = [];
   let speakDelayTimer = null;
 
@@ -296,14 +344,9 @@
   }
 
   function stopSpeaking() {
-    if (speakDelayTimer) {
-      clearTimeout(speakDelayTimer);
-      speakDelayTimer = null;
-    }
+    if (speakDelayTimer) { clearTimeout(speakDelayTimer); speakDelayTimer = null; }
     if ('speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch (_) {}
+      try { window.speechSynthesis.cancel(); } catch (_) {}
     }
     el.btnSpeakAgain.classList.remove('speaking');
   }
@@ -311,22 +354,17 @@
   function speakIndonesian(text, options = {}) {
     const { onStarted, onFailed } = options;
     if (!state.voiceEnabled) return;
-
     if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
       if (onFailed) onFailed('unsupported');
       return;
     }
 
     const synth = window.speechSynthesis;
-    if (speakDelayTimer) {
-      clearTimeout(speakDelayTimer);
-      speakDelayTimer = null;
-    }
+    if (speakDelayTimer) { clearTimeout(speakDelayTimer); speakDelayTimer = null; }
 
     const doSpeak = () => {
       try {
         if (synth.paused) synth.resume();
-
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = 'id-ID';
         utter.rate = 0.88;
@@ -368,13 +406,9 @@
         activeUtterances.push(utter);
         synth.speak(utter);
 
-        // Watchdog for environments where speechSynthesis silently drops utterances
         if (onFailed) {
           watchdog = setTimeout(() => {
-            if (!started && !synth.speaking) {
-              cleanup();
-              onFailed('silent');
-            }
+            if (!started && !synth.speaking) { cleanup(); onFailed('silent'); }
           }, 1200);
         }
       } catch (_) {
@@ -382,13 +416,9 @@
       }
     };
 
-    // Avoid Chrome/Android WebView silent-drop bug when calling speak() right after cancel()
     if (synth.speaking || synth.pending) {
       try { synth.cancel(); } catch (_) {}
-      speakDelayTimer = setTimeout(() => {
-        speakDelayTimer = null;
-        doSpeak();
-      }, 65);
+      speakDelayTimer = setTimeout(() => { speakDelayTimer = null; doSpeak(); }, 65);
     } else {
       doSpeak();
     }
@@ -405,12 +435,18 @@
   };
   const pickRandom = (list) => list[Math.floor(Math.random() * list.length)];
   const getLetterInfo = (l) => ALPHABET.find((x) => x.letter === l.toUpperCase()) || ALPHABET[0];
+  const getNumName = (n) => {
+    if (n === 0) return 'Nol';
+    const found = NUMBERS_ID.find((x) => x.num === n);
+    return found ? found.name : String(n);
+  };
   const formatDisplay = (txt) => (state.caseMode === 'lower' ? txt.toLowerCase() : txt.toUpperCase());
 
-  // --- Question Generation ---
+  // --- Question Generation (All 7 Quiz Levels!) ---
   function buildQuestions(mode) {
     const truths = shuffle([true, true, true, true, true, false, false, false, false, false]);
 
+    // Level 1: Tebak Huruf A-Z
     if (mode === 'letters') {
       return shuffle(ALPHABET).slice(0, ROUND_LENGTH).map((t, idx) => {
         const isTrue = truths[idx];
@@ -430,6 +466,7 @@
       });
     }
 
+    // Level 2: Huruf Awal Kata
     if (mode === 'words') {
       return shuffle(WORD_ITEMS).slice(0, ROUND_LENGTH).map((item, idx) => {
         const isTrue = truths[idx];
@@ -450,29 +487,163 @@
       });
     }
 
-    return shuffle(SYLLABLES).slice(0, ROUND_LENGTH).map((t, idx) => {
-      const isTrue = truths[idx];
-      const shown = isTrue ? t.text : pickRandom(t.decoys);
-      const sObj = SYLLABLES.find((s) => s.text === shown) || {
-        text: shown,
-        read: shown.toLowerCase(),
-        spell: shown.split('').map((c) => getLetterInfo(c).phonetic).join(' ')
-      };
+    // Level 3: Tebak Suku Kata
+    if (mode === 'syllables') {
+      return shuffle(SYLLABLES).slice(0, ROUND_LENGTH).map((t, idx) => {
+        const isTrue = truths[idx];
+        const shown = isTrue ? t.text : pickRandom(t.decoys);
+        const sObj = SYLLABLES.find((s) => s.text === shown) || {
+          text: shown, read: shown.toLowerCase(),
+          spell: shown.split('').map((c) => getLetterInfo(c).phonetic).join(' ')
+        };
+        return {
+          mode, isTrue, askedText: t.text, shownText: shown,
+          promptHtml: `Apakah ini dibaca <span class="prompt-highlight">${formatDisplay(t.text)}</span> ?`,
+          promptSpeech: `Apakah tulisan ini dibaca ${t.read}?`,
+          tileSpeech: `${sObj.spell}, dibaca ${sObj.read}.`,
+          explainTrue: `${sObj.spell}, dibaca ${sObj.read}!`,
+          explainFalse: `Ini bukan ${t.read}, tapi dibaca ${sObj.read}!`,
+          explainWrongGuess: isTrue
+            ? `Ini BENAR dibaca ${t.read} (${t.spell}) ya!`
+            : `Ini SALAH. Tulisan ini dibaca ${sObj.read} (${sObj.spell}), bukan ${t.read}.`
+        };
+      });
+    }
+
+    // Level 4: Baca Kata Utuh (Picture + Full Word)
+    if (mode === 'readwords') {
+      return shuffle(WORD_ITEMS).slice(0, ROUND_LENGTH).map((item, idx) => {
+        const isTrue = truths[idx];
+        const shownWord = isTrue ? item.word : pickRandom(item.decoys);
+        const shownItem = WORD_ITEMS.find((w) => w.word.toLowerCase() === shownWord.toLowerCase());
+        const shownSyllables = shownItem ? shownItem.syllables : shownWord;
+        return {
+          mode, isTrue, emoji: item.emoji, word: item.word,
+          askedText: shownWord.toUpperCase(),
+          shownText: shownWord.toUpperCase(),
+          helperText: shownSyllables,
+          promptHtml: `Apakah gambar ini <span class="prompt-highlight">${formatDisplay(shownWord)}</span> ?`,
+          promptSpeech: `Apakah gambar ini dibaca ${shownWord}?`,
+          tileSpeech: `Ini gambar ${item.word}.`,
+          explainTrue: `Ini gambar ${item.word} (${item.syllables})!`,
+          explainFalse: `Ini bukan ${shownWord}, gambar ini adalah ${item.word}!`,
+          explainWrongGuess: isTrue
+            ? `Sebenarnya ini BENAR gambar ${item.word} ya!`
+            : `Sebenarnya ini SALAH, gambar ini adalah ${item.word}, bukan ${shownWord}.`
+        };
+      });
+    }
+
+    // Level 5: Kenal Angka 1-20
+    if (mode === 'numbers') {
+      return shuffle(NUMBERS_ID).slice(0, ROUND_LENGTH).map((t, idx) => {
+        const isTrue = truths[idx];
+        let shownNum = t.num;
+        if (!isTrue) {
+          const offsets = [-3, -2, -1, 1, 2, 3].map((d) => t.num + d).filter((n) => n >= 1 && n <= 20 && n !== t.num);
+          shownNum = pickRandom(offsets);
+        }
+        const shownName = getNumName(shownNum);
+        return {
+          mode, isTrue,
+          askedText: String(t.num),
+          shownText: String(shownNum),
+          dotCount: shownNum <= 10 ? shownNum : 0,
+          promptHtml: `Apakah ini angka <span class="prompt-highlight">${t.num}</span> (${t.name}) ?`,
+          promptSpeech: `Apakah ini angka ${t.name}?`,
+          tileSpeech: `Ini angka ${shownName}.`,
+          explainTrue: `Ini memang angka ${shownNum}, dibaca ${shownName}!`,
+          explainFalse: `Ini bukan angka ${t.num}, tapi angka ${shownNum} (${shownName})!`,
+          explainWrongGuess: isTrue
+            ? `Sebenarnya ini BENAR angka ${t.num} (${t.name}) ya!`
+            : `Sebenarnya ini SALAH, ini adalah angka ${shownNum} (${shownName}).`
+        };
+      });
+    }
+
+    // Level 6: Hitung Gambar (1-10)
+    if (mode === 'counting') {
+      const counts = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+      const themes = shuffle(COUNT_THEMES);
+      return counts.map((actualCount, idx) => {
+        const theme = themes[idx % themes.length];
+        const isTrue = truths[idx];
+        let claimedCount = actualCount;
+        if (!isTrue) {
+          const candidates = [actualCount - 2, actualCount - 1, actualCount + 1, actualCount + 2]
+            .filter((n) => n >= 1 && n <= 10 && n !== actualCount);
+          claimedCount = pickRandom(candidates);
+        }
+        return {
+          mode, isTrue,
+          emoji: theme.emoji,
+          themeName: theme.name,
+          actualCount,
+          askedText: String(claimedCount),
+          shownText: `= ${claimedCount} ?`,
+          promptHtml: `Apakah jumlah <strong>${theme.name}</strong> ada <span class="prompt-highlight">${claimedCount}</span> ?`,
+          promptSpeech: `Ayo hitung! Apakah jumlah ${theme.name} ada ${getNumName(claimedCount)}?`,
+          tileSpeech: `Jumlah ${theme.name} ada ${getNumName(actualCount)}.`,
+          explainTrue: `Jumlah ${theme.name} memang ada ${actualCount} (${getNumName(actualCount)})!`,
+          explainFalse: `Jumlah ${theme.name} bukan ${claimedCount}, tapi ada ${actualCount} (${getNumName(actualCount)})!`,
+          explainWrongGuess: isTrue
+            ? `Kalau dihitung, ${theme.name} memang ada ${actualCount} ya!`
+            : `Kalau dihitung, ${theme.name} ada ${actualCount} (${getNumName(actualCount)}), bukan ${claimedCount}.`
+        };
+      });
+    }
+
+    // Level 7: Tambah & Kurang TK (1-10)
+    const mathThemes = shuffle(COUNT_THEMES);
+    return truths.map((isTrue, idx) => {
+      const isAdd = idx % 2 === 0;
+      const theme = mathThemes[idx % mathThemes.length];
+      let a, b, answer, opSymbol, opWord;
+
+      if (isAdd) {
+        a = 1 + Math.floor(Math.random() * 5); // 1..5
+        b = 1 + Math.floor(Math.random() * (10 - a)); // sum <= 10
+        if (b > 5) b = 1 + Math.floor(Math.random() * 4);
+        answer = a + b;
+        opSymbol = '+';
+        opWord = 'ditambah';
+      } else {
+        a = 2 + Math.floor(Math.random() * 7); // 2..8
+        b = 1 + Math.floor(Math.random() * (a - 1)); // result >= 1
+        answer = a - b;
+        opSymbol = '−';
+        opWord = 'dikurangi';
+      }
+
+      let claimed = answer;
+      if (!isTrue) {
+        const decoys = [answer - 2, answer - 1, answer + 1, answer + 2]
+          .filter((n) => n >= 1 && n <= 10 && n !== answer);
+        claimed = pickRandom(decoys);
+      }
+
+      const eqText = `${a} ${opSymbol} ${b} = ${claimed}`;
       return {
-        mode, isTrue, askedText: t.text, shownText: shown,
-        promptHtml: `Apakah ini dibaca <span class="prompt-highlight">${formatDisplay(t.text)}</span> ?`,
-        promptSpeech: `Apakah tulisan ini dibaca ${t.read}?`,
-        tileSpeech: `${sObj.spell}, dibaca ${sObj.read}.`,
-        explainTrue: `${sObj.spell}, dibaca ${sObj.read}!`,
-        explainFalse: `Ini bukan ${t.read}, tapi dibaca ${sObj.read}!`,
+        mode: 'math',
+        isTrue,
+        isAdd,
+        a, b, answer,
+        emoji: theme.emoji,
+        askedText: String(claimed),
+        shownText: eqText,
+        promptHtml: `Apakah <strong>${a} ${opSymbol} ${b}</strong> sama dengan <span class="prompt-highlight">${claimed}</span> ?`,
+        promptSpeech: `${getNumName(a)} ${opWord} ${getNumName(b)}, apakah sama dengan ${getNumName(claimed)}?`,
+        tileSpeech: `${getNumName(a)} ${opWord} ${getNumName(b)} sama dengan ${getNumName(answer)}.`,
+        explainTrue: `${a} ${opSymbol} ${b} = ${answer} (${getNumName(answer)})!`,
+        explainFalse: `${a} ${opSymbol} ${b} hasilnya ${answer} (${getNumName(answer)}), bukan ${claimed}!`,
         explainWrongGuess: isTrue
-          ? `Ini BENAR dibaca ${t.read} (${t.spell}) ya!`
-          : `Ini SALAH. Tulisan ini dibaca ${sObj.read} (${sObj.spell}), bukan ${t.read}.`
+          ? `${a} ${opSymbol} ${b} memang sama dengan ${answer} (${getNumName(answer)}) ya!`
+          : `${a} ${opSymbol} ${b} hasilnya adalah ${answer} (${getNumName(answer)}), bukan ${claimed}.`
       };
     });
   }
 
-  // --- Navigation ---
+  // --- Screen Navigation ---
   function showScreen(name) {
     stopSpeaking();
     state.screen = name;
@@ -480,19 +651,23 @@
       node.classList.toggle('screen-active', key === name);
     });
 
-    const isGame = name === 'game';
-    el.shell.classList.toggle('in-game', isGame);
-    el.bottomNav.classList.toggle('hidden', isGame);
+    const isFullFit = name === 'game' || name === 'write';
+    el.shell.classList.toggle('full-fit', isFullFit);
+    el.bottomNav.classList.toggle('hidden', isFullFit);
 
     el.navTabs.forEach((tab) => {
       const t = tab.dataset.tab;
       const active = (name === 'home' && t === 'home')
         || (name === 'learn' && t === 'learn')
+        || (name === 'write' && t === 'write')
         || ((name === 'game' || name === 'result') && t === 'play');
       tab.classList.toggle('active', active);
     });
 
-    if (!isGame) window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (name === 'write') {
+      requestAnimationFrame(() => resizeWriteCanvas());
+    }
+    if (!isFullFit) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   // --- Gameplay ---
@@ -509,9 +684,13 @@
     const labels = {
       letters: 'Level 1 · Huruf A–Z',
       words: 'Level 2 · Awal Kata',
-      syllables: 'Level 3 · Suku Kata'
+      syllables: 'Level 3 · Suku Kata',
+      readwords: 'Level 4 · Baca Kata',
+      numbers: 'Level 5 · Angka 1–20',
+      counting: 'Level 6 · Hitung Gambar',
+      math: 'Level 7 · Tambah & Kurang'
     };
-    el.gameModeTag.textContent = labels[mode];
+    el.gameModeTag.textContent = labels[mode] || 'Calistung';
     el.scoreValue.textContent = '0';
 
     showScreen('game');
@@ -536,22 +715,98 @@
     } else {
       el.promptText.innerHTML = q.promptHtml;
       const hl = el.promptText.querySelector('.prompt-highlight');
-      if (hl) hl.textContent = formatDisplay(q.askedText);
+      if (hl && (q.mode === 'letters' || q.mode === 'words' || q.mode === 'syllables' || q.mode === 'readwords')) {
+        hl.textContent = formatDisplay(q.askedText);
+      }
     }
   }
 
-  function renderStimulusText(q) {
-    el.stimulusMain.classList.toggle('is-syllable', q.mode === 'syllables');
-    if (state.caseMode === 'both') {
-      el.stimulusMain.textContent = q.shownText.toUpperCase();
-      el.stimulusSub.textContent = q.shownText.toLowerCase();
-      el.stimulusSub.classList.remove('hidden');
-    } else if (state.caseMode === 'upper') {
-      el.stimulusMain.textContent = q.shownText.toUpperCase();
-      el.stimulusSub.classList.add('hidden');
-    } else {
-      el.stimulusMain.textContent = q.shownText.toLowerCase();
-      el.stimulusSub.classList.add('hidden');
+  function renderStimulusVisuals(q) {
+    // Reset all visual slots
+    el.wordVisual.classList.add('hidden');
+    el.wordVisual.classList.remove('emoji-only');
+    el.wordCaption.classList.remove('hidden');
+    el.visualObjects.classList.add('hidden');
+    el.visualObjects.innerHTML = '';
+    el.stimulusHelper.classList.add('hidden');
+    el.stimulusHelper.innerHTML = '';
+    el.stimulusMain.className = 'letter-main';
+    el.stimulusSub.classList.add('hidden');
+
+    if (q.mode === 'letters' || q.mode === 'words' || q.mode === 'syllables') {
+      if (q.mode === 'words') {
+        el.wordVisual.classList.remove('hidden');
+        el.wordEmoji.textContent = q.emoji;
+        el.wordCaption.textContent = q.word;
+      }
+      if (q.mode === 'syllables') el.stimulusMain.classList.add('is-syllable');
+
+      if (state.caseMode === 'both') {
+        el.stimulusMain.textContent = q.shownText.toUpperCase();
+        el.stimulusSub.textContent = q.shownText.toLowerCase();
+        el.stimulusSub.classList.remove('hidden');
+      } else if (state.caseMode === 'upper') {
+        el.stimulusMain.textContent = q.shownText.toUpperCase();
+      } else {
+        el.stimulusMain.textContent = q.shownText.toLowerCase();
+      }
+    } else if (q.mode === 'readwords') {
+      el.wordVisual.classList.remove('hidden');
+      el.wordVisual.classList.add('emoji-only');
+      el.wordEmoji.textContent = q.emoji;
+      el.wordCaption.classList.add('hidden');
+
+      el.stimulusMain.classList.add('is-word');
+      el.stimulusMain.textContent = formatDisplay(q.shownText);
+      if (q.helperText) {
+        el.stimulusHelper.textContent = q.helperText;
+        el.stimulusHelper.classList.remove('hidden');
+      }
+    } else if (q.mode === 'numbers') {
+      el.stimulusMain.textContent = q.shownText;
+      if (q.dotCount > 0) {
+        el.stimulusHelper.innerHTML = `<div class="dot-strip">${'<span class="count-dot"></span>'.repeat(q.dotCount)}</div>`;
+        el.stimulusHelper.classList.remove('hidden');
+      }
+    } else if (q.mode === 'counting') {
+      el.visualObjects.classList.remove('hidden');
+      for (let i = 0; i < q.actualCount; i++) {
+        const span = document.createElement('span');
+        span.className = 'count-item';
+        span.textContent = q.emoji;
+        el.visualObjects.appendChild(span);
+      }
+      el.stimulusMain.classList.add('is-count-num');
+      el.stimulusMain.textContent = q.shownText;
+    } else if (q.mode === 'math') {
+      el.visualObjects.classList.remove('hidden');
+      if (q.isAdd) {
+        for (let i = 0; i < q.a; i++) {
+          const s = document.createElement('span');
+          s.className = 'count-item';
+          s.textContent = q.emoji;
+          el.visualObjects.appendChild(s);
+        }
+        const plus = document.createElement('span');
+        plus.className = 'math-op-badge';
+        plus.textContent = '+';
+        el.visualObjects.appendChild(plus);
+        for (let i = 0; i < q.b; i++) {
+          const s = document.createElement('span');
+          s.className = 'count-item';
+          s.textContent = q.emoji;
+          el.visualObjects.appendChild(s);
+        }
+      } else {
+        for (let i = 0; i < q.a; i++) {
+          const s = document.createElement('span');
+          s.className = 'count-item' + (i >= q.a - q.b ? ' crossed' : '');
+          s.textContent = q.emoji;
+          el.visualObjects.appendChild(s);
+        }
+      }
+      el.stimulusMain.classList.add('is-math');
+      el.stimulusMain.textContent = q.shownText;
     }
   }
 
@@ -570,26 +825,15 @@
     renderProgressDots();
     el.questionCounter.textContent = `${state.currentIndex + 1} / ${state.questions.length}`;
     renderPromptText(q);
-
-    if (q.mode === 'words') {
-      el.wordVisual.classList.remove('hidden');
-      el.wordEmoji.textContent = q.emoji;
-      el.wordCaption.textContent = q.word;
-    } else {
-      el.wordVisual.classList.add('hidden');
-    }
-
     resetSwipeCardVisual();
-    renderStimulusText(q);
+    renderStimulusVisuals(q);
     el.gameOwl.classList.remove('happy', 'encourage');
 
-    // Swap bottom thumb zone back to Benar/Salah buttons
     el.answerActions.classList.remove('hidden');
     el.feedbackSheet.classList.add('hidden');
     el.feedbackSheet.classList.remove('correct', 'wrong');
     el.swipeHint.classList.remove('hidden');
 
-    // Speak synchronously inside the user tap gesture (required by mobile Safari/Chrome)
     speakIndonesian(q.promptSpeech);
   }
 
@@ -666,7 +910,7 @@
       .map((i) => `<span class="star-big${i >= stars ? ' dim' : ''}">⭐</span>`)
       .join('');
 
-    const title = c === total ? 'Sempurna! Juara Membaca!' : c >= 7 ? 'Hebat Sekali!' : 'Bagus! Ayo Latihan Lagi!';
+    const title = c === total ? 'Sempurna! Juara Calistung!' : c >= 7 ? 'Hebat Sekali!' : 'Bagus! Ayo Latihan Lagi!';
     el.resultTitle.textContent = title;
     el.resultSubtitle.textContent = `Kamu menjawab ${c} dari ${total} soal dengan benar!`;
     el.statCorrect.textContent = `${c} / ${total}`;
@@ -677,7 +921,7 @@
     speakIndonesian(`${title} Kamu berhasil menjawab ${c} dari ${total} soal dengan benar!`);
   }
 
-  // --- Touch / Pointer Swipe Gestures on the Letter Card ---
+  // --- Swipe Gestures ---
   function initSwipeGestures() {
     let startX = 0;
     let deltaX = 0;
@@ -696,27 +940,16 @@
       if (!dragging || state.answered) return;
       deltaX = clientX - startX;
       const clamped = Math.max(-130, Math.min(130, deltaX));
-      const rotate = clamped * 0.09;
-      el.swipeCard.style.transform = `translateX(${clamped}px) rotate(${rotate}deg)`;
-
+      el.swipeCard.style.transform = `translateX(${clamped}px) rotate(${clamped * 0.09}deg)`;
       const ratio = Math.min(1, Math.abs(deltaX) / THRESHOLD);
-      if (deltaX > 12) {
-        el.stampBenar.style.opacity = String(ratio);
-        el.stampSalah.style.opacity = '0';
-      } else if (deltaX < -12) {
-        el.stampSalah.style.opacity = String(ratio);
-        el.stampBenar.style.opacity = '0';
-      } else {
-        el.stampBenar.style.opacity = '0';
-        el.stampSalah.style.opacity = '0';
-      }
+      el.stampBenar.style.opacity = deltaX > 12 ? String(ratio) : '0';
+      el.stampSalah.style.opacity = deltaX < -12 ? String(ratio) : '0';
     };
 
     const onEnd = () => {
       if (!dragging) return;
       dragging = false;
       el.swipeCard.classList.remove('dragging');
-
       if (!state.answered && Math.abs(deltaX) >= THRESHOLD) {
         handleAnswer(deltaX > 0);
       } else {
@@ -727,60 +960,233 @@
       deltaX = 0;
     };
 
-    el.swipeCard.addEventListener('touchstart', (e) => {
-      if (e.touches.length === 1) onStart(e.touches[0].clientX);
-    }, { passive: true });
-    el.swipeCard.addEventListener('touchmove', (e) => {
-      if (e.touches.length === 1) onMove(e.touches[0].clientX);
-    }, { passive: true });
+    el.swipeCard.addEventListener('touchstart', (e) => { if (e.touches.length === 1) onStart(e.touches[0].clientX); }, { passive: true });
+    el.swipeCard.addEventListener('touchmove', (e) => { if (e.touches.length === 1) onMove(e.touches[0].clientX); }, { passive: true });
     el.swipeCard.addEventListener('touchend', onEnd);
     el.swipeCard.addEventListener('touchcancel', onEnd);
-
-    // Also support mouse drag for desktop testing
     el.swipeCard.addEventListener('mousedown', (e) => onStart(e.clientX));
     window.addEventListener('mousemove', (e) => { if (dragging) onMove(e.clientX); });
     window.addEventListener('mouseup', onEnd);
   }
 
-  // --- Learn Mode (Papan Suara A-Z) ---
-  let currentLearn = ALPHABET[0];
+  // --- Learn Screen (Papan Suara A-Z & 1-20) ---
+  let currentLearnSpeech = 'Huruf a. a untuk Apel!';
 
-  function renderAlphabetBoard() {
+  function renderLearnBoard() {
     el.alphabetGrid.innerHTML = '';
-    ALPHABET.forEach((item) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'alpha-key';
-      btn.dataset.letter = item.letter;
-      btn.setAttribute('role', 'listitem');
-      btn.innerHTML = `
-        <span class="alpha-key-upper">${item.letter}</span>
-        <span class="alpha-key-lower">${item.letter.toLowerCase()}</span>
-      `;
-      btn.addEventListener('click', () => {
-        unlockMobileAudio();
-        selectLearnLetter(item, true);
+    el.btnLearnLetters.classList.toggle('active', state.learnTab === 'letters');
+    el.btnLearnNumbers.classList.toggle('active', state.learnTab === 'numbers');
+    el.btnLearnLetters.setAttribute('aria-selected', String(state.learnTab === 'letters'));
+    el.btnLearnNumbers.setAttribute('aria-selected', String(state.learnTab === 'numbers'));
+
+    if (state.learnTab === 'letters') {
+      ALPHABET.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'alpha-key';
+        btn.dataset.key = item.letter;
+        btn.setAttribute('role', 'listitem');
+        btn.innerHTML = `<span class="alpha-key-upper">${item.letter}</span><span class="alpha-key-lower">${item.letter.toLowerCase()}</span>`;
+        btn.addEventListener('click', () => { unlockMobileAudio(); selectLearnLetter(item, true); });
+        el.alphabetGrid.appendChild(btn);
       });
-      el.alphabetGrid.appendChild(btn);
-    });
-    selectLearnLetter(ALPHABET[0], false);
+      selectLearnLetter(ALPHABET[0], false);
+    } else {
+      NUMBERS_ID.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'alpha-key';
+        btn.dataset.key = String(item.num);
+        btn.setAttribute('role', 'listitem');
+        btn.innerHTML = `<span class="alpha-key-upper">${item.num}</span><span class="alpha-key-lower">${item.name}</span>`;
+        btn.addEventListener('click', () => { unlockMobileAudio(); selectLearnNumber(item, true); });
+        el.alphabetGrid.appendChild(btn);
+      });
+      selectLearnNumber(NUMBERS_ID[0], false);
+    }
   }
 
   function selectLearnLetter(item, shouldSpeak) {
-    currentLearn = item;
     if (shouldSpeak) playClick();
     el.spotlightLetter.textContent = `${item.letter}${item.letter.toLowerCase()}`;
     el.spotlightEmoji.textContent = item.emoji;
     el.spotlightWord.innerHTML = `<strong>${item.word[0]}</strong>${item.word.slice(1)}`;
     el.spotlightPhonetic.textContent = `Dibaca "${item.phonetic}" · ${item.letter} untuk ${item.word}`;
+    currentLearnSpeech = `Huruf ${item.phonetic}. ${item.phonetic} untuk ${item.word}!`;
 
-    el.alphabetGrid.querySelectorAll('.alpha-key').forEach((node) => {
-      node.classList.toggle('active-letter', node.dataset.letter === item.letter);
+    el.alphabetGrid.querySelectorAll('.alpha-key').forEach((n) => {
+      n.classList.toggle('active-letter', n.dataset.key === item.letter);
     });
+    if (shouldSpeak) speakIndonesian(currentLearnSpeech);
+  }
 
-    if (shouldSpeak) {
-      speakIndonesian(`Huruf ${item.phonetic}. ${item.phonetic} untuk ${item.word}!`);
+  function selectLearnNumber(item, shouldSpeak) {
+    if (shouldSpeak) playClick();
+    el.spotlightLetter.textContent = String(item.num);
+    el.spotlightEmoji.textContent = item.emoji;
+    el.spotlightWord.innerHTML = `<strong>${item.name}</strong>`;
+    el.spotlightPhonetic.textContent = item.num <= 10
+      ? item.emoji.repeat(item.num)
+      : `Angka ${item.num} dibaca "${item.name}"`;
+    currentLearnSpeech = `Angka ${item.name}!`;
+
+    el.alphabetGrid.querySelectorAll('.alpha-key').forEach((n) => {
+      n.classList.toggle('active-letter', n.dataset.key === String(item.num));
+    });
+    if (shouldSpeak) speakIndonesian(currentLearnSpeech);
+  }
+
+  // --- LEVEL 8: Interactive Tracing / Writing Canvas ---
+  function getWriteItems() {
+    if (state.writeSet === 'numbers') {
+      return NUMBERS_ID.slice(0, 10).map((n) => ({
+        glyph: String(n.num),
+        label: `Tebalkan angka <strong>${n.num}</strong> (${n.name} ${n.emoji})`,
+        speech: `Ayo tebalkan angka ${n.name}!`,
+        praise: `Hebat! Tulisan angka ${n.name} kamu bagus sekali!`
+      }));
     }
+    return ALPHABET.map((a) => {
+      const g = state.writeSet === 'lower' ? a.letter.toLowerCase() : a.letter;
+      return {
+        glyph: g,
+        label: `Tebalkan huruf <strong>${g}</strong> (${a.word} ${a.emoji})`,
+        speech: `Ayo tebalkan huruf ${a.phonetic}, seperti ${a.word}!`,
+        praise: `Wah, tulisan huruf ${a.phonetic} kamu bagus sekali!`
+      };
+    });
+  }
+
+  let writeCtx = null;
+  let isDrawing = false;
+  let lastPt = null;
+  let toastTimer = null;
+
+  function resizeWriteCanvas() {
+    const cv = el.writeCanvas;
+    const rect = el.canvasFrame.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(rect.width * dpr);
+    cv.height = Math.round(rect.height * dpr);
+    writeCtx = cv.getContext('2d');
+    writeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawWriteGuide();
+  }
+
+  function drawWriteGuide() {
+    if (!writeCtx) return;
+    const rect = el.canvasFrame.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+    const items = getWriteItems();
+    const current = items[state.writeIndex] || items[0];
+
+    state.writeStrokePoints = 0;
+    writeCtx.clearRect(0, 0, w, h);
+
+    // Notebook guide lines
+    writeCtx.save();
+    writeCtx.strokeStyle = 'rgba(223, 188, 135, 0.45)';
+    writeCtx.lineWidth = 1.5;
+    writeCtx.setLineDash([6, 6]);
+    [0.24, 0.5, 0.76].forEach((ratio) => {
+      writeCtx.beginPath();
+      writeCtx.moveTo(18, h * ratio);
+      writeCtx.lineTo(w - 18, h * ratio);
+      writeCtx.stroke();
+    });
+    writeCtx.restore();
+
+    // Giant faint guide character to trace
+    const fontSize = Math.min(w * 0.62, h * 0.68);
+    writeCtx.save();
+    writeCtx.font = `700 ${fontSize}px Fredoka, Nunito, ui-rounded, sans-serif`;
+    writeCtx.textAlign = 'center';
+    writeCtx.textBaseline = 'middle';
+    writeCtx.fillStyle = 'rgba(232, 138, 66, 0.14)';
+    writeCtx.fillText(current.glyph, w / 2, h / 2 + fontSize * 0.03);
+    writeCtx.strokeStyle = 'rgba(180, 128, 72, 0.42)';
+    writeCtx.lineWidth = 3;
+    writeCtx.setLineDash([8, 8]);
+    writeCtx.strokeText(current.glyph, w / 2, h / 2 + fontSize * 0.03);
+    writeCtx.restore();
+
+    el.writeTitle.innerHTML = current.label;
+    el.writeCounter.textContent = `${state.writeIndex + 1} / ${items.length}`;
+  }
+
+  function getCanvasPoint(e) {
+    const rect = el.writeCanvas.getBoundingClientRect();
+    const src = e.touches && e.touches[0] ? e.touches[0] : e;
+    return { x: src.clientX - rect.left, y: src.clientY - rect.top };
+  }
+
+  function initWritingCanvas() {
+    const cv = el.writeCanvas;
+
+    const startDraw = (e) => {
+      if (!writeCtx) resizeWriteCanvas();
+      if (!writeCtx) return;
+      unlockMobileAudio();
+      isDrawing = true;
+      lastPt = getCanvasPoint(e);
+      state.writeStrokePoints += 1;
+
+      writeCtx.save();
+      writeCtx.fillStyle = state.writeColor;
+      writeCtx.beginPath();
+      writeCtx.arc(lastPt.x, lastPt.y, 11, 0, Math.PI * 2);
+      writeCtx.fill();
+      writeCtx.restore();
+    };
+
+    const moveDraw = (e) => {
+      if (!isDrawing || !writeCtx) return;
+      if (e.cancelable) e.preventDefault();
+      const pt = getCanvasPoint(e);
+      writeCtx.save();
+      writeCtx.strokeStyle = state.writeColor;
+      writeCtx.lineWidth = 22;
+      writeCtx.lineCap = 'round';
+      writeCtx.lineJoin = 'round';
+      writeCtx.beginPath();
+      writeCtx.moveTo(lastPt.x, lastPt.y);
+      writeCtx.lineTo(pt.x, pt.y);
+      writeCtx.stroke();
+      writeCtx.restore();
+      lastPt = pt;
+      state.writeStrokePoints += 1;
+    };
+
+    const endDraw = () => {
+      isDrawing = false;
+      lastPt = null;
+    };
+
+    cv.addEventListener('pointerdown', startDraw);
+    cv.addEventListener('pointermove', moveDraw);
+    window.addEventListener('pointerup', endDraw);
+    window.addEventListener('pointercancel', endDraw);
+    window.addEventListener('resize', () => {
+      if (state.screen === 'write') resizeWriteCanvas();
+    });
+  }
+
+  function showWriteToast(text) {
+    if (toastTimer) clearTimeout(toastTimer);
+    el.writeToast.textContent = text;
+    el.writeToast.classList.remove('hidden');
+    toastTimer = setTimeout(() => el.writeToast.classList.add('hidden'), 2000);
+  }
+
+  function openWriteScreen(shouldSpeak = true) {
+    unlockMobileAudio();
+    playClick();
+    showScreen('write');
+    const items = getWriteItems();
+    const cur = items[state.writeIndex] || items[0];
+    if (shouldSpeak) speakIndonesian(cur.speech);
   }
 
   // --- Confetti ---
@@ -796,26 +1202,18 @@
     const colors = ['#FFA434', '#2EBD6B', '#F25C54', '#3798E0', '#FFD166', '#FF8FAB'];
     for (let i = 0; i < count; i++) {
       pieces.push({
-        x: Math.random() * cv.width,
-        y: -20 - Math.random() * 120,
-        w: 8 + Math.random() * 7,
-        h: 6 + Math.random() * 7,
-        vx: (Math.random() - 0.5) * 4,
-        vy: 3 + Math.random() * 4.2,
-        rot: Math.random() * 6.28,
-        vrot: (Math.random() - 0.5) * 0.2,
-        color: pickRandom(colors),
-        life: 1
+        x: Math.random() * cv.width, y: -20 - Math.random() * 120,
+        w: 8 + Math.random() * 7, h: 6 + Math.random() * 7,
+        vx: (Math.random() - 0.5) * 4, vy: 3 + Math.random() * 4.2,
+        rot: Math.random() * 6.28, vrot: (Math.random() - 0.5) * 0.2,
+        color: pickRandom(colors), life: 1
       });
     }
     if (!rafId) {
       const tick = () => {
         ctx.clearRect(0, 0, cv.width, cv.height);
         pieces.forEach((p) => {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.08;
-          p.rot += p.vrot;
+          p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.rot += p.vrot;
           if (p.y > cv.height * 0.78) p.life -= 0.03;
           ctx.save();
           ctx.globalAlpha = Math.max(0, p.life);
@@ -827,10 +1225,7 @@
         });
         pieces = pieces.filter((p) => p.life > 0 && p.y < cv.height + 30);
         if (pieces.length) rafId = requestAnimationFrame(tick);
-        else {
-          ctx.clearRect(0, 0, cv.width, cv.height);
-          rafId = null;
-        }
+        else { ctx.clearRect(0, 0, cv.width, cv.height); rafId = null; }
       };
       rafId = requestAnimationFrame(tick);
     }
@@ -852,9 +1247,7 @@
       if (!state.deferredInstall) return;
       playClick();
       state.deferredInstall.prompt();
-      try {
-        await state.deferredInstall.userChoice;
-      } catch (_) {}
+      try { await state.deferredInstall.userChoice; } catch (_) {}
       state.deferredInstall = null;
       el.btnInstallPwa.classList.add('hidden');
     });
@@ -866,6 +1259,22 @@
 
     el.btnHome.addEventListener('click', () => { playClick(); showScreen('home'); });
     el.btnQuickStart.addEventListener('click', () => startGame('letters'));
+
+    // Category filter on Home screen
+    el.catChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        playClick();
+        const cat = chip.dataset.cat;
+        el.catChips.forEach((c) => {
+          const active = c === chip;
+          c.classList.toggle('active', active);
+          c.setAttribute('aria-selected', String(active));
+        });
+        el.levelGroups.forEach((grp) => {
+          grp.classList.toggle('hidden', cat !== 'all' && grp.dataset.group !== cat);
+        });
+      });
+    });
 
     if (el.btnTestAudio) {
       el.btnTestAudio.addEventListener('click', () => {
@@ -880,29 +1289,28 @@
         playCorrect();
         showAudioStatus('🔊 Memutar suara uji coba...', '');
 
-        speakIndonesian('Halo! Ini suara Bubu. Ayo belajar membaca!', {
-          onStarted: () => {
-            showAudioStatus('✅ Suara bicara & efek musik aktif!', 'ok');
-          },
-          onFailed: () => {
-            showAudioStatus(
-              '🎵 Efek musik aktif, tetapi suara bicara (TTS) tidak tersedia di browser/pratinjau ini. Buka langsung di Chrome Android / Safari iOS dan naikkan volume media HP.',
-              'warn'
-            );
-          }
+        speakIndonesian('Halo! Ini suara Bubu. Ayo belajar membaca, menulis, dan berhitung!', {
+          onStarted: () => showAudioStatus('✅ Suara bicara & efek musik aktif!', 'ok'),
+          onFailed: () => showAudioStatus(
+            '🎵 Efek musik aktif, tetapi suara bicara (TTS) tidak tersedia di browser/pratinjau ini. Buka langsung di Chrome Android / Safari iOS dan naikkan volume media HP.',
+            'warn'
+          )
         });
       });
     }
 
     el.modeButtons.forEach((btn) => btn.addEventListener('click', () => startGame(btn.dataset.mode)));
     el.btnOpenLearn.addEventListener('click', () => { playClick(); showScreen('learn'); });
+    el.btnOpenWrite.addEventListener('click', () => openWriteScreen(true));
     el.btnBackMenu.addEventListener('click', () => { playClick(); showScreen('home'); });
+    el.btnWriteBack.addEventListener('click', () => { playClick(); showScreen('home'); });
 
     el.navTabs.forEach((tab) => {
       tab.addEventListener('click', () => {
         const target = tab.dataset.tab;
         if (target === 'home') { playClick(); showScreen('home'); }
         else if (target === 'learn') { playClick(); showScreen('learn'); }
+        else if (target === 'write') openWriteScreen(true);
         else if (target === 'play') startGame(state.mode || 'letters');
       });
     });
@@ -915,7 +1323,7 @@
       el.caseLabel.textContent = labels[state.caseMode];
       if (state.screen === 'game') {
         const q = state.questions[state.currentIndex];
-        if (q) { renderStimulusText(q); renderPromptText(q); }
+        if (q) { renderStimulusVisuals(q); renderPromptText(q); }
       }
     });
 
@@ -966,12 +1374,89 @@
     el.btnPlayAgain.addEventListener('click', () => startGame(state.mode));
     el.btnChooseMode.addEventListener('click', () => { playClick(); showScreen('home'); });
 
+    // Learn Screen Tabs & Speaker
+    el.btnLearnLetters.addEventListener('click', () => {
+      playClick();
+      state.learnTab = 'letters';
+      renderLearnBoard();
+    });
+    el.btnLearnNumbers.addEventListener('click', () => {
+      playClick();
+      state.learnTab = 'numbers';
+      renderLearnBoard();
+    });
     el.btnSpotlightSpeak.addEventListener('click', () => {
       unlockMobileAudio();
       playClick();
-      speakIndonesian(`Huruf ${currentLearn.phonetic}. ${currentLearn.phonetic} untuk ${currentLearn.word}!`);
+      speakIndonesian(currentLearnSpeech);
     });
 
+    // Write Screen Controls
+    el.writeSetButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        playClick();
+        state.writeSet = btn.dataset.writeSet;
+        state.writeIndex = 0;
+        el.writeSetButtons.forEach((b) => b.classList.toggle('active', b === btn));
+        drawWriteGuide();
+        const cur = getWriteItems()[0];
+        if (cur) speakIndonesian(cur.speech);
+      });
+    });
+
+    el.crayonDots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        playClick();
+        state.writeColor = dot.dataset.color;
+        el.crayonDots.forEach((d) => d.classList.toggle('active', d === dot));
+      });
+    });
+
+    el.btnWriteClear.addEventListener('click', () => {
+      playClick();
+      drawWriteGuide();
+    });
+
+    el.btnWriteSpeak.addEventListener('click', () => {
+      unlockMobileAudio();
+      playClick();
+      const cur = getWriteItems()[state.writeIndex];
+      if (cur) speakIndonesian(cur.speech);
+    });
+
+    el.btnWritePrev.addEventListener('click', () => {
+      playClick();
+      const items = getWriteItems();
+      state.writeIndex = (state.writeIndex - 1 + items.length) % items.length;
+      drawWriteGuide();
+      speakIndonesian(items[state.writeIndex].speech);
+    });
+
+    el.btnWriteNext.addEventListener('click', () => {
+      playClick();
+      const items = getWriteItems();
+      state.writeIndex = (state.writeIndex + 1) % items.length;
+      drawWriteGuide();
+      speakIndonesian(items[state.writeIndex].speech);
+    });
+
+    el.btnWriteCheck.addEventListener('click', () => {
+      unlockMobileAudio();
+      const items = getWriteItems();
+      const cur = items[state.writeIndex];
+      if (state.writeStrokePoints < 5) {
+        playWrong();
+        showWriteToast('✏️ Ayo tebalkan dulu pakai jari ya!');
+        speakIndonesian('Ayo coba tebalkan dulu pakai jarimu ya!');
+        return;
+      }
+      playCorrect();
+      launchConfetti(55);
+      showWriteToast('🎉 Bagus sekali! ⭐');
+      speakIndonesian(cur.praise);
+    });
+
+    // Keyboard shortcuts
     document.addEventListener('keydown', (e) => {
       if (state.screen !== 'game') return;
       const k = e.key.toLowerCase();
@@ -986,8 +1471,9 @@
   }
 
   initVoices();
-  renderAlphabetBoard();
+  renderLearnBoard();
   initSwipeGestures();
+  initWritingCanvas();
   initPwa();
   bindEvents();
 })();

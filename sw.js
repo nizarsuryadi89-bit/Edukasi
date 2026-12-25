@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tebak-huruf-tk-v1';
+const CACHE_NAME = 'calistung-tk-v2';
 const ASSETS = [
   './',
   './index.html',

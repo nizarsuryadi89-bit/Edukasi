@@ -1,7 +1,7 @@
 {
-  "name": "Tebak Huruf TK — Game Membaca Bersuara",
-  "short_name": "Tebak Huruf",
-  "description": "Game edukasi membaca interaktif untuk anak TK dengan tebak huruf Benar atau Salah dan suara Bahasa Indonesia.",
+  "name": "Calistung TK — Membaca, Menulis & Berhitung Bersuara",
+  "short_name": "Calistung TK",
+  "description": "Game edukasi Calistung (Membaca, Menulis, Berhitung) interaktif untuk anak TK dengan suara Bahasa Indonesia.",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
