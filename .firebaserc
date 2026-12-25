@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "double-coast-ftpdm",
+    "production": "double-coast-ftpdm"
+  }
+}

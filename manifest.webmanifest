@@ -1,0 +1,20 @@
+{
+  "name": "Tebak Huruf TK — Game Membaca Bersuara",
+  "short_name": "Tebak Huruf",
+  "description": "Game edukasi membaca interaktif untuk anak TK dengan tebak huruf Benar atau Salah dan suara Bahasa Indonesia.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF6E3",
+  "theme_color": "#FFA93A",
+  "lang": "id",
+  "categories": ["education", "games", "kids"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

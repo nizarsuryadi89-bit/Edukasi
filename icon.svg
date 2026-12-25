@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF4DA"/>
+      <stop offset="100%" stop-color="#FFD99B"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <circle cx="256" cy="442" r="140" fill="#B8DF9F" opacity="0.55"/>
+  <!-- Owl mascot icon -->
+  <g transform="translate(56, 56) scale(2.22)">
+    <path d="M48 48 L34 22 L66 36 Z" fill="#D97736"/>
+    <path d="M132 48 L146 22 L114 36 Z" fill="#D97736"/>
+    <ellipse cx="90" cy="102" rx="58" ry="60" fill="#E88A42"/>
+    <ellipse cx="90" cy="120" rx="38" ry="36" fill="#FFF3DC"/>
+    <path d="M36 92 C18 102 20 132 42 138 C46 122 46 104 36 92 Z" fill="#CC6A28"/>
+    <path d="M144 92 C162 102 160 132 138 138 C134 122 134 104 144 92 Z" fill="#CC6A28"/>
+    <circle cx="67" cy="76" r="24" fill="#FFFDF8" stroke="#D97736" stroke-width="3"/>
+    <circle cx="113" cy="76" r="24" fill="#FFFDF8" stroke="#D97736" stroke-width="3"/>
+    <circle cx="70" cy="76" r="11" fill="#2C231D"/>
+    <circle cx="110" cy="76" r="11" fill="#2C231D"/>
+    <circle cx="74" cy="71" r="4" fill="#FFFFFF"/>
+    <circle cx="114" cy="71" r="4" fill="#FFFFFF"/>
+    <ellipse cx="48" cy="95" rx="8" ry="5" fill="#FF9E9E" opacity="0.65"/>
+    <ellipse cx="132" cy="95" rx="8" ry="5" fill="#FF9E9E" opacity="0.65"/>
+    <path d="M82 86 L98 86 L90 100 Z" fill="#F6B93B" stroke="#D99018" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+</svg>

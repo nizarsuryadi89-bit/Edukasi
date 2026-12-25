@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Tebak Huruf TK — Versi Mobile</title>
+  <meta name="description" content="Game edukasi membaca versi mobile untuk anak TK. Tebak huruf Benar atau Salah dengan suara Bahasa Indonesia, bisa dimainkan offline di HP Android dan iOS." />
+  <meta name="theme-color" content="#FFF6E3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Tebak Huruf" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Soft sky background -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="hill hill-left"></div>
+    <div class="hill hill-right"></div>
+  </div>
+
+  <!-- Confetti celebration canvas -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Mobile-First App Shell -->
+  <div class="mobile-shell" id="app-shell">
+    <!-- Top Status Header -->
+    <header class="mobile-header">
+      <button id="btn-home" class="brand-chip" type="button" aria-label="Beranda Tebak Huruf TK">
+        <span class="brand-emoji" aria-hidden="true">🦉</span>
+        <span class="brand-name">Tebak Huruf TK</span>
+      </button>
+
+      <div class="header-actions">
+        <button id="btn-case-toggle" class="tool-pill" type="button" title="Ubah huruf besar/kecil" aria-label="Ubah bentuk huruf">
+          <span id="case-label">Aa</span>
+        </button>
+        <button id="btn-voice-toggle" class="tool-pill active" type="button" aria-pressed="true" aria-label="Suara bicara">
+          <span aria-hidden="true">🗣️</span>
+        </button>
+        <button id="btn-sfx-toggle" class="tool-pill active" type="button" aria-pressed="true" aria-label="Efek musik">
+          <span aria-hidden="true">🎵</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable/Fit Viewport -->
+    <main class="mobile-main">
+      <!-- SCREEN 1: HOME -->
+      <section id="screen-home" class="screen screen-active" aria-labelledby="home-title">
+        <div class="hero-mobile">
+          <div class="owl-badge" aria-hidden="true">
+            <svg viewBox="0 0 180 180" class="owl-svg" role="img" aria-label="Bubu si Burung Hantu">
+              <ellipse cx="90" cy="166" rx="52" ry="10" fill="rgba(139, 94, 52, 0.14)" />
+              <path d="M48 48 L34 22 L66 36 Z" fill="#D97736" />
+              <path d="M132 48 L146 22 L114 36 Z" fill="#D97736" />
+              <ellipse cx="90" cy="102" rx="58" ry="60" fill="#E88A42" />
+              <ellipse cx="90" cy="120" rx="38" ry="36" fill="#FFF3DC" />
+              <path d="M72 114 Q78 122 84 114 M86 114 Q92 122 98 114 M100 114 Q106 122 112 114" stroke="#E7C294" stroke-width="3" stroke-linecap="round" fill="none" />
+              <path d="M36 92 C18 102 20 132 42 138 C46 122 46 104 36 92 Z" fill="#CC6A28" />
+              <path d="M144 92 C162 102 160 132 138 138 C134 122 134 104 144 92 Z" fill="#CC6A28" />
+              <circle cx="67" cy="76" r="24" fill="#FFFDF8" stroke="#D97736" stroke-width="3" />
+              <circle cx="113" cy="76" r="24" fill="#FFFDF8" stroke="#D97736" stroke-width="3" />
+              <circle cx="70" cy="76" r="11" fill="#2C231D" />
+              <circle cx="110" cy="76" r="11" fill="#2C231D" />
+              <circle cx="74" cy="71" r="4" fill="#FFFFFF" />
+              <circle cx="114" cy="71" r="4" fill="#FFFFFF" />
+              <ellipse cx="48" cy="95" rx="8" ry="5" fill="#FF9E9E" opacity="0.65" />
+              <ellipse cx="132" cy="95" rx="8" ry="5" fill="#FF9E9E" opacity="0.65" />
+              <path d="M82 86 L98 86 L90 100 Z" fill="#F6B93B" stroke="#D99018" stroke-width="2" stroke-linejoin="round" />
+              <path d="M70 158 L64 166 M74 158 L74 167 M78 158 L83 166" stroke="#F6B93B" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M102 158 L97 166 M106 158 L106 167 M110 158 L116 166" stroke="#F6B93B" stroke-width="4.5" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <h1 id="home-title" class="hero-title">Ayo Belajar Membaca!</h1>
+          <p class="hero-desc">Dengar suara Bubu, lalu ketuk atau geser kartu ke <strong>Benar</strong> atau <strong>Salah</strong>!</p>
+
+          <button id="btn-quick-start" class="btn-cta-main" type="button">
+            <span aria-hidden="true">▶️</span>
+            <span>Mulai Main</span>
+          </button>
+
+          <div class="hero-sub-actions">
+            <button id="btn-test-audio" class="btn-test-audio" type="button">
+              <span aria-hidden="true">🔊</span>
+              <span>Tes Suara</span>
+            </button>
+            <button id="btn-install-pwa" class="btn-install hidden" type="button">
+              <span aria-hidden="true">📲</span>
+              <span>Pasang di HP</span>
+            </button>
+          </div>
+          <p id="audio-status" class="audio-status hidden" role="status"></p>
+        </div>
+
+        <h2 class="section-heading">Pilih Level Bermain</h2>
+        <div class="level-list" role="list">
+          <button class="level-item" data-mode="letters" type="button" role="listitem">
+            <div class="level-icon icon-amber" aria-hidden="true">A</div>
+            <div class="level-info">
+              <div class="level-meta">Level 1</div>
+              <div class="level-name">Tebak Huruf A–Z</div>
+              <div class="level-sub">Cocokkan suara dengan hurufnya</div>
+            </div>
+            <span class="level-arrow" aria-hidden="true">›</span>
+          </button>
+
+          <button class="level-item" data-mode="words" type="button" role="listitem">
+            <div class="level-icon icon-green" aria-hidden="true">🍎</div>
+            <div class="level-info">
+              <div class="level-meta">Level 2</div>
+              <div class="level-name">Huruf Awal Kata</div>
+              <div class="level-sub">Tebak huruf awal gambar & kata</div>
+            </div>
+            <span class="level-arrow" aria-hidden="true">›</span>
+          </button>
+
+          <button class="level-item" data-mode="syllables" type="button" role="listitem">
+            <div class="level-icon icon-blue" aria-hidden="true">BA</div>
+            <div class="level-info">
+              <div class="level-meta">Level 3</div>
+              <div class="level-name">Tebak Suku Kata</div>
+              <div class="level-sub">Latihan membaca ba, bi, bu, ma, mi</div>
+            </div>
+            <span class="level-arrow" aria-hidden="true">›</span>
+          </button>
+
+          <button class="level-item" id="btn-open-learn" type="button" role="listitem">
+            <div class="level-icon icon-warm" aria-hidden="true">🔊</div>
+            <div class="level-info">
+              <div class="level-meta">Latihan Bebas</div>
+              <div class="level-name">Papan Suara A–Z</div>
+              <div class="level-sub">Sentuh huruf untuk dengar suaranya</div>
+            </div>
+            <span class="level-arrow" aria-hidden="true">›</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: ZERO-SCROLL MOBILE GAMEPLAY -->
+      <section id="screen-game" class="screen screen-game-fit" aria-live="polite">
+        <!-- Compact HUD -->
+        <div class="hud-row">
+          <button id="btn-back-menu" class="hud-back" type="button" aria-label="Kembali ke beranda">←</button>
+          <div class="progress-bar-wrap">
+            <div class="progress-meta">
+              <span id="game-mode-tag" class="hud-mode">Level 1</span>
+              <span id="question-counter" class="hud-count">1 / 10</span>
+            </div>
+            <div class="progress-dots" id="progress-dots" aria-label="Progres soal"></div>
+          </div>
+          <div class="hud-score" aria-label="Skor bintang">
+            <span>⭐</span>
+            <span id="score-value">0</span>
+          </div>
+        </div>
+
+        <!-- Speech Prompt Bar -->
+        <div class="prompt-card">
+          <div class="mini-owl" id="game-owl" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="mini-owl-svg">
+              <path d="M32 32 L22 14 L44 24 Z" fill="#D97736" />
+              <path d="M88 32 L98 14 L76 24 Z" fill="#D97736" />
+              <ellipse cx="60" cy="68" rx="38" ry="40" fill="#E88A42" />
+              <ellipse cx="60" cy="80" rx="25" ry="23" fill="#FFF3DC" />
+              <circle cx="45" cy="52" r="16" fill="#FFFDF8" stroke="#D97736" stroke-width="2.5" />
+              <circle cx="75" cy="52" r="16" fill="#FFFDF8" stroke="#D97736" stroke-width="2.5" />
+              <circle cx="47" cy="52" r="7" fill="#2C231D" />
+              <circle cx="73" cy="52" r="7" fill="#2C231D" />
+              <circle cx="49" cy="49" r="2.5" fill="#FFF" />
+              <circle cx="75" cy="49" r="2.5" fill="#FFF" />
+              <path d="M55 59 L65 59 L60 68 Z" fill="#F6B93B" />
+            </svg>
+          </div>
+          <div class="prompt-body">
+            <p class="prompt-question" id="prompt-text">Apakah ini huruf ...</p>
+            <div class="prompt-tools">
+              <button id="btn-speak-again" class="btn-speak-pill" type="button">
+                <span aria-hidden="true">🔊</span>
+                <span>Ulangi Suara</span>
+              </button>
+              <button id="btn-audio-only" class="btn-audio-pill" type="button" aria-pressed="false" title="Sembunyikan petunjuk huruf di teks soal">
+                <span aria-hidden="true">🎧</span>
+                <span>Suara Saja</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Swipeable Card Stage -->
+        <div class="card-stage" id="card-stage">
+          <div class="swipe-card" id="swipe-card">
+            <span class="swipe-stamp stamp-benar" id="stamp-benar" aria-hidden="true">✓ BENAR</span>
+            <span class="swipe-stamp stamp-salah" id="stamp-salah" aria-hidden="true">✕ SALAH</span>
+
+            <div class="word-chip hidden" id="word-visual">
+              <span class="word-emoji" id="word-emoji" aria-hidden="true">🍎</span>
+              <span class="word-caption" id="word-caption">Apel</span>
+            </div>
+
+            <button id="stimulus-tile" class="letter-display" type="button" aria-label="Dengarkan suara">
+              <span id="stimulus-main" class="letter-main">A</span>
+              <span id="stimulus-sub" class="letter-sub">a</span>
+            </button>
+          </div>
+
+          <p class="swipe-hint" id="swipe-hint">← Geser kiri: Salah · Geser kanan: Benar →</p>
+        </div>
+
+        <!-- Bottom Thumb Zone: Swaps cleanly between Answer Buttons and Feedback+Next -->
+        <div class="thumb-zone">
+          <div class="answer-grid" id="answer-actions">
+            <button id="btn-false" class="btn-thumb btn-salah" type="button">
+              <span class="thumb-icon" aria-hidden="true">✕</span>
+              <span class="thumb-label">SALAH</span>
+            </button>
+            <button id="btn-true" class="btn-thumb btn-benar" type="button">
+              <span class="thumb-icon" aria-hidden="true">✓</span>
+              <span class="thumb-label">BENAR</span>
+            </button>
+          </div>
+
+          <div class="feedback-sheet hidden" id="feedback-sheet" role="status">
+            <div class="feedback-row">
+              <span id="feedback-icon" class="feedback-emoji" aria-hidden="true">🎉</span>
+              <div class="feedback-text">
+                <strong id="feedback-title">Hebat sekali!</strong>
+                <p id="feedback-detail">Ini memang huruf A (a), seperti Apel.</p>
+              </div>
+            </div>
+            <button id="btn-next" class="btn-next-full" type="button">
+              <span>Soal Berikutnya</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: CELEBRATION RESULT -->
+      <section id="screen-result" class="screen" aria-labelledby="result-title">
+        <div class="result-card">
+          <div class="result-stars" id="result-stars"></div>
+          <h2 id="result-title" class="result-title">Hore! Hebat Sekali!</h2>
+          <p id="result-subtitle" class="result-subtitle">Kamu berhasil menjawab 10 dari 10 soal!</p>
+
+          <div class="result-stats">
+            <div class="stat-pill">
+              <span class="stat-label">Benar</span>
+              <strong class="stat-val" id="stat-correct">10 / 10</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Bintang</span>
+              <strong class="stat-val" id="stat-stars">⭐ 10</strong>
+            </div>
+          </div>
+
+          <div class="result-btns">
+            <button id="btn-play-again" class="btn-cta-main" type="button">🔄 Main Lagi</button>
+            <button id="btn-choose-mode" class="btn-outline-full" type="button">🏠 Pilih Level Lain</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: PAPAN SUARA A-Z -->
+      <section id="screen-learn" class="screen" aria-labelledby="learn-title">
+        <div class="learn-top">
+          <h2 id="learn-title" class="section-heading m-0">Papan Suara A–Z</h2>
+          <span class="learn-badge">Sentuh hurufnya 🔊</span>
+        </div>
+
+        <div class="spotlight-card">
+          <div class="spotlight-glyph" id="spotlight-letter">Aa</div>
+          <div class="spotlight-mid">
+            <div class="spotlight-word-row">
+              <span class="spotlight-emoji" id="spotlight-emoji" aria-hidden="true">🍎</span>
+              <span class="spotlight-word" id="spotlight-word"><strong>A</strong>pel</span>
+            </div>
+            <div class="spotlight-phonetic" id="spotlight-phonetic">Dibaca "a" · A untuk Apel</div>
+          </div>
+          <button id="btn-spotlight-speak" class="btn-speak-circle" type="button" aria-label="Ucapkan huruf ini">🔊</button>
+        </div>
+
+        <div class="alpha-grid" id="alphabet-grid" role="list" aria-label="Huruf A sampai Z"></div>
+      </section>
+    </main>
+
+    <!-- Native-Style Bottom Tab Navigation (hidden during active quiz) -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Navigasi utama">
+      <button class="nav-tab active" data-tab="home" type="button">
+        <span class="nav-icon" aria-hidden="true">🏠</span>
+        <span class="nav-label">Beranda</span>
+      </button>
+      <button class="nav-tab" data-tab="play" type="button">
+        <span class="nav-icon" aria-hidden="true">🎮</span>
+        <span class="nav-label">Main</span>
+      </button>
+      <button class="nav-tab" data-tab="learn" type="button">
+        <span class="nav-icon" aria-hidden="true">🔊</span>
+        <span class="nav-label">Papan A–Z</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
