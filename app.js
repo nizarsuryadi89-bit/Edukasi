@@ -313,9 +313,26 @@
     );
   };
 
-  // --- Indonesian Voice Synthesizer ---
+  // --- Dual-Engine Indonesian Voice System (Google MP3 via /api/tts + Browser TTS Fallback) ---
+  // Single persistent HTML5 <audio> element works reliably on Android Tablets, Samsung Tab, and iPad Safari
+  const ttsAudio = new Audio();
+  ttsAudio.preload = 'auto';
+  ttsAudio.playsInline = true;
+
   const activeUtterances = [];
   let speakDelayTimer = null;
+  let currentSpeakToken = 0;
+  const TTS_API_BASE = location.hostname.endsWith('github.io')
+    ? 'https://tebak-huruf-tk-869153583061.asia-south1.run.app'
+    : '';
+  let serverTtsSupported = location.protocol.startsWith('http');
+
+  function cleanSpeechText(raw) {
+    return String(raw || '')
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
 
   function showAudioStatus(message, level) {
     if (!el.audioStatus) return;
@@ -344,16 +361,23 @@
   }
 
   function stopSpeaking() {
+    currentSpeakToken += 1;
     if (speakDelayTimer) { clearTimeout(speakDelayTimer); speakDelayTimer = null; }
+    try {
+      ttsAudio.onplaying = null;
+      ttsAudio.onended = null;
+      ttsAudio.onerror = null;
+      ttsAudio.pause();
+    } catch (_) {}
     if ('speechSynthesis' in window) {
       try { window.speechSynthesis.cancel(); } catch (_) {}
     }
     el.btnSpeakAgain.classList.remove('speaking');
   }
 
-  function speakIndonesian(text, options = {}) {
+  function speakWithBrowserTTS(cleanText, options, token, allowDefaultFallback = true) {
     const { onStarted, onFailed } = options;
-    if (!state.voiceEnabled) return;
+    if (token !== currentSpeakToken) return;
     if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
       if (onFailed) onFailed('unsupported');
       return;
@@ -362,20 +386,28 @@
     const synth = window.speechSynthesis;
     if (speakDelayTimer) { clearTimeout(speakDelayTimer); speakDelayTimer = null; }
 
-    const doSpeak = () => {
+    const doSpeak = (useSystemDefault = false) => {
+      if (token !== currentSpeakToken) return;
       try {
         if (synth.paused) synth.resume();
-        const utter = new SpeechSynthesisUtterance(text);
+        const utter = new SpeechSynthesisUtterance(cleanText);
         utter.lang = 'id-ID';
         utter.rate = 0.88;
-        utter.pitch = 1.1;
+        utter.pitch = 1.08;
         utter.volume = 1;
 
-        const voice = pickIndonesianVoice();
-        if (voice) {
-          state.activeVoice = voice;
-          utter.voice = voice;
-          utter.lang = voice.lang || 'id-ID';
+        const idVoice = pickIndonesianVoice();
+        if (!useSystemDefault && idVoice) {
+          state.activeVoice = idVoice;
+          utter.voice = idVoice;
+          utter.lang = idVoice.lang || 'id-ID';
+        } else if (useSystemDefault) {
+          const allVoices = synth.getVoices() || [];
+          const fallbackVoice = allVoices.find((v) => v.default) || allVoices[0];
+          if (fallbackVoice) {
+            utter.voice = fallbackVoice;
+            utter.lang = fallbackVoice.lang;
+          }
         }
 
         let started = false;
@@ -389,16 +421,23 @@
         };
 
         utter.onstart = () => {
+          if (token !== currentSpeakToken) return;
           started = true;
           if (watchdog) { clearTimeout(watchdog); watchdog = null; }
           el.btnSpeakAgain.classList.add('speaking');
-          if (onStarted) onStarted();
+          if (onStarted) onStarted('browser-tts');
         };
 
         utter.onend = cleanup;
         utter.onerror = (evt) => {
           cleanup();
+          if (token !== currentSpeakToken) return;
           if (!started && evt && evt.error !== 'interrupted' && evt.error !== 'canceled') {
+            // On tablets missing Indonesian TTS pack, retry once with default device voice
+            if (!useSystemDefault && allowDefaultFallback && (evt.error === 'language-unavailable' || evt.error === 'voice-unavailable')) {
+              doSpeak(true);
+              return;
+            }
             if (onFailed) onFailed(evt.error || 'error');
           }
         };
@@ -408,8 +447,11 @@
 
         if (onFailed) {
           watchdog = setTimeout(() => {
-            if (!started && !synth.speaking) { cleanup(); onFailed('silent'); }
-          }, 1200);
+            if (token === currentSpeakToken && !started && !synth.speaking) {
+              cleanup();
+              onFailed('silent');
+            }
+          }, 1400);
         }
       } catch (_) {
         if (onFailed) onFailed('exception');
@@ -418,10 +460,69 @@
 
     if (synth.speaking || synth.pending) {
       try { synth.cancel(); } catch (_) {}
-      speakDelayTimer = setTimeout(() => { speakDelayTimer = null; doSpeak(); }, 65);
+      speakDelayTimer = setTimeout(() => { speakDelayTimer = null; doSpeak(false); }, 65);
     } else {
-      doSpeak();
+      doSpeak(false);
     }
+  }
+
+  function speakIndonesian(text, options = {}) {
+    const { onStarted, onFailed } = options;
+    if (!state.voiceEnabled) return;
+    const cleanText = cleanSpeechText(text);
+    if (!cleanText) return;
+
+    const token = ++currentSpeakToken;
+    if (speakDelayTimer) { clearTimeout(speakDelayTimer); speakDelayTimer = null; }
+    if ('speechSynthesis' in window) {
+      try { if (window.speechSynthesis.speaking || window.speechSynthesis.pending) window.speechSynthesis.cancel(); } catch (_) {}
+    }
+
+    // Engine 1: Play real Google Indonesian MP3 via /api/tts (100% reliable on Android Tablets & iPads)
+    if (serverTtsSupported && navigator.onLine !== false) {
+      let started = false;
+      let fellBack = false;
+
+      const triggerFallback = () => {
+        if (fellBack || started || token !== currentSpeakToken) return;
+        fellBack = true;
+        ttsAudio.onplaying = null;
+        ttsAudio.onended = null;
+        ttsAudio.onerror = null;
+        el.btnSpeakAgain.classList.remove('speaking');
+        speakWithBrowserTTS(cleanText, options, token);
+      };
+
+      try {
+        ttsAudio.pause();
+        ttsAudio.onplaying = () => {
+          if (token !== currentSpeakToken) return;
+          started = true;
+          el.btnSpeakAgain.classList.add('speaking');
+          if (onStarted) onStarted('google-mp3');
+        };
+        ttsAudio.onended = () => {
+          if (token === currentSpeakToken) el.btnSpeakAgain.classList.remove('speaking');
+        };
+        ttsAudio.onerror = () => {
+          triggerFallback();
+        };
+
+        ttsAudio.src = `${TTS_API_BASE}/api/tts?text=${encodeURIComponent(cleanText)}`;
+        ttsAudio.playbackRate = 0.96;
+        const p = ttsAudio.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => triggerFallback());
+        }
+        return;
+      } catch (_) {
+        triggerFallback();
+        return;
+      }
+    }
+
+    // Engine 2: Browser Web Speech API fallback (for offline PWA or static GitHub Pages)
+    speakWithBrowserTTS(cleanText, options, token);
   }
 
   // --- Helpers ---
@@ -1300,9 +1401,14 @@
         showAudioStatus('🔊 Memutar suara uji coba...', '');
 
         speakIndonesian('Halo! Ini suara Bubu. Ayo belajar membaca, menulis, dan berhitung!', {
-          onStarted: () => showAudioStatus('✅ Suara bicara & efek musik aktif!', 'ok'),
+          onStarted: (engine) => showAudioStatus(
+            engine === 'google-mp3'
+              ? '✅ Suara Google Bahasa Indonesia & efek musik aktif!'
+              : '✅ Suara perangkat & efek musik aktif!',
+            'ok'
+          ),
           onFailed: () => showAudioStatus(
-            '🎵 Efek musik aktif, tetapi suara bicara (TTS) tidak tersedia di browser/pratinjau ini. Buka langsung di Chrome Android / Safari iOS dan naikkan volume media HP.',
+            '🎵 Efek musik aktif, tetapi suara bicara gagal diputar. Pastikan volume media tablet nyala dan koneksi internet aktif.',
             'warn'
           )
         });
