@@ -1,64 +1,64 @@
 /* =========================================================
-   Calistung TK — Studio Avatar & Seragam (Level 10 · v8)
-   Bongkar pasang karakter, rambut/hijab, baju & seragam profesi,
-   topi, dan sepatu, lengkap dengan suara Google Indonesia,
-   tombol Acak, mode Bebas & mode Misi Profesi.
+   Calistung TK — Studio Avatar & Seragam (Level 10 · v9)
+   Chibi Pazu-style character with thick outlines, glossy eyes,
+   pink podium, sleek black bob hair, round glasses, headphones,
+   and mix-and-match uniforms, outfits, hats & shoes!
    ========================================================= */
 
 (() => {
   'use strict';
 
   const SKIN_TONES = [
-    { id: 'cerah', name: 'Cerah', hex: '#FDE0C8', shadow: '#F3C39D' },
-    { id: 'langsat', name: 'Kuning Langsat', hex: '#F6CCA4', shadow: '#E2AC7C' },
-    { id: 'sawo', name: 'Sawo Matang', hex: '#D89E6F', shadow: '#BA7E50' },
+    { id: 'cerah', name: 'Cerah', hex: '#FCD5B5', shadow: '#EEB48C' },
+    { id: 'langsat', name: 'Kuning Langsat', hex: '#F4C49C', shadow: '#DDA274' },
+    { id: 'sawo', name: 'Sawo Matang', hex: '#D89A6C', shadow: '#B97B4E' },
     { id: 'manis', name: 'Cokelat Manis', hex: '#A96E44', shadow: '#89522D' }
   ];
 
   const HAIRS = [
-    { id: 'pendek', name: 'Pendek', emoji: '👦', color: '#2E231D' },
-    { id: 'kuncir', name: 'Kuncir Dua', emoji: '👧', color: '#3B281E' },
-    { id: 'poni', name: 'Poni Manis', emoji: '🧒', color: '#4A3122' },
+    { id: 'bob', name: 'Bob Poni', emoji: '👩', color: '#1F1B1C' },
+    { id: 'kuncir', name: 'Kuncir Dua', emoji: '👧', color: '#2B211D' },
+    { id: 'pendek', name: 'Pendek', emoji: '👦', color: '#1F1B1C' },
     { id: 'keriting', name: 'Keriting', emoji: '🧑', color: '#2B1F1A' },
     { id: 'hijab', name: 'Hijab Pink', emoji: '🧕', color: '#EC4899' },
-    { id: 'peci', name: 'Rambut Peci', emoji: '🧢', color: '#2E231D' }
+    { id: 'peci', name: 'Rambut Peci', emoji: '🧢', color: '#1F1B1C' }
   ];
 
   const FACES = [
+    { id: 'bulat', name: 'Kacamata', emoji: '🤓' },
     { id: 'ceria', name: 'Senyum', emoji: '😊' },
     { id: 'tawa', name: 'Tertawa', emoji: '😄' },
-    { id: 'kacamata', name: 'Kacamata', emoji: '🤓' },
     { id: 'malu', name: 'Pipi Merah', emoji: '☺️' }
   ];
 
   const OUTFITS = [
+    { id: 'kasual', name: 'Kasual Jeans', emoji: '👖', speech: 'Baju Kasual dan Celana Jins' },
     { id: 'tk', name: 'Seragam TK', emoji: '🏫', speech: 'Seragam anak TK' },
     { id: 'dokter', name: 'Dokter Cilik', emoji: '👩‍⚕️', speech: 'Seragam Dokter Cilik' },
     { id: 'polisi', name: 'Polisi Cilik', emoji: '👮', speech: 'Seragam Polisi Cilik' },
     { id: 'pemadam', name: 'Pemadam', emoji: '🚒', speech: 'Seragam Pemadam Kebakaran' },
     { id: 'astronot', name: 'Astronot', emoji: '👨‍🚀', speech: 'Baju Astronot' },
     { id: 'koki', name: 'Koki Cilik', emoji: '👩‍🍳', speech: 'Seragam Koki Cilik' },
-    { id: 'batik', name: 'Batik Indah', emoji: '🇮🇩', speech: 'Baju Batik Nusantara' },
-    { id: 'super', name: 'Pahlawan', emoji: '🦸', speech: 'Kostum Pahlawan Super' }
+    { id: 'batik', name: 'Batik Indah', emoji: '🇮🇩', speech: 'Baju Batik Nusantara' }
   ];
 
   const HATS = [
+    { id: 'headphone', name: 'Headphone', emoji: '🎧' },
     { id: 'none', name: 'Tanpa Topi', emoji: '🚫' },
     { id: 'tk', name: 'Topi TK', emoji: '🎓' },
     { id: 'dokter', name: 'Topi Dokter', emoji: '🧢' },
     { id: 'polisi', name: 'Topi Polisi', emoji: '👮' },
     { id: 'pemadam', name: 'Helm Api', emoji: '⛑️' },
     { id: 'astronot', name: 'Helm Bulan', emoji: '🪐' },
-    { id: 'koki', name: 'Topi Koki', emoji: '👨‍🍳' },
-    { id: 'mahkota', name: 'Mahkota', emoji: '👑' }
+    { id: 'koki', name: 'Topi Koki', emoji: '👨‍🍳' }
   ];
 
   const SHOES = [
-    { id: 'hitam', name: 'Sepatu Sekolah', emoji: '👞', color: '#2B2523' },
-    { id: 'merah', name: 'Kets Merah', emoji: '👟', color: '#EF4444' },
-    { id: 'biru', name: 'Kets Biru', emoji: '🥿', color: '#3B82F6' },
-    { id: 'kuning', name: 'Bot Kuning', emoji: '🥾', color: '#F59E0B' },
-    { id: 'putih', name: 'Bot Astronot', emoji: '🥾', color: '#E2E8F0' }
+    { id: 'krem', name: 'Kets Krem', emoji: '👟', color: '#E8D5B7', sole: '#FFFFFF' },
+    { id: 'hitam', name: 'Sepatu TK', emoji: '👞', color: '#262120', sole: '#475569' },
+    { id: 'merah', name: 'Kets Merah', emoji: '👟', color: '#EF4444', sole: '#FFFFFF' },
+    { id: 'biru', name: 'Kets Biru', emoji: '🥿', color: '#3B82F6', sole: '#FFFFFF' },
+    { id: 'kuning', name: 'Bot Kuning', emoji: '🥾', color: '#F59E0B', sole: '#78350F' }
   ];
 
   const MISSIONS = [
@@ -120,23 +120,24 @@
 
   const TABS = [
     { id: 'outfit', label: '👕 Baju' },
-    { id: 'hat', label: '🎩 Topi' },
+    { id: 'hat', label: '🎧 Topi' },
     { id: 'hair', label: '💇 Rambut' },
-    { id: 'face', label: '😊 Wajah' },
+    { id: 'face', label: '🤓 Wajah' },
     { id: 'shoes', label: '👟 Sepatu' }
   ];
 
+  // Default matches the user's uploaded chibi character!
   const aState = {
     mode: 'free', // 'free' | 'mission'
     activeTab: 'outfit',
     missionIndex: 0,
     missionDone: false,
     skin: 'cerah',
-    hair: 'pendek',
-    face: 'ceria',
-    outfit: 'tk',
-    hat: 'none',
-    shoes: 'hitam'
+    hair: 'bob',
+    face: 'bulat',
+    outfit: 'kasual',
+    hat: 'headphone',
+    shoes: 'krem'
   };
 
   const $ = (id) => document.getElementById(id);
@@ -176,256 +177,319 @@
     const ss = skinObj.shadow;
     const hc = hairObj.color;
     const sc = shoeObj.color;
+    const sole = shoeObj.sole;
+    const ink = '#1E1818';
 
-    // Back Hair (behind head)
+    // Back Hair (behind head & shoulders)
     let backHair = '';
-    if (aState.hair === 'kuncir') {
+    if (aState.hair === 'bob') {
       backHair = `
-        <circle cx="84" cy="116" r="24" fill="${hc}" stroke="#2A1F18" stroke-width="4" />
-        <circle cx="216" cy="116" r="24" fill="${hc}" stroke="#2A1F18" stroke-width="4" />
-        <circle cx="102" cy="108" r="7" fill="#EC4899" />
-        <circle cx="198" cy="108" r="7" fill="#EC4899" />
+        <path d="M84 94 C78 134 78 176 88 192 C104 198 118 192 124 184 L176 184 C182 192 196 198 212 192 C222 176 222 134 216 94 C210 42 90 42 84 94 Z"
+              fill="${hc}" stroke="${ink}" stroke-width="5.5" stroke-linejoin="round" />
+      `;
+    } else if (aState.hair === 'kuncir') {
+      backHair = `
+        <circle cx="76" cy="116" r="24" fill="${hc}" stroke="${ink}" stroke-width="5" />
+        <circle cx="224" cy="116" r="24" fill="${hc}" stroke="${ink}" stroke-width="5" />
+        <circle cx="94" cy="108" r="8" fill="#EC4899" stroke="${ink}" stroke-width="3" />
+        <circle cx="206" cy="108" r="8" fill="#EC4899" stroke="${ink}" stroke-width="3" />
       `;
     } else if (aState.hair === 'keriting') {
       backHair = `
-        <circle cx="96" cy="100" r="26" fill="${hc}" />
-        <circle cx="204" cy="100" r="26" fill="${hc}" />
-        <circle cx="116" cy="72" r="26" fill="${hc}" />
-        <circle cx="184" cy="72" r="26" fill="${hc}" />
-        <circle cx="150" cy="64" r="28" fill="${hc}" />
+        <g fill="${hc}" stroke="${ink}" stroke-width="4.5">
+          <circle cx="92" cy="96" r="25" />
+          <circle cx="208" cy="96" r="25" />
+          <circle cx="114" cy="64" r="25" />
+          <circle cx="186" cy="64" r="25" />
+          <circle cx="150" cy="54" r="27" />
+        </g>
       `;
     } else if (aState.hair === 'hijab') {
       backHair = `
-        <path d="M90 112 C90 54 210 54 210 112 L218 188 C218 202 188 212 150 212 C112 212 82 202 82 188 Z" fill="#F472B6" stroke="#9D174D" stroke-width="4.5" />
+        <path d="M86 106 C86 46 214 46 214 106 L222 188 C222 204 190 214 150 214 C110 214 78 204 78 188 Z"
+              fill="#F472B6" stroke="${ink}" stroke-width="5.5" />
       `;
     }
 
-    // Front Hair (above forehead)
+    // Front Hair (forehead & bangs)
     let frontHair = '';
-    if (aState.hair === 'pendek') {
-      frontHair = `<path d="M98 104 C98 58 202 58 202 104 C186 82 162 80 150 86 C134 78 112 84 98 104 Z" fill="${hc}" />`;
+    if (aState.hair === 'bob') {
+      frontHair = `
+        <!-- Sleek side-swept bob & signature parted bangs -->
+        <path d="M90 106 C92 48 208 48 210 106 C202 80 182 68 150 70 C118 68 98 80 90 106 Z" fill="${hc}" />
+        <path d="M150 64 C144 80 132 94 120 96 C132 90 142 78 148 64 Z" fill="${hc}" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round" />
+        <path d="M150 64 C156 80 168 94 180 96 C168 90 158 78 152 64 Z" fill="${hc}" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round" />
+        <line x1="150" y1="54" x2="150" y2="70" stroke="#3B3536" stroke-width="2.5" stroke-dasharray="4 3" />
+      `;
     } else if (aState.hair === 'kuncir') {
-      frontHair = `<path d="M98 106 C100 58 200 58 202 106 C182 88 164 82 150 92 C136 82 118 88 98 106 Z" fill="${hc}" />`;
-    } else if (aState.hair === 'poni') {
-      frontHair = `<path d="M96 108 C98 58 202 58 204 108 L184 98 L166 106 L150 96 L134 106 L116 98 Z" fill="${hc}" />`;
+      frontHair = `<path d="M90 106 C94 50 206 50 210 106 C190 84 168 78 150 88 C132 78 110 84 90 106 Z" fill="${hc}" />`;
+    } else if (aState.hair === 'pendek') {
+      frontHair = `<path d="M90 104 C92 50 208 50 210 104 C192 80 168 78 150 84 C132 78 108 80 90 104 Z" fill="${hc}" />`;
     } else if (aState.hair === 'keriting') {
-      frontHair = `<path d="M100 100 C114 78 134 86 150 80 C166 86 186 78 200 100 C186 68 114 68 100 100 Z" fill="${hc}" />`;
+      frontHair = `<path d="M94 98 C110 74 132 82 150 76 C168 82 190 74 206 98 C190 62 110 62 94 98 Z" fill="${hc}" />`;
     } else if (aState.hair === 'hijab') {
-      frontHair = `<path d="M94 114 C94 52 206 52 206 114 C190 88 170 80 150 80 C130 80 110 88 94 114 Z" fill="#EC4899" stroke="#9D174D" stroke-width="4" />`;
+      frontHair = `<path d="M90 112 C90 48 210 48 210 112 C192 84 170 76 150 76 C130 76 108 84 90 112 Z" fill="#EC4899" stroke="${ink}" stroke-width="5" />`;
     } else if (aState.hair === 'peci') {
       frontHair = `
-        <path d="M98 104 C98 64 202 64 202 104 C180 86 120 86 98 104 Z" fill="${hc}" />
-        <path d="M106 86 L106 58 C106 50 194 50 194 58 L194 86 Z" fill="#1F2937" stroke="#111827" stroke-width="4" />
-        <line x1="110" y1="78" x2="190" y2="78" stroke="#FBBF24" stroke-width="3" />
+        <path d="M92 102 C94 58 206 58 208 102 C184 82 116 82 92 102 Z" fill="${hc}" />
+        <path d="M104 82 L104 52 C104 44 196 44 196 52 L196 82 Z" fill="#1F2937" stroke="${ink}" stroke-width="5" />
+        <line x1="108" y1="74" x2="192" y2="74" stroke="#FBBF24" stroke-width="3.5" />
       `;
     }
 
-    // Face Expression
+    // Chibi Blush + Big Glossy Eyes + Expression
+    const bigEyes = `
+      <!-- Soft rosy nose-bridge & cheek blush -->
+      <ellipse cx="150" cy="126" rx="34" ry="12" fill="#FF7B89" opacity="0.34" />
+      <ellipse cx="114" cy="128" rx="11" ry="7" fill="#FF7B89" opacity="0.45" />
+      <ellipse cx="186" cy="128" rx="11" ry="7" fill="#FF7B89" opacity="0.45" />
+      <!-- Left Eye -->
+      <ellipse cx="126" cy="116" rx="16" ry="18" fill="#FFFFFF" stroke="${ink}" stroke-width="4" />
+      <circle cx="128" cy="117" r="11" fill="url(#irisGrad)" />
+      <circle cx="128" cy="117" r="5.5" fill="#1E1012" />
+      <circle cx="133" cy="110" r="4" fill="#FFFFFF" />
+      <circle cx="122" cy="123" r="2" fill="#FFFFFF" />
+      <path d="M109 109 Q114 102 120 102" fill="none" stroke="${ink}" stroke-width="3.5" stroke-linecap="round" />
+      <!-- Right Eye -->
+      <ellipse cx="174" cy="116" rx="16" ry="18" fill="#FFFFFF" stroke="${ink}" stroke-width="4" />
+      <circle cx="172" cy="117" r="11" fill="url(#irisGrad)" />
+      <circle cx="172" cy="117" r="5.5" fill="#1E1012" />
+      <circle cx="177" cy="110" r="4" fill="#FFFFFF" />
+      <circle cx="166" cy="123" r="2" fill="#FFFFFF" />
+      <path d="M191 109 Q186 102 180 102" fill="none" stroke="${ink}" stroke-width="3.5" stroke-linecap="round" />
+      <!-- Cute tiny nose -->
+      <path d="M147 127 Q150 123 153 127" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round" />
+    `;
+
     let faceMarkup = '';
-    if (aState.face === 'ceria') {
+    if (aState.face === 'bulat') {
       faceMarkup = `
-        <circle cx="130" cy="118" r="6" fill="#2A1F18" />
-        <circle cx="170" cy="118" r="6" fill="#2A1F18" />
-        <circle cx="132" cy="116" r="2" fill="#FFFFFF" />
-        <circle cx="172" cy="116" r="2" fill="#FFFFFF" />
-        <path d="M136 136 Q150 148 164 136" fill="none" stroke="#2A1F18" stroke-width="4" stroke-linecap="round" />
+        ${bigEyes}
+        <!-- Tiny cute mouth -->
+        <path d="M146 138 L154 138" stroke="#A64B52" stroke-width="3.5" stroke-linecap="round" />
+        <!-- Signature Big Round Glasses -->
+        <circle cx="124" cy="118" r="24" fill="rgba(255, 255, 255, 0.12)" stroke="${ink}" stroke-width="5" />
+        <circle cx="176" cy="118" r="24" fill="rgba(255, 255, 255, 0.12)" stroke="${ink}" stroke-width="5" />
+        <path d="M148 117 Q150 114 152 117" fill="none" stroke="${ink}" stroke-width="4.5" stroke-linecap="round" />
+      `;
+    } else if (aState.face === 'ceria') {
+      faceMarkup = `
+        ${bigEyes}
+        <path d="M141 137 Q150 146 159 137" fill="none" stroke="${ink}" stroke-width="3.8" stroke-linecap="round" />
       `;
     } else if (aState.face === 'tawa') {
       faceMarkup = `
-        <path d="M123 118 Q130 110 137 118" fill="none" stroke="#2A1F18" stroke-width="4" stroke-linecap="round" />
-        <path d="M163 118 Q170 110 177 118" fill="none" stroke="#2A1F18" stroke-width="4" stroke-linecap="round" />
-        <path d="M134 133 Q150 152 166 133 Z" fill="#EF4444" stroke="#2A1F18" stroke-width="3.5" stroke-linejoin="round" />
-      `;
-    } else if (aState.face === 'kacamata') {
-      faceMarkup = `
-        <circle cx="130" cy="118" r="5" fill="#2A1F18" />
-        <circle cx="170" cy="118" r="5" fill="#2A1F18" />
-        <circle cx="130" cy="118" r="14" fill="rgba(186, 230, 253, 0.35)" stroke="#1E293B" stroke-width="3.5" />
-        <circle cx="170" cy="118" r="14" fill="rgba(186, 230, 253, 0.35)" stroke="#1E293B" stroke-width="3.5" />
-        <line x1="144" y1="118" x2="156" y2="118" stroke="#1E293B" stroke-width="3.5" />
-        <path d="M138 138 Q150 146 162 138" fill="none" stroke="#2A1F18" stroke-width="3.5" stroke-linecap="round" />
+        <ellipse cx="114" cy="126" rx="11" ry="7" fill="#FF7B89" opacity="0.5" />
+        <ellipse cx="186" cy="126" rx="11" ry="7" fill="#FF7B89" opacity="0.5" />
+        <path d="M114 116 Q126 104 138 116" fill="none" stroke="${ink}" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M162 116 Q174 104 186 116" fill="none" stroke="${ink}" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M137 132 Q150 150 163 132 Z" fill="#EF4444" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round" />
       `;
     } else {
       faceMarkup = `
-        <circle cx="130" cy="118" r="6" fill="#2A1F18" />
-        <circle cx="170" cy="118" r="6" fill="#2A1F18" />
-        <ellipse cx="115" cy="130" rx="8" ry="5" fill="#FB7185" opacity="0.7" />
-        <ellipse cx="185" cy="130" rx="8" ry="5" fill="#FB7185" opacity="0.7" />
-        <path d="M140 137 Q150 145 160 137" fill="none" stroke="#2A1F18" stroke-width="3.8" stroke-linecap="round" />
+        ${bigEyes}
+        <ellipse cx="114" cy="129" rx="14" ry="8" fill="#FB7185" opacity="0.65" />
+        <ellipse cx="186" cy="129" rx="14" ry="8" fill="#FB7185" opacity="0.65" />
+        <path d="M144 138 Q150 143 156 138" fill="none" stroke="${ink}" stroke-width="3.5" stroke-linecap="round" />
       `;
     }
 
-    // Outfit & Uniforms
+    // Chibi Outfits & Wide-Leg Pants / Uniforms (fitting y: 174..292)
     let outfitMarkup = '';
-    if (aState.outfit === 'tk') {
+    let hasBareArms = false;
+
+    if (aState.outfit === 'kasual') {
+      hasBareArms = true;
       outfitMarkup = `
-        <!-- White Shirt + Blue Vest & Shorts/Skirt -->
-        <path d="M104 176 L196 176 L206 254 L94 254 Z" fill="#FFFFFF" stroke="#2A1F18" stroke-width="4.5" stroke-linejoin="round" />
-        <path d="M114 176 L136 176 L136 246 L100 246 Z" fill="#3B82F6" />
-        <path d="M186 176 L164 176 L164 246 L200 246 Z" fill="#3B82F6" />
-        <polygon points="150,180 142,202 150,214 158,202" fill="#EF4444" stroke="#2A1F18" stroke-width="2.5" />
-        <rect x="100" y="246" width="100" height="44" rx="8" fill="#1D4ED8" stroke="#2A1F18" stroke-width="4.5" />
-        <line x1="150" y1="266" x2="150" y2="290" stroke="#2A1F18" stroke-width="4" />
+        <!-- Cute White Top + Pearl Collar -->
+        <path d="M126 174 L174 174 L182 222 L118 222 Z" fill="#FFFFFF" stroke="${ink}" stroke-width="5" stroke-linejoin="round" />
+        <g fill="#FFFFFF" stroke="${ink}" stroke-width="2.5">
+          <circle cx="134" cy="178" r="4" /><circle cx="142" cy="182" r="4" /><circle cx="150" cy="183" r="4" />
+          <circle cx="158" cy="182" r="4" /><circle cx="166" cy="178" r="4" />
+        </g>
+        <!-- Belt -->
+        <rect x="118" y="220" width="64" height="10" rx="3" fill="#475569" stroke="${ink}" stroke-width="4" />
+        <rect x="145" y="220" width="10" height="10" rx="2" fill="#CBD5E1" stroke="${ink}" stroke-width="2.5" />
+        <!-- Flared Blue Denim Jeans -->
+        <path d="M118 228 L182 228 L198 294 L156 294 L150 256 L144 294 L102 294 Z"
+              fill="#6D8CA8" stroke="${ink}" stroke-width="5" stroke-linejoin="round" />
+        <!-- Cute denim highlights & knee patch -->
+        <ellipse cx="122" cy="256" rx="8" ry="4.5" fill="#F8FAFC" stroke="${ink}" stroke-width="3" />
+        <ellipse cx="174" cy="272" rx="10" ry="5.5" fill="#F8FAFC" stroke="${ink}" stroke-width="3" />
+        <rect x="128" y="284" width="5" height="8" rx="1" fill="#FACC15" stroke="${ink}" stroke-width="2" />
+      `;
+    } else if (aState.outfit === 'tk') {
+      outfitMarkup = `
+        <path d="M118 174 L182 174 L186 232 L114 232 Z" fill="#FFFFFF" stroke="${ink}" stroke-width="5" stroke-linejoin="round" />
+        <path d="M122 174 L138 174 L138 228 L114 228 Z" fill="#3B82F6" />
+        <path d="M178 174 L162 174 L162 228 L186 228 Z" fill="#3B82F6" />
+        <polygon points="150,178 143,198 150,208 157,198" fill="#EF4444" stroke="${ink}" stroke-width="2.5" />
+        <path d="M114 230 L186 230 L194 290 L154 290 L150 258 L146 290 L106 290 Z" fill="#1D4ED8" stroke="${ink}" stroke-width="5" stroke-linejoin="round" />
       `;
     } else if (aState.outfit === 'dokter') {
       outfitMarkup = `
-        <path d="M100 176 L200 176 L210 286 L90 286 Z" fill="#F8FAFC" stroke="#2A1F18" stroke-width="4.5" stroke-linejoin="round" />
-        <polygon points="136,176 164,176 150,216" fill="#38BDF8" />
-        <line x1="150" y1="216" x2="150" y2="286" stroke="#CBD5E1" stroke-width="3.5" />
-        <!-- Stethoscope -->
-        <path d="M126 178 C124 214 176 214 174 178" fill="none" stroke="#0F172A" stroke-width="5" stroke-linecap="round" />
-        <circle cx="150" cy="218" r="8" fill="#94A3B8" stroke="#0F172A" stroke-width="3" />
-        <!-- Red Cross Badge -->
-        <rect x="166" y="228" width="20" height="20" rx="4" fill="#FEE2E2" />
-        <path d="M176 232 L176 244 M170 238 L182 238" stroke="#EF4444" stroke-width="4" stroke-linecap="round" />
+        <path d="M114 174 L186 174 L196 286 L104 286 Z" fill="#F8FAFC" stroke="${ink}" stroke-width="5" stroke-linejoin="round" />
+        <polygon points="136,174 164,174 150,210" fill="#38BDF8" />
+        <line x1="150" y1="210" x2="150" y2="286" stroke="#CBD5E1" stroke-width="3.5" />
+        <path d="M128 176 C126 212 174 212 172 176" fill="none" stroke="${ink}" stroke-width="4.5" stroke-linecap="round" />
+        <circle cx="150" cy="214" r="7.5" fill="#94A3B8" stroke="${ink}" stroke-width="3" />
+        <rect x="162" y="226" width="18" height="18" rx="4" fill="#FEE2E2" />
+        <path d="M171 230 L171 240 M166 235 L176 235" stroke="#EF4444" stroke-width="3.5" stroke-linecap="round" />
       `;
     } else if (aState.outfit === 'polisi') {
       outfitMarkup = `
-        <path d="M104 176 L196 176 L202 252 L98 252 Z" fill="#A17B54" stroke="#2A1F18" stroke-width="4.5" stroke-linejoin="round" />
-        <rect x="98" y="242" width="104" height="14" fill="#1E293B" />
-        <rect x="142" y="241" width="16" height="16" rx="3" fill="#FACC15" />
-        <rect x="100" y="254" width="100" height="36" rx="8" fill="#6B4F35" stroke="#2A1F18" stroke-width="4.5" />
-        <line x1="150" y1="268" x2="150" y2="290" stroke="#2A1F18" stroke-width="4" />
-        <!-- Police Badge -->
-        <polygon points="172,196 176,204 184,205 178,211 179,219 172,215 165,219 166,211 160,205 168,204" fill="#FACC15" stroke="#78350F" stroke-width="2" />
+        <path d="M118 174 L182 174 L186 234 L114 234 Z" fill="#A17B54" stroke="${ink}" stroke-width="5" stroke-linejoin="round" />
+        <rect x="114" y="226" width="72" height="12" fill="#1E293B" stroke="${ink}" stroke-width="3" />
+        <rect x="143" y="225" width="14" height="14" rx="3" fill="#FACC15" stroke="${ink}" stroke-width="2.5" />
+        <polygon points="168,192 171,199 178,200 173,205 174,212 168,208 162,212 163,205 158,200 165,199" fill="#FACC15" stroke="${ink}" stroke-width="2" />
+        <path d="M114 238 L186 238 L194 292 L154 292 L150 260 L146 292 L106 292 Z" fill="#6B4F35" stroke="${ink}" stroke-width="5" stroke-linejoin="round" />
       `;
     } else if (aState.outfit === 'pemadam') {
       outfitMarkup = `
-        <path d="M100 176 L200 176 L208 260 L92 260 Z" fill="#DC2626" stroke="#2A1F18" stroke-width="4.5" stroke-linejoin="round" />
-        <rect x="95" y="220" width="110" height="12" fill="#FACC15" />
-        <rect x="94" y="238" width="112" height="10" fill="#E2E8F0" />
-        <rect x="100" y="256" width="100" height="34" rx="8" fill="#991B1B" stroke="#2A1F18" stroke-width="4.5" />
-        <line x1="150" y1="268" x2="150" y2="290" stroke="#2A1F18" stroke-width="4" />
+        <path d="M114 174 L186 174 L190 242 L110 242 Z" fill="#DC2626" stroke="${ink}" stroke-width="5" stroke-linejoin="round" />
+        <rect x="112" y="212" width="76" height="10" fill="#FACC15" />
+        <rect x="111" y="226" width="78" height="8" fill="#E2E8F0" />
+        <path d="M112 242 L188 242 L194 292 L154 292 L150 260 L146 292 L106 292 Z" fill="#991B1B" stroke="${ink}" stroke-width="5" stroke-linejoin="round" />
       `;
     } else if (aState.outfit === 'astronot') {
       outfitMarkup = `
-        <path d="M98 176 L202 176 L210 288 L90 288 Z" fill="#F1F5F9" stroke="#334155" stroke-width="4.5" stroke-linejoin="round" />
-        <rect x="124" y="198" width="52" height="36" rx="8" fill="#E2E8F0" stroke="#475569" stroke-width="3" />
-        <circle cx="138" cy="216" r="6" fill="#EF4444" />
-        <circle cx="154" cy="216" r="6" fill="#3B82F6" />
-        <rect x="95" y="246" width="110" height="12" fill="#F97316" />
-        <line x1="150" y1="264" x2="150" y2="288" stroke="#334155" stroke-width="4" />
+        <path d="M112 174 L188 174 L196 290 L104 290 Z" fill="#F1F5F9" stroke="${ink}" stroke-width="5" stroke-linejoin="round" />
+        <rect x="128" y="194" width="44" height="32" rx="8" fill="#E2E8F0" stroke="${ink}" stroke-width="3.5" />
+        <circle cx="140" cy="210" r="5" fill="#EF4444" />
+        <circle cx="156" cy="210" r="5" fill="#3B82F6" />
+        <rect x="110" y="238" width="80" height="10" fill="#F97316" />
+        <line x1="150" y1="256" x2="150" y2="290" stroke="${ink}" stroke-width="4.5" />
       `;
     } else if (aState.outfit === 'koki') {
       outfitMarkup = `
-        <path d="M104 176 L196 176 L204 282 L96 282 Z" fill="#FFFFFF" stroke="#2A1F18" stroke-width="4.5" stroke-linejoin="round" />
-        <path d="M112 204 L188 204 L194 282 L106 282 Z" fill="#FEF3C7" stroke="#D97706" stroke-width="3" />
-        <path d="M138 176 L150 192 L162 176 Z" fill="#EF4444" />
-        <circle cx="150" cy="236" r="14" fill="#FDE68A" />
-        <text x="150" y="242" text-anchor="middle" font-size="16">🧁</text>
-      `;
-    } else if (aState.outfit === 'batik') {
-      outfitMarkup = `
-        <path d="M104 176 L196 176 L206 258 L94 258 Z" fill="#B45309" stroke="#2A1F18" stroke-width="4.5" stroke-linejoin="round" />
-        <!-- Batik motifs -->
-        <g fill="#FCD34D" opacity="0.85">
-          <circle cx="126" cy="202" r="7" /><circle cx="150" cy="218" r="7" /><circle cx="174" cy="202" r="7" />
-          <circle cx="126" cy="234" r="7" /><circle cx="174" cy="234" r="7" />
-        </g>
-        <rect x="100" y="254" width="100" height="36" rx="8" fill="#1E293B" stroke="#2A1F18" stroke-width="4.5" />
-        <line x1="150" y1="268" x2="150" y2="290" stroke="#2A1F18" stroke-width="4" />
+        <path d="M118 174 L182 174 L188 286 L112 286 Z" fill="#FFFFFF" stroke="${ink}" stroke-width="5" stroke-linejoin="round" />
+        <path d="M122 204 L178 204 L184 286 L116 286 Z" fill="#FEF3C7" stroke="#D97706" stroke-width="3.5" />
+        <path d="M140 174 L150 188 L160 174 Z" fill="#EF4444" />
+        <text x="150" y="242" text-anchor="middle" font-size="18">🧁</text>
       `;
     } else {
-      // Super hero
+      // Batik Nusantara
       outfitMarkup = `
-        <!-- Cape -->
-        <path d="M104 178 L72 276 L228 276 L196 178 Z" fill="#EF4444" stroke="#2A1F18" stroke-width="4" />
-        <path d="M104 176 L196 176 L202 254 L98 254 Z" fill="#2563EB" stroke="#2A1F18" stroke-width="4.5" stroke-linejoin="round" />
-        <polygon points="150,192 156,206 170,208 160,218 162,232 150,225 138,232 140,218 130,208 144,206" fill="#FACC15" stroke="#854D0E" stroke-width="2.5" />
-        <rect x="98" y="244" width="104" height="12" fill="#FACC15" />
-        <rect x="100" y="254" width="100" height="36" rx="8" fill="#1D4ED8" stroke="#2A1F18" stroke-width="4.5" />
-        <line x1="150" y1="268" x2="150" y2="290" stroke="#2A1F18" stroke-width="4" />
+        <path d="M118 174 L182 174 L188 240 L112 240 Z" fill="#B45309" stroke="${ink}" stroke-width="5" stroke-linejoin="round" />
+        <g fill="#FCD34D" opacity="0.9">
+          <circle cx="132" cy="196" r="6" /><circle cx="150" cy="212" r="6" /><circle cx="168" cy="196" r="6" />
+          <circle cx="132" cy="226" r="6" /><circle cx="168" cy="226" r="6" />
+        </g>
+        <path d="M114 238 L186 238 L194 292 L154 292 L150 260 L146 292 L106 292 Z" fill="#1E293B" stroke="${ink}" stroke-width="5" stroke-linejoin="round" />
       `;
     }
 
-    // Hat / Headgear
+    // Headgear / Headphones / Hats
     let hatMarkup = '';
-    if (aState.hat === 'tk') {
+    if (aState.hat === 'headphone') {
       hatMarkup = `
-        <path d="M98 76 C106 42 194 42 202 76 Z" fill="#2563EB" stroke="#1E3A8A" stroke-width="4" />
-        <path d="M92 76 L216 76 C216 86 190 88 150 86 Z" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="3.5" />
+        <!-- Signature Over-Ear Grey Headphones -->
+        <path d="M84 114 C82 40 218 40 216 114" fill="none" stroke="#94A3B8" stroke-width="11" stroke-linecap="round" />
+        <path d="M84 114 C82 40 218 40 216 114" fill="none" stroke="${ink}" stroke-width="15" stroke-linecap="round" opacity="0.18" />
+        <path d="M84 114 C82 40 218 40 216 114" fill="none" stroke="${ink}" stroke-width="4" stroke-linecap="round" />
+        <!-- Left Earcup -->
+        <rect x="66" y="102" width="22" height="44" rx="11" fill="#475569" stroke="${ink}" stroke-width="4.5" />
+        <ellipse cx="75" cy="124" rx="10" ry="18" fill="#CBD5E1" stroke="${ink}" stroke-width="4" />
+        <!-- Right Earcup -->
+        <rect x="212" y="102" width="22" height="44" rx="11" fill="#475569" stroke="${ink}" stroke-width="4.5" />
+        <ellipse cx="225" cy="124" rx="12" ry="20" fill="#CBD5E1" stroke="${ink}" stroke-width="4" />
+      `;
+    } else if (aState.hat === 'tk') {
+      hatMarkup = `
+        <path d="M94 68 C102 36 198 36 206 68 Z" fill="#2563EB" stroke="${ink}" stroke-width="4.5" />
+        <path d="M88 68 L218 68 C218 78 190 80 150 78 Z" fill="#1D4ED8" stroke="${ink}" stroke-width="4" />
       `;
     } else if (aState.hat === 'dokter') {
       hatMarkup = `
-        <rect x="104" y="54" width="92" height="28" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="4" />
-        <circle cx="150" cy="68" r="10" fill="#FEE2E2" />
-        <path d="M150 62 L150 74 M144 68 L156 68" stroke="#EF4444" stroke-width="3.5" stroke-linecap="round" />
+        <rect x="104" y="46" width="92" height="26" rx="8" fill="#FFFFFF" stroke="${ink}" stroke-width="4.5" />
+        <circle cx="150" cy="59" r="9" fill="#FEE2E2" />
+        <path d="M150 54 L150 64 M145 59 L155 59" stroke="#EF4444" stroke-width="3.5" stroke-linecap="round" />
       `;
     } else if (aState.hat === 'polisi') {
       hatMarkup = `
-        <path d="M94 74 L106 44 L194 44 L206 74 Z" fill="#1E3A8A" stroke="#0F172A" stroke-width="4" stroke-linejoin="round" />
-        <rect x="96" y="70" width="108" height="10" rx="4" fill="#0F172A" />
-        <circle cx="150" cy="59" r="7" fill="#FACC15" />
+        <path d="M92 68 L104 38 L196 38 L208 68 Z" fill="#1E3A8A" stroke="${ink}" stroke-width="4.5" stroke-linejoin="round" />
+        <rect x="94" y="64" width="112" height="10" rx="4" fill="#0F172A" />
+        <circle cx="150" cy="53" r="7" fill="#FACC15" />
       `;
     } else if (aState.hat === 'pemadam') {
       hatMarkup = `
-        <path d="M94 78 C96 38 204 38 206 78 Z" fill="#EF4444" stroke="#991B1B" stroke-width="4" />
-        <path d="M84 78 L216 78 C216 88 190 90 150 88 C110 90 84 88 84 78 Z" fill="#FACC15" stroke="#991B1B" stroke-width="3.5" />
-        <rect x="138" y="48" width="24" height="20" rx="5" fill="#FEF08A" stroke="#991B1B" stroke-width="2.5" />
+        <path d="M92 70 C94 32 206 32 208 70 Z" fill="#EF4444" stroke="${ink}" stroke-width="4.5" />
+        <path d="M82 70 L218 70 C218 80 190 82 150 80 C110 82 82 80 82 70 Z" fill="#FACC15" stroke="${ink}" stroke-width="4" />
+        <rect x="138" y="42" width="24" height="18" rx="5" fill="#FEF08A" stroke="${ink}" stroke-width="3" />
       `;
     } else if (aState.hat === 'astronot') {
       hatMarkup = `
-        <circle cx="150" cy="114" r="68" fill="rgba(186, 230, 253, 0.25)" stroke="#64748B" stroke-width="6" />
-        <path d="M104 82 Q122 62 146 66" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.7" />
+        <circle cx="150" cy="112" r="70" fill="rgba(186, 230, 253, 0.24)" stroke="#475569" stroke-width="6" />
+        <path d="M102 78 Q122 58 146 62" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.75" />
       `;
     } else if (aState.hat === 'koki') {
       hatMarkup = `
-        <path d="M104 78 L104 54 C88 46 94 22 120 26 C130 12 170 12 180 26 C206 22 212 46 196 54 L196 78 Z" fill="#FFFFFF" stroke="#475569" stroke-width="4" stroke-linejoin="round" />
-      `;
-    } else if (aState.hat === 'mahkota') {
-      hatMarkup = `
-        <polygon points="108,74 114,40 134,58 150,34 166,58 186,40 192,74" fill="#FACC15" stroke="#B45309" stroke-width="4" stroke-linejoin="round" />
-        <circle cx="150" cy="60" r="5" fill="#EC4899" />
+        <path d="M104 70 L104 48 C88 40 94 16 120 20 C130 6 170 6 180 20 C206 16 212 40 196 48 L196 70 Z"
+              fill="#FFFFFF" stroke="${ink}" stroke-width="4.5" stroke-linejoin="round" />
       `;
     }
 
-    const sleeveColor = aState.outfit === 'dokter' ? '#F8FAFC'
-      : aState.outfit === 'polisi' ? '#A17B54'
-        : aState.outfit === 'pemadam' ? '#DC2626'
-          : aState.outfit === 'astronot' ? '#F1F5F9'
-            : aState.outfit === 'batik' ? '#B45309'
-              : aState.outfit === 'super' ? '#2563EB' : '#FFFFFF';
+    const sleeveColor = hasBareArms ? s
+      : aState.outfit === 'dokter' ? '#F8FAFC'
+        : aState.outfit === 'polisi' ? '#A17B54'
+          : aState.outfit === 'pemadam' ? '#DC2626'
+            : aState.outfit === 'astronot' ? '#F1F5F9'
+              : aState.outfit === 'batik' ? '#B45309' : '#FFFFFF';
 
     stage.innerHTML = `
-      <svg viewBox="0 0 300 326" class="avatar-svg" role="img" aria-label="Karakter Avatar Anak TK">
-        <!-- Soft floor shadow -->
-        <ellipse cx="150" cy="308" rx="68" ry="12" fill="rgba(139, 94, 52, 0.16)" />
+      <svg viewBox="0 0 300 334" class="avatar-svg" role="img" aria-label="Karakter Avatar Chibi Anak TK">
+        <defs>
+          <radialGradient id="irisGrad" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#881337" />
+            <stop offset="100%" stop-color="#3B0A18" />
+          </radialGradient>
+        </defs>
+
+        <!-- Signature Soft Pink Studio Pedestal -->
+        <ellipse cx="150" cy="306" rx="108" ry="20" fill="#F9B8C6" stroke="#F493A8" stroke-width="3" />
+        <ellipse cx="150" cy="301" rx="108" ry="18" fill="#FFD6DF" />
+        <ellipse cx="150" cy="301" rx="72" ry="11" fill="#F9AFC0" opacity="0.7" />
 
         <!-- Back Hair / Hijab -->
         ${backHair}
 
-        <!-- Arms -->
-        <path d="M106 184 C82 198 76 224 84 242" fill="none" stroke="${sleeveColor}" stroke-width="24" stroke-linecap="round" />
-        <path d="M106 184 C82 198 76 224 84 242" fill="none" stroke="#2A1F18" stroke-width="4" stroke-linecap="round" opacity="0.2" />
-        <circle cx="84" cy="244" r="12" fill="${s}" stroke="#2A1F18" stroke-width="3.5" />
+        <!-- Cute Chibi Arms & Rounded Hands -->
+        <path d="M122 182 C104 202 96 226 94 246" fill="none" stroke="${ink}" stroke-width="25" stroke-linecap="round" />
+        <path d="M122 182 C104 202 96 226 94 246" fill="none" stroke="${sleeveColor}" stroke-width="16" stroke-linecap="round" />
+        <circle cx="93" cy="248" r="10.5" fill="${s}" stroke="${ink}" stroke-width="4" />
 
-        <path d="M194 184 C218 198 224 224 216 242" fill="none" stroke="${sleeveColor}" stroke-width="24" stroke-linecap="round" />
-        <circle cx="216" cy="244" r="12" fill="${s}" stroke="#2A1F18" stroke-width="3.5" />
+        <path d="M178 182 C196 202 204 226 206 246" fill="none" stroke="${ink}" stroke-width="25" stroke-linecap="round" />
+        <path d="M178 182 C196 202 204 226 206 246" fill="none" stroke="${sleeveColor}" stroke-width="16" stroke-linecap="round" />
+        <circle cx="207" cy="248" r="10.5" fill="${s}" stroke="${ink}" stroke-width="4" />
 
-        <!-- Shoes -->
-        <ellipse cx="125" cy="298" rx="22" ry="12" fill="${sc}" stroke="#1E293B" stroke-width="4" />
-        <ellipse cx="175" cy="298" rx="22" ry="12" fill="${sc}" stroke="#1E293B" stroke-width="4" />
+        <!-- Cute Chibi Sneakers / Shoes -->
+        <g>
+          <path d="M104 298 C104 282 142 282 142 298 L142 303 C142 306 104 306 104 303 Z" fill="${sc}" stroke="${ink}" stroke-width="4.5" stroke-linejoin="round" />
+          <path d="M106 298 L140 298" stroke="${sole}" stroke-width="5" stroke-linecap="round" />
+          <path d="M158 298 C158 282 196 282 196 298 L196 303 C196 306 158 306 158 303 Z" fill="${sc}" stroke="${ink}" stroke-width="4.5" stroke-linejoin="round" />
+          <path d="M160 298 L194 298" stroke="${sole}" stroke-width="5" stroke-linecap="round" />
+        </g>
 
         <!-- Outfit / Uniform -->
         ${outfitMarkup}
 
         <!-- Neck -->
-        <rect x="136" y="156" width="28" height="24" rx="10" fill="${ss}" />
+        <rect x="138" y="156" width="24" height="22" rx="9" fill="${ss}" />
 
         <!-- Ears -->
-        <circle cx="96" cy="120" r="12" fill="${s}" stroke="#2A1F18" stroke-width="3.5" />
-        <circle cx="204" cy="120" r="12" fill="${s}" stroke="#2A1F18" stroke-width="3.5" />
+        <circle cx="92" cy="118" r="12" fill="${s}" stroke="${ink}" stroke-width="4.5" />
+        <circle cx="208" cy="118" r="12" fill="${s}" stroke="${ink}" stroke-width="4.5" />
 
-        <!-- Head -->
-        <circle cx="150" cy="116" r="52" fill="${s}" stroke="#2A1F18" stroke-width="4.5" />
+        <!-- Chibi Head -->
+        <ellipse cx="150" cy="114" rx="58" ry="53" fill="${s}" stroke="${ink}" stroke-width="5.5" />
 
-        <!-- Face Expression -->
+        <!-- Face Expression & Glasses -->
         ${faceMarkup}
 
         <!-- Front Hair -->
         ${frontHair}
 
-        <!-- Hat / Helmet -->
+        <!-- Headphones / Hat / Helmet -->
         ${hatMarkup}
       </svg>
     `;
@@ -455,7 +519,6 @@
     if (!grid) return;
     grid.innerHTML = '';
 
-    // Show Skin Tone strip when on 'face' or 'hair' tab
     if (aState.activeTab === 'face' || aState.activeTab === 'hair') {
       const skinBar = document.createElement('div');
       skinBar.className = 'skin-tone-bar';
@@ -640,9 +703,8 @@
         if (aState.mode === 'mission') {
           if (btnNextMission) btnNextMission.classList.remove('hidden');
           if (btnRandom) btnRandom.classList.add('hidden');
-          // Reset outfit/hat so child picks them
-          aState.outfit = 'tk';
-          aState.hat = 'none';
+          aState.outfit = 'kasual';
+          aState.hat = 'headphone';
           aState.activeTab = 'outfit';
           renderAvatarSvg();
           renderTabs();
