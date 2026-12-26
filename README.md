@@ -15,9 +15,11 @@ Game edukasi **Calistung** (Memba**ca**, Menu**lis**, Berhi**tung**) versi mobil
 6. **Level 6 — Hitung Gambar (1–10)**: Hitung jumlah buah/benda lucu di kartu, lalu pilih Benar atau Salah.
 7. **Level 7 — Tambah & Kurang TK (1–10)**: Penjumlahan dan pengurangan sederhana dengan alat bantu visual gambar.
 
-### ✏️ Menulis & Papan Suara
+### ✏️ Menulis, 🎨 Mewarnai & Papan Suara
 8. **Level 8 — Latihan Menulis A–Z, a–z & 1–10**: Papan tulis interaktif dengan panduan garis putus-putus, 4 warna krayon, tombol hapus, dan pujian suara + konfeti saat selesai menebalkan.
+9. **Level 9 — Mewarnai Edukasi (6 Gambar & 8 Warna Bersuara)**: Mewarnai gambar **Apel, Rumah, Ikan, Mobil, Kupu-kupu, dan Bunga** dalam mode **🎨 Bebas** maupun **🎯 Tantangan Warna** dengan suara Google Bahasa Indonesia (`/api/tts`).
 - **Papan Suara A–Z & Angka 1–20**: Mode latihan bebas — sentuh huruf atau angka apa saja untuk mendengar pelafalan Bahasa Indonesia.
+- **Dukungan HP, Tablet Android & iPad**: Tata letak responsif otomatis untuk portrait maupun 2 kolom landscape.
 
 ## Cara Memasang di HP
 

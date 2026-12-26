@@ -151,7 +151,8 @@
       game: $('screen-game'),
       result: $('screen-result'),
       learn: $('screen-learn'),
-      write: $('screen-write')
+      write: $('screen-write'),
+      color: $('screen-color')
     },
     bottomNav: $('bottom-nav'),
     navTabs: document.querySelectorAll('.nav-tab'),
@@ -752,7 +753,7 @@
       node.classList.toggle('screen-active', key === name);
     });
 
-    const isFullFit = name === 'game' || name === 'write';
+    const isFullFit = name === 'game' || name === 'write' || name === 'color';
     el.shell.classList.toggle('full-fit', isFullFit);
     el.bottomNav.classList.toggle('hidden', isFullFit);
 
@@ -761,6 +762,7 @@
       const active = (name === 'home' && t === 'home')
         || (name === 'learn' && t === 'learn')
         || (name === 'write' && t === 'write')
+        || (name === 'color' && t === 'color')
         || ((name === 'game' || name === 'result') && t === 'play');
       tab.classList.toggle('active', active);
     });
@@ -1427,6 +1429,7 @@
         if (target === 'home') { playClick(); showScreen('home'); }
         else if (target === 'learn') { playClick(); showScreen('learn'); }
         else if (target === 'write') openWriteScreen(true);
+        else if (target === 'color' && window.CalistungColoring) window.CalistungColoring.openColorScreen(true);
         else if (target === 'play') startGame(state.mode || 'letters');
       });
     });
@@ -1635,6 +1638,17 @@
     }
     document.addEventListener('fullscreenchange', syncOrientationLayout);
   }
+
+  window.CalistungApp = {
+    speakIndonesian,
+    playClick,
+    playCorrect,
+    playWrong,
+    playFanfare,
+    launchConfetti,
+    unlockMobileAudio,
+    showScreen
+  };
 
   initVoices();
   renderLearnBoard();

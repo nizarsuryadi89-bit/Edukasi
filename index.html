@@ -9,13 +9,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Calistung TK" />
-  <link rel="manifest" href="./manifest.webmanifest?v=5" />
+  <link rel="manifest" href="./manifest.webmanifest?v=6" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <!-- Soft sky background -->
@@ -114,6 +114,7 @@
           <button class="cat-chip" data-cat="baca" type="button" role="tab" aria-selected="false">📖 Baca</button>
           <button class="cat-chip" data-cat="hitung" type="button" role="tab" aria-selected="false">🔢 Hitung</button>
           <button class="cat-chip" data-cat="tulis" type="button" role="tab" aria-selected="false">✏️ Tulis</button>
+          <button class="cat-chip" data-cat="warna" type="button" role="tab" aria-selected="false">🎨 Warna</button>
         </div>
 
         <!-- BACA GROUP -->
@@ -153,7 +154,7 @@
             <button class="level-item" data-mode="readwords" type="button" role="listitem">
               <div class="level-icon icon-rose" aria-hidden="true">⚽</div>
               <div class="level-info">
-                <div class="level-meta meta-new">Level 4 · Baru!</div>
+                <div class="level-meta meta-new">Level 4 · Baca</div>
                 <div class="level-name">Baca Kata Utuh</div>
                 <div class="level-sub">Cocokkan gambar dengan kata (BO-LA)</div>
               </div>
@@ -218,6 +219,22 @@
                 <div class="level-meta">Latihan Bebas</div>
                 <div class="level-name">Papan Suara A–Z & 1–20</div>
                 <div class="level-sub">Sentuh huruf atau angka untuk dengar suara</div>
+              </div>
+              <span class="level-arrow" aria-hidden="true">›</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- MEWARNAI EDUKASI GROUP -->
+        <div class="level-group" data-group="warna">
+          <h2 class="section-heading">🎨 Mewarnai Edukasi (Level 9)</h2>
+          <div class="level-list" role="list">
+            <button class="level-item" id="btn-open-color" type="button" role="listitem">
+              <div class="level-icon icon-rose" aria-hidden="true">🎨</div>
+              <div class="level-info">
+                <div class="level-meta meta-new">Level 9 · Baru!</div>
+                <div class="level-name">Mewarnai Gambar & Warna</div>
+                <div class="level-sub">Belajar nama warna & kata sambil mewarnai 6 gambar lucu</div>
               </div>
               <span class="level-arrow" aria-hidden="true">›</span>
             </button>
@@ -421,10 +438,41 @@
           </div>
         </div>
       </section>
+
+      <!-- SCREEN 6: LEVEL 9 — MEWARNAI EDUKASI -->
+      <section id="screen-color" class="screen screen-color-fit" aria-labelledby="color-title">
+        <div class="color-top">
+          <button id="btn-color-back" class="hud-back" type="button" aria-label="Kembali ke beranda">←</button>
+          <div class="seg-toggle" role="tablist" aria-label="Mode mewarnai">
+            <button class="seg-btn active" data-color-mode="free" type="button" role="tab" aria-selected="true">🎨 Bebas</button>
+            <button class="seg-btn" data-color-mode="mission" type="button" role="tab" aria-selected="false">🎯 Tantangan</button>
+          </div>
+          <button id="btn-color-speak" class="btn-speak-circle-sm" type="button" aria-label="Dengarkan suara">🔊</button>
+        </div>
+
+        <div class="color-info-bar">
+          <span id="color-title" class="color-prompt">🍎 <strong>A</strong> untuk <strong>Apel</strong></span>
+          <span id="color-counter" class="color-counter">1 / 6</span>
+        </div>
+
+        <div class="color-stage-frame" id="color-stage-frame">
+          <div id="color-svg-wrap" class="color-svg-wrap"></div>
+          <div id="color-toast" class="write-toast hidden" role="status">🎨 Bagus sekali!</div>
+        </div>
+
+        <div class="color-controls">
+          <div id="color-palette" class="color-palette" role="group" aria-label="Pilihan warna bersuara"></div>
+          <div class="color-action-row">
+            <button id="btn-color-prev" class="btn-write-nav" type="button" aria-label="Gambar sebelumnya">←</button>
+            <button id="btn-color-clear" class="btn-write-soft" type="button">🔄 Ulangi</button>
+            <button id="btn-color-next" class="btn-color-next" type="button">Gambar Lain →</button>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <!-- Native-Style Bottom Tab Navigation (4 Calistung Tabs) -->
-    <nav class="bottom-nav" id="bottom-nav" aria-label="Navigasi utama">
+    <!-- Native-Style Bottom Tab Navigation (5 Calistung Tabs) -->
+    <nav class="bottom-nav bottom-nav-5" id="bottom-nav" aria-label="Navigasi utama">
       <button class="nav-tab active" data-tab="home" type="button">
         <span class="nav-icon" aria-hidden="true">🏠</span>
         <span class="nav-label">Beranda</span>
@@ -435,7 +483,11 @@
       </button>
       <button class="nav-tab" data-tab="write" type="button">
         <span class="nav-icon" aria-hidden="true">✏️</span>
-        <span class="nav-label">Menulis</span>
+        <span class="nav-label">Tulis</span>
+      </button>
+      <button class="nav-tab" data-tab="color" type="button">
+        <span class="nav-icon" aria-hidden="true">🎨</span>
+        <span class="nav-label">Warna</span>
       </button>
       <button class="nav-tab" data-tab="learn" type="button">
         <span class="nav-icon" aria-hidden="true">🔊</span>
@@ -444,6 +496,7 @@
     </nav>
   </div>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
+  <script src="coloring.js?v=6"></script>
 </body>
 </html>

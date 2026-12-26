@@ -25,6 +25,7 @@ const ALLOWED_FILES = new Set([
   'index.html',
   'styles.css',
   'app.js',
+  'coloring.js',
   'manifest.webmanifest',
   'sw.js',
   'icon.svg'
