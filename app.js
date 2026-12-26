@@ -1125,6 +1125,12 @@
   function initWritingCanvas() {
     const cv = el.writeCanvas;
 
+    const getStrokeWidth = () => {
+      const rect = el.canvasFrame.getBoundingClientRect();
+      const base = Math.min(rect.width || 340, rect.height || 340);
+      return Math.max(20, Math.min(34, Math.round(base * 0.062)));
+    };
+
     const startDraw = (e) => {
       if (!writeCtx) resizeWriteCanvas();
       if (!writeCtx) return;
@@ -1133,10 +1139,11 @@
       lastPt = getCanvasPoint(e);
       state.writeStrokePoints += 1;
 
+      const width = getStrokeWidth();
       writeCtx.save();
       writeCtx.fillStyle = state.writeColor;
       writeCtx.beginPath();
-      writeCtx.arc(lastPt.x, lastPt.y, 11, 0, Math.PI * 2);
+      writeCtx.arc(lastPt.x, lastPt.y, width / 2, 0, Math.PI * 2);
       writeCtx.fill();
       writeCtx.restore();
     };
@@ -1147,7 +1154,7 @@
       const pt = getCanvasPoint(e);
       writeCtx.save();
       writeCtx.strokeStyle = state.writeColor;
-      writeCtx.lineWidth = 22;
+      writeCtx.lineWidth = getStrokeWidth();
       writeCtx.lineCap = 'round';
       writeCtx.lineJoin = 'round';
       writeCtx.beginPath();
@@ -1170,6 +1177,9 @@
     window.addEventListener('pointercancel', endDraw);
     window.addEventListener('resize', () => {
       if (state.screen === 'write') resizeWriteCanvas();
+    });
+    window.addEventListener('orientationchange', () => {
+      if (state.screen === 'write') setTimeout(resizeWriteCanvas, 120);
     });
   }
 

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <!-- Soft sky background -->
@@ -80,25 +80,29 @@
             </svg>
           </div>
 
-          <h1 id="home-title" class="hero-title">Ayo Belajar Calistung!</h1>
-          <p class="hero-desc">Belajar <strong>Membaca</strong>, <strong>Menulis</strong>, dan <strong>Berhitung</strong> seru bersama Bubu!</p>
+          <div class="hero-copy">
+            <h1 id="home-title" class="hero-title">Ayo Belajar Calistung!</h1>
+            <p class="hero-desc">Belajar <strong>Membaca</strong>, <strong>Menulis</strong>, dan <strong>Berhitung</strong> seru bersama Bubu!</p>
 
-          <button id="btn-quick-start" class="btn-cta-main" type="button">
-            <span aria-hidden="true">▶️</span>
-            <span>Mulai Main</span>
-          </button>
+            <div class="hero-actions-bar">
+              <button id="btn-quick-start" class="btn-cta-main" type="button">
+                <span aria-hidden="true">▶️</span>
+                <span>Mulai Main</span>
+              </button>
 
-          <div class="hero-sub-actions">
-            <button id="btn-test-audio" class="btn-test-audio" type="button">
-              <span aria-hidden="true">🔊</span>
-              <span>Tes Suara</span>
-            </button>
-            <button id="btn-install-pwa" class="btn-install hidden" type="button">
-              <span aria-hidden="true">📲</span>
-              <span>Pasang di HP</span>
-            </button>
+              <div class="hero-sub-actions">
+                <button id="btn-test-audio" class="btn-test-audio" type="button">
+                  <span aria-hidden="true">🔊</span>
+                  <span>Tes Suara</span>
+                </button>
+                <button id="btn-install-pwa" class="btn-install hidden" type="button">
+                  <span aria-hidden="true">📲</span>
+                  <span>Pasang di HP</span>
+                </button>
+              </div>
+            </div>
+            <p id="audio-status" class="audio-status hidden" role="status"></p>
           </div>
-          <p id="audio-status" class="audio-status hidden" role="status"></p>
         </div>
 
         <!-- Category Filter Chips -->
@@ -437,6 +441,6 @@
     </nav>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

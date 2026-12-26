@@ -1,4 +1,4 @@
-const CACHE_NAME = 'calistung-tk-v2';
+const CACHE_NAME = 'calistung-tk-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -22,18 +22,21 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Network-first so returning mobile/iPad users get updates immediately while staying offline-capable
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((response) => {
+    fetch(event.request)
+      .then((response) => {
         if (response && response.status === 200 && response.type === 'basic') {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         }
         return response;
-      }).catch(() => cached);
-    })
+      })
+      .catch(() => caches.match(event.request))
   );
 });

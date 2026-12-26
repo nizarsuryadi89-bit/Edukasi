@@ -1360,3 +1360,420 @@ button:focus-visible {
 
 .nav-icon { font-size: 1.3rem; line-height: 1; }
 .nav-label { font-size: 0.7rem; font-weight: 800; }
+
+/* Grid area names for landscape tablet/iPad layouts */
+.hud-row { grid-area: hud; }
+.prompt-card { grid-area: prompt; }
+.card-stage { grid-area: stage; }
+.thumb-zone { grid-area: actions; }
+
+.write-top { grid-area: wtop; }
+.write-info-bar { grid-area: winfo; }
+.canvas-frame { grid-area: wcanvas; }
+.write-controls { grid-area: wctrl; }
+
+/* =========================================================
+   TABLET & IPAD PORTRAIT (680px+, e.g. iPad 768x1024, Tab 800x1280)
+   ========================================================= */
+@media (min-width: 680px) {
+  body {
+    background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  }
+
+  .mobile-shell {
+    max-width: 960px;
+    background: transparent;
+    box-shadow: none;
+    border-left: none;
+    border-right: none;
+  }
+
+  .mobile-header {
+    padding: 16px 24px 10px;
+  }
+
+  .brand-chip {
+    padding: 8px 18px 8px 12px;
+  }
+
+  .brand-emoji { font-size: 1.5rem; }
+  .brand-name { font-size: 1.15rem; }
+
+  .tool-pill {
+    min-width: 48px;
+    height: 44px;
+    font-size: 1rem;
+    padding: 0 14px;
+  }
+
+  .mobile-main {
+    padding: 10px 24px calc(104px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-shell.full-fit .mobile-main {
+    height: calc(100dvh - 72px - env(safe-area-inset-top, 0px));
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Horizontal Storybook Hero Banner */
+  .hero-mobile {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    text-align: left;
+    padding: 24px 28px;
+    border-radius: 32px;
+    margin-bottom: 18px;
+  }
+
+  .owl-badge {
+    width: 144px;
+    height: 144px;
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .hero-copy {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .hero-title {
+    font-size: 2.05rem;
+    margin-bottom: 6px;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    margin: 0 0 16px;
+    max-width: none;
+  }
+
+  .hero-actions-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-cta-main {
+    width: auto;
+    min-width: 210px;
+    padding: 14px 28px;
+    font-size: 1.24rem;
+  }
+
+  .hero-sub-actions {
+    margin-top: 0;
+    flex: 1;
+    justify-content: flex-start;
+  }
+
+  .btn-test-audio,
+  .btn-install {
+    flex: 0 1 auto;
+    padding: 12px 18px;
+    font-size: 0.95rem;
+  }
+
+  /* Category Filter Chips */
+  .cat-tabs {
+    max-width: 560px;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .cat-chip {
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    border-radius: 16px;
+  }
+
+  .section-heading {
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+  }
+
+  /* 2-Column Level Grid on Tablets & iPads */
+  .level-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .level-item {
+    padding: 16px 18px;
+    border-radius: 24px;
+    gap: 14px;
+  }
+
+  .level-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    font-size: 1.85rem;
+  }
+
+  .level-name { font-size: 1.16rem; }
+  .level-sub { font-size: 0.92rem; }
+
+  /* Spacious Tablet Gameplay */
+  .screen-game-fit.screen-active {
+    gap: 16px;
+  }
+
+  .hud-back { width: 46px; height: 46px; font-size: 1.35rem; }
+  .progress-meta { font-size: 0.92rem; margin-bottom: 6px; }
+  .prog-dot { height: 11px; }
+  .hud-score { padding: 8px 16px; font-size: 1.15rem; }
+
+  .prompt-card {
+    padding: 14px 18px;
+    gap: 16px;
+    border-radius: 26px;
+  }
+
+  .mini-owl { width: 66px; height: 66px; }
+  .prompt-question { font-size: 1.36rem; margin-bottom: 8px; }
+  .btn-speak-pill { font-size: 0.92rem; padding: 7px 16px; }
+  .btn-audio-pill { font-size: 0.88rem; padding: 6px 14px; }
+
+  .swipe-card {
+    max-width: 480px;
+    min-height: 270px;
+    max-height: 410px;
+    border-radius: 38px;
+    padding: 22px 26px;
+    gap: 12px;
+  }
+
+  .word-chip.emoji-only .word-emoji { font-size: 4.4rem; }
+  .word-emoji { font-size: 2.6rem; }
+  .word-caption { font-size: 1.45rem; }
+
+  .visual-objects {
+    max-width: 390px;
+    gap: 10px;
+    padding: 10px 16px;
+    border-radius: 22px;
+  }
+  .count-item { font-size: 2.55rem; }
+  .math-op-badge { font-size: 1.85rem; }
+
+  .letter-main { font-size: clamp(5.8rem, 12vw, 8rem); }
+  .letter-main.is-syllable { font-size: clamp(4.6rem, 10vw, 6.4rem); }
+  .letter-main.is-word { font-size: clamp(3.3rem, 7vw, 4.4rem); }
+  .letter-main.is-math { font-size: clamp(3.2rem, 7vw, 4.2rem); }
+  .letter-main.is-count-num { font-size: clamp(3.4rem, 7vw, 4.4rem); }
+  .letter-sub { font-size: clamp(3.4rem, 7vw, 4.8rem); }
+  .stimulus-helper { font-size: 1.2rem; max-width: 360px; }
+  .count-dot { width: 16px; height: 16px; }
+  .swipe-hint { font-size: 0.92rem; }
+
+  .thumb-zone {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .answer-grid { gap: 18px; }
+
+  .btn-thumb {
+    min-height: 94px;
+    flex-direction: row;
+    gap: 12px;
+    font-size: 1.55rem;
+    border-radius: 26px;
+  }
+
+  .thumb-icon { width: 42px; height: 42px; font-size: 1.45rem; }
+
+  .feedback-sheet {
+    padding: 16px 20px;
+    border-radius: 26px;
+  }
+  .feedback-emoji { font-size: 2.1rem; }
+  .feedback-text strong { font-size: 1.22rem; }
+  .feedback-text p { font-size: 1rem; }
+  .btn-next-full { padding: 15px 22px; font-size: 1.22rem; }
+
+  /* Result Card on Tablet */
+  .result-card {
+    max-width: 540px;
+    margin: 24px auto 0;
+    padding: 36px 32px;
+  }
+
+  /* Papan Suara 6-Column Tablet Grid */
+  .spotlight-card {
+    padding: 16px 20px;
+    gap: 16px;
+  }
+  .spotlight-glyph { width: 92px; height: 82px; font-size: 2.75rem; }
+  .spotlight-word { font-size: 1.5rem; }
+  .spotlight-phonetic { font-size: 0.98rem; }
+  .btn-speak-circle { width: 56px; height: 56px; font-size: 1.5rem; }
+
+  .alpha-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .alpha-key { padding: 14px 6px; border-radius: 20px; }
+  .alpha-key-upper { font-size: 1.85rem; }
+  .alpha-key-lower { font-size: 1rem; }
+
+  /* Tracing Screen (Level 8) on Tablet Portrait */
+  .screen-write-fit.screen-active { gap: 14px; }
+  .seg-btn { padding: 8px 18px; font-size: 0.95rem; }
+  .btn-speak-circle-sm { width: 46px; height: 46px; font-size: 1.3rem; }
+  .write-info-bar { padding: 12px 18px; }
+  .write-prompt { font-size: 1.22rem; }
+  .write-counter { font-size: 0.96rem; }
+
+  .canvas-frame {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    border-radius: 34px;
+  }
+
+  .write-controls {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    gap: 12px;
+  }
+  .crayon-row { gap: 20px; }
+  .crayon-dot { width: 44px; height: 44px; }
+  .write-action-row {
+    grid-template-columns: 60px 1fr 1.3fr 60px;
+    gap: 12px;
+  }
+  .btn-write-nav,
+  .btn-write-soft,
+  .btn-write-done {
+    height: 56px;
+    border-radius: 20px;
+    font-size: 1.12rem;
+  }
+
+  /* Tablet Bottom Dock */
+  .bottom-nav {
+    max-width: 720px;
+    bottom: 12px;
+    border: 2px solid var(--border);
+    border-radius: 26px;
+    box-shadow: 0 10px 28px rgba(120, 78, 34, 0.14);
+    padding: 8px 12px;
+  }
+
+  .nav-tab {
+    flex-direction: row;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .nav-icon { font-size: 1.35rem; }
+  .nav-label { font-size: 0.9rem; }
+}
+
+/* =========================================================
+   IPAD / TABLET LANDSCAPE & WIDE SCREENS (900px+ landscape / 1024px+)
+   2-Column Split Gameplay Arena & 2-Column Tracing Studio
+   ========================================================= */
+@media (min-width: 900px) and (orientation: landscape), (min-width: 1024px) {
+  .mobile-shell {
+    max-width: 1120px;
+  }
+
+  .alpha-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  /* 2-Column Landscape Gameplay Arena (zero vertical squishing on 1024x768!) */
+  .screen-game-fit.screen-active {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    grid-template-rows: auto 1fr 1fr;
+    grid-template-areas:
+      "hud hud"
+      "stage prompt"
+      "stage actions";
+    gap: 18px 24px;
+    align-items: stretch;
+  }
+
+  .screen-game-fit .card-stage {
+    justify-content: center;
+    height: 100%;
+  }
+
+  .screen-game-fit .swipe-card {
+    max-width: 100%;
+    max-height: 460px;
+    min-height: 300px;
+  }
+
+  .screen-game-fit .prompt-card {
+    align-self: end;
+    padding: 18px 20px;
+  }
+
+  .screen-game-fit .thumb-zone {
+    max-width: none;
+    align-self: start;
+  }
+
+  /* 2-Column Landscape Tracing Studio (Apple Pencil & Finger friendly!) */
+  .screen-write-fit.screen-active {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "wtop wtop"
+      "wcanvas winfo"
+      "wcanvas wctrl";
+    gap: 14px 22px;
+    align-items: stretch;
+  }
+
+  .screen-write-fit .canvas-frame {
+    max-width: none;
+    height: 100%;
+    margin: 0;
+  }
+
+  .screen-write-fit .write-info-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 16px 18px;
+  }
+
+  .screen-write-fit .write-controls {
+    max-width: none;
+    margin: 0;
+    justify-content: space-between;
+    background: var(--card);
+    border: 2.5px solid var(--border);
+    border-radius: 24px;
+    padding: 18px 16px;
+    box-shadow: 0 4px 0 var(--border);
+  }
+
+  .screen-write-fit .crayon-row {
+    gap: 16px;
+    padding: 8px 0;
+  }
+
+  .screen-write-fit .write-action-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .screen-write-fit #btn-write-prev { order: 3; }
+  .screen-write-fit #btn-write-next { order: 4; }
+  .screen-write-fit #btn-write-clear { order: 1; }
+  .screen-write-fit #btn-write-check { order: 2; }
+}
+
