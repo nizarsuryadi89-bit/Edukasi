@@ -152,7 +152,8 @@
       result: $('screen-result'),
       learn: $('screen-learn'),
       write: $('screen-write'),
-      color: $('screen-color')
+      color: $('screen-color'),
+      avatar: $('screen-avatar')
     },
     bottomNav: $('bottom-nav'),
     navTabs: document.querySelectorAll('.nav-tab'),
@@ -753,7 +754,7 @@
       node.classList.toggle('screen-active', key === name);
     });
 
-    const isFullFit = name === 'game' || name === 'write' || name === 'color';
+    const isFullFit = name === 'game' || name === 'write' || name === 'color' || name === 'avatar';
     el.shell.classList.toggle('full-fit', isFullFit);
     el.bottomNav.classList.toggle('hidden', isFullFit);
 
@@ -763,6 +764,7 @@
         || (name === 'learn' && t === 'learn')
         || (name === 'write' && t === 'write')
         || (name === 'color' && t === 'color')
+        || (name === 'avatar' && t === 'avatar')
         || ((name === 'game' || name === 'result') && t === 'play');
       tab.classList.toggle('active', active);
     });
@@ -1430,6 +1432,7 @@
         else if (target === 'learn') { playClick(); showScreen('learn'); }
         else if (target === 'write') openWriteScreen(true);
         else if (target === 'color' && window.CalistungColoring) window.CalistungColoring.openColorScreen(true);
+        else if (target === 'avatar' && window.CalistungAvatar) window.CalistungAvatar.openAvatarScreen(true);
         else if (target === 'play') startGame(state.mode || 'letters');
       });
     });

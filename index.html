@@ -9,13 +9,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Calistung TK" />
-  <link rel="manifest" href="./manifest.webmanifest?v=7" />
+  <link rel="manifest" href="./manifest.webmanifest?v=8" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <!-- Soft sky background -->
@@ -114,7 +114,7 @@
           <button class="cat-chip" data-cat="baca" type="button" role="tab" aria-selected="false">📖 Baca</button>
           <button class="cat-chip" data-cat="hitung" type="button" role="tab" aria-selected="false">🔢 Hitung</button>
           <button class="cat-chip" data-cat="tulis" type="button" role="tab" aria-selected="false">✏️ Tulis</button>
-          <button class="cat-chip" data-cat="warna" type="button" role="tab" aria-selected="false">🎨 Warna</button>
+          <button class="cat-chip" data-cat="warna" type="button" role="tab" aria-selected="false">🎨 Kreatif</button>
         </div>
 
         <!-- BACA GROUP -->
@@ -225,16 +225,26 @@
           </div>
         </div>
 
-        <!-- MEWARNAI EDUKASI GROUP -->
+        <!-- MEWARNAI & AVATAR KREATIF GROUP -->
         <div class="level-group" data-group="warna">
-          <h2 class="section-heading">🎨 Mewarnai Edukasi (Level 9)</h2>
+          <h2 class="section-heading">🎨 Kreatif: Mewarnai & Avatar (Level 9–10)</h2>
           <div class="level-list" role="list">
             <button class="level-item" id="btn-open-color" type="button" role="listitem">
               <div class="level-icon icon-rose" aria-hidden="true">🎨</div>
               <div class="level-info">
-                <div class="level-meta meta-new">Level 9 · Baru!</div>
+                <div class="level-meta meta-new">Level 9 · Warna</div>
                 <div class="level-name">Mewarnai Gambar & Warna</div>
-                <div class="level-sub">Belajar nama warna & kata sambil mewarnai 6 gambar lucu</div>
+                <div class="level-sub">Poles 6 gambar lucu dengan 8 warna bersuara</div>
+              </div>
+              <span class="level-arrow" aria-hidden="true">›</span>
+            </button>
+
+            <button class="level-item" id="btn-open-avatar" type="button" role="listitem">
+              <div class="level-icon icon-blue" aria-hidden="true">👕</div>
+              <div class="level-info">
+                <div class="level-meta meta-new">Level 10 · Baru!</div>
+                <div class="level-name">Studio Avatar & Seragam</div>
+                <div class="level-sub">Bongkar pasang baju, seragam profesi, topi & sepatu</div>
               </div>
               <span class="level-arrow" aria-hidden="true">›</span>
             </button>
@@ -473,10 +483,42 @@
           </div>
         </div>
       </section>
+
+      <!-- SCREEN 7: LEVEL 10 — STUDIO AVATAR & SERAGAM (BONGKAR PASANG) -->
+      <section id="screen-avatar" class="screen screen-avatar-fit" aria-labelledby="avatar-prompt">
+        <div class="avatar-top">
+          <button id="btn-avatar-back" class="hud-back" type="button" aria-label="Kembali ke beranda">←</button>
+          <div class="seg-toggle" role="tablist" aria-label="Mode avatar">
+            <button class="seg-btn active" data-avatar-mode="free" type="button" role="tab" aria-selected="true">👗 Bebas</button>
+            <button class="seg-btn" data-avatar-mode="mission" type="button" role="tab" aria-selected="false">🎯 Misi Profesi</button>
+          </div>
+          <button id="btn-avatar-speak" class="btn-speak-circle-sm" type="button" aria-label="Dengarkan suara">🔊</button>
+        </div>
+
+        <div class="avatar-info-bar">
+          <span id="avatar-prompt" class="color-prompt">🏫 Avatarmu memakai <strong>Seragam TK</strong>!</span>
+          <span id="avatar-counter" class="color-counter">Bebas</span>
+        </div>
+
+        <div class="avatar-stage-frame" id="avatar-stage-frame">
+          <div id="avatar-svg-wrap" class="avatar-svg-wrap"></div>
+          <div id="avatar-toast" class="write-toast hidden" role="status">👕 Seragam TK!</div>
+        </div>
+
+        <div class="avatar-controls">
+          <div id="avatar-part-tabs" class="avatar-part-tabs" role="tablist" aria-label="Bagian avatar"></div>
+          <div id="avatar-item-grid" class="avatar-item-grid" role="list"></div>
+          <div class="avatar-action-row">
+            <button id="btn-avatar-random" class="btn-write-soft" type="button">🎲 Acak!</button>
+            <button id="btn-avatar-next-mission" class="btn-write-soft hidden" type="button">🎯 Misi Lain →</button>
+            <button id="btn-avatar-pose" class="btn-write-done" type="button">⭐ Keren!</button>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <!-- Native-Style Bottom Tab Navigation (5 Calistung Tabs) -->
-    <nav class="bottom-nav bottom-nav-5" id="bottom-nav" aria-label="Navigasi utama">
+    <!-- Native-Style Bottom Tab Navigation (6 Calistung Tabs) -->
+    <nav class="bottom-nav bottom-nav-6" id="bottom-nav" aria-label="Navigasi utama">
       <button class="nav-tab active" data-tab="home" type="button">
         <span class="nav-icon" aria-hidden="true">🏠</span>
         <span class="nav-label">Beranda</span>
@@ -493,6 +535,10 @@
         <span class="nav-icon" aria-hidden="true">🎨</span>
         <span class="nav-label">Warna</span>
       </button>
+      <button class="nav-tab" data-tab="avatar" type="button">
+        <span class="nav-icon" aria-hidden="true">👕</span>
+        <span class="nav-label">Avatar</span>
+      </button>
       <button class="nav-tab" data-tab="learn" type="button">
         <span class="nav-icon" aria-hidden="true">🔊</span>
         <span class="nav-label">Suara</span>
@@ -500,7 +546,8 @@
     </nav>
   </div>
 
-  <script src="app.js?v=7"></script>
-  <script src="coloring.js?v=7"></script>
+  <script src="app.js?v=8"></script>
+  <script src="coloring.js?v=8"></script>
+  <script src="avatar.js?v=8"></script>
 </body>
 </html>
