@@ -4,7 +4,6 @@
   "description": "Game edukasi Calistung (Membaca, Menulis, Berhitung) interaktif untuk anak TK dengan suara Bahasa Indonesia.",
   "start_url": "./index.html",
   "display": "standalone",
-  "orientation": "any",
   "background_color": "#FFF6E3",
   "theme_color": "#FFA93A",
   "lang": "id",

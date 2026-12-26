@@ -1584,12 +1584,63 @@
       else if (!state.answered && (k === 's' || k === 'arrowleft')) handleAnswer(false);
       else if (state.answered && (k === 'enter' || k === 'n')) nextQuestion();
     });
+
+    // Fullscreen & Landscape rotation helper button (great for Android tablets when Auto-Rotate is off)
+    const btnFs = $('btn-rotate-fullscreen');
+    if (btnFs) {
+      btnFs.addEventListener('click', async () => {
+        playClick();
+        try {
+          if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+            await document.documentElement.requestFullscreen();
+            if (screen.orientation && screen.orientation.lock) {
+              try { await screen.orientation.lock('landscape'); } catch (_) {}
+            }
+          } else if (document.fullscreenElement && document.exitFullscreen) {
+            if (screen.orientation && screen.orientation.unlock) {
+              try { screen.orientation.unlock(); } catch (_) {}
+            }
+            await document.exitFullscreen();
+          } else if (screen.orientation && screen.orientation.unlock) {
+            try { screen.orientation.unlock(); } catch (_) {}
+          }
+        } catch (_) {}
+        syncOrientationLayout();
+      });
+    }
+  }
+
+  function syncOrientationLayout() {
+    const isLand = window.innerWidth > window.innerHeight && window.innerWidth >= 560;
+    el.shell.classList.toggle('is-landscape', isLand);
+    const btnFs = $('btn-rotate-fullscreen');
+    if (btnFs) {
+      btnFs.classList.toggle('active', Boolean(document.fullscreenElement));
+    }
+    if (state.screen === 'write') {
+      requestAnimationFrame(() => resizeWriteCanvas());
+    }
+  }
+
+  function initOrientationSupport() {
+    // Ensure no stale orientation lock persists from earlier PWA sessions
+    if (screen.orientation && screen.orientation.unlock) {
+      try { screen.orientation.unlock(); } catch (_) {}
+    }
+    syncOrientationLayout();
+    window.addEventListener('resize', syncOrientationLayout);
+    window.addEventListener('orientationchange', () => setTimeout(syncOrientationLayout, 100));
+    if (screen.orientation && screen.orientation.addEventListener) {
+      screen.orientation.addEventListener('change', () => setTimeout(syncOrientationLayout, 100));
+    }
+    document.addEventListener('fullscreenchange', syncOrientationLayout);
   }
 
   initVoices();
   renderLearnBoard();
   initSwipeGestures();
   initWritingCanvas();
+  initOrientationSupport();
   initPwa();
   bindEvents();
 })();
