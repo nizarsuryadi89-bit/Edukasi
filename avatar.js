@@ -621,6 +621,18 @@
       api().launchConfetti(85);
       showAvatarToast(`🎉 Hore! ${m.title} siap! ⭐`, true);
       api().speakIndonesian(m.praise);
+      if (window.CalistungAuth && window.CalistungAuth.recordActivity) {
+        window.CalistungAuth.recordActivity({
+          level: 10,
+          mode: 'avatar',
+          title: `Avatar: ${m.title}`,
+          category: 'warna',
+          score: 1,
+          total: 1,
+          stars: 3,
+          summary: `Menyelesaikan Misi Profesi ${m.title}`
+        });
+      }
     }
   }
 
@@ -663,19 +675,26 @@
   }
 
   function openAvatarScreen(shouldSpeak = true) {
-    api().unlockMobileAudio();
-    api().playClick();
-    api().showScreen('avatar');
-    renderAvatarSvg();
-    renderTabs();
-    renderItemGrid();
-    updateHeaderPrompt();
-    if (shouldSpeak) {
-      if (aState.mode === 'mission') {
-        api().speakIndonesian(MISSIONS[aState.missionIndex].speech);
-      } else {
-        api().speakIndonesian('Ayo bongkar pasang baju dan seragam avatarmu!');
+    const run = () => {
+      api().unlockMobileAudio();
+      api().playClick();
+      api().showScreen('avatar');
+      renderAvatarSvg();
+      renderTabs();
+      renderItemGrid();
+      updateHeaderPrompt();
+      if (shouldSpeak) {
+        if (aState.mode === 'mission') {
+          api().speakIndonesian(MISSIONS[aState.missionIndex].speech);
+        } else {
+          api().speakIndonesian('Ayo bongkar pasang baju dan seragam avatarmu!');
+        }
       }
+    };
+    if (window.CalistungAuth && window.CalistungAuth.requireAuthForLevel) {
+      window.CalistungAuth.requireAuthForLevel(10, 'Studio Avatar & Seragam', run);
+    } else {
+      run();
     }
   }
 

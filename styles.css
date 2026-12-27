@@ -2847,3 +2847,400 @@ button:focus-visible {
 
 
 
+
+/* =========================================================
+   Google Sign-In Pill, Level 4-10 Lock, Modal & Recap Screen
+   ========================================================= */
+.auth-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: #FFFDF8;
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.78rem;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 var(--border);
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.auth-pill:active { transform: translateY(2px); box-shadow: none; }
+.auth-pill.signed-in {
+  background: #EAF8EE;
+  border-color: #9EE0B1;
+  color: #1F7A3E;
+}
+.auth-pill-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  overflow: hidden;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+.auth-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 420px) {
+  .auth-pill {
+    height: 30px;
+    padding: 0 7px;
+    font-size: 0.7rem;
+    gap: 3px;
+  }
+  .auth-pill-avatar {
+    width: 16px;
+    height: 16px;
+    font-size: 0.72rem;
+  }
+  .brand-chip {
+    padding: 4px 8px;
+    font-size: 0.78rem;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .brand-emoji { font-size: 0.95rem; }
+  .brand-name { font-size: 0.75rem; }
+  .header-actions {
+    gap: 3px;
+  }
+  .tool-pill {
+    min-width: 29px;
+    height: 30px;
+    padding: 0 5px;
+    font-size: 0.78rem;
+  }
+}
+
+.recap-banner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 4px;
+  padding: 12px 14px;
+  border-radius: 20px;
+  border: 2px solid #C9E2FF;
+  background: linear-gradient(135deg, #F0F7FF 0%, #FFFDF8 100%);
+  box-shadow: 0 4px 0 #D8E9FC;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.12s ease;
+}
+.recap-banner:active { transform: translateY(2px); box-shadow: 0 2px 0 #D8E9FC; }
+.recap-banner-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: #DCEEFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+}
+.recap-banner-text { flex: 1; min-width: 0; }
+.recap-banner-title {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.recap-banner-sub {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 2px;
+  line-height: 1.3;
+}
+
+.level-lock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #FFF1D6;
+  border: 1px solid #F6C86E;
+  color: #9A5B00;
+  font-size: 0.68rem;
+  font-weight: 800;
+  vertical-align: middle;
+}
+body.auth-signed-in .level-lock-badge {
+  display: none;
+}
+
+/* Auth Gate Modal */
+.auth-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(34, 24, 16, 0.52);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.auth-modal-backdrop.hidden { display: none; }
+.auth-modal-card {
+  width: 100%;
+  max-width: 390px;
+  background: #FFFDF8;
+  border: 3px solid var(--border);
+  border-radius: 26px;
+  padding: 22px 20px;
+  text-align: center;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.2);
+}
+.auth-modal-badge { font-size: 2.4rem; margin-bottom: 6px; }
+.auth-modal-title {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: 1.3rem;
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+.auth-modal-desc {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--muted);
+  line-height: 1.45;
+  margin: 0 0 14px;
+}
+.auth-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+.btn-google-signin {
+  width: 100%;
+  height: 48px;
+  border-radius: 16px;
+  border: 2px solid #2D6CDF;
+  background: #4285F4;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.98rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #2A5EC2;
+}
+.btn-google-signin:active { transform: translateY(2px); box-shadow: 0 2px 0 #2A5EC2; }
+.btn-google-signin:disabled { opacity: 0.7; cursor: wait; }
+.auth-error-msg {
+  background: #FFEBEB;
+  border: 1.5px solid #F5A3A3;
+  color: #B42318;
+  border-radius: 12px;
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin: 8px 0;
+}
+.auth-open-browser {
+  display: inline-block;
+  margin: 6px 0;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: #EEF6FF;
+  color: #1D5AC7;
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-decoration: none;
+  border: 1.5px solid #BBD8FF;
+}
+
+/* Recap Screen */
+.recap-guest-card {
+  background: #FFFDF8;
+  border: 2.5px solid var(--border);
+  border-radius: 24px;
+  padding: 24px 18px;
+  text-align: center;
+  box-shadow: 0 5px 0 var(--border);
+}
+.recap-guest-emoji { font-size: 2.6rem; margin-bottom: 8px; }
+.recap-guest-card h3 { margin: 0 0 8px; font-family: 'Fredoka', sans-serif; }
+.recap-guest-card p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 700;
+  margin: 0 0 16px;
+}
+
+.recap-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #FFFDF8;
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  padding: 12px 14px;
+  box-shadow: 0 3px 0 var(--border);
+  margin-bottom: 12px;
+}
+.recap-user-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  background: #FFE5B4;
+  border: 2px solid #F6B93B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.2rem;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.recap-user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.recap-user-info { flex: 1; min-width: 0; }
+.recap-user-name { font-weight: 900; font-size: 0.98rem; color: var(--ink); }
+.recap-user-email {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.btn-signout-soft {
+  padding: 7px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #F1C4C4;
+  background: #FFF2F2;
+  color: #B42318;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.recap-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+@media (min-width: 680px) {
+  .recap-stats-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.recap-stat-card {
+  background: #FFFDF8;
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 3px 0 var(--border);
+}
+.recap-stat-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.recap-stat-card strong {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.3rem;
+  color: var(--ink);
+}
+
+.recap-cat-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.recap-cat-pill {
+  background: #FFFDF8;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.recap-section-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.05rem;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+.recap-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 18px;
+}
+.recap-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #FFFDF8;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 10px 12px;
+}
+.recap-item-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #FFF3DC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.recap-item-body { flex: 1; min-width: 0; }
+.recap-item-title { font-weight: 900; font-size: 0.88rem; color: var(--ink); }
+.recap-item-sub { font-size: 0.76rem; font-weight: 700; color: var(--muted); }
+.recap-item-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.recap-item-stars {
+  font-weight: 900;
+  font-size: 0.8rem;
+  color: #B46900;
+}
+.recap-item-time {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.recap-empty {
+  background: #FFFDF8;
+  border: 2px dashed var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.88rem;
+}

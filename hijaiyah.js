@@ -476,6 +476,19 @@
     api().playFanfare();
     api().launchConfetti(85);
     api().speakIndonesian(`${title} Kamu berhasil menjawab ${c} dari ${total} soal hijaiyah dengan benar!`);
+
+    if (window.CalistungAuth && window.CalistungAuth.recordActivity) {
+      window.CalistungAuth.recordActivity({
+        level: 10,
+        mode: 'hijaiyah-quiz',
+        title: `Kuis Hijaiyah (${HARAKAT_META[hState.quizHarakat]?.label || 'Asli'})`,
+        category: 'baca',
+        score: c,
+        total,
+        stars,
+        summary: `Menjawab ${c} dari ${total} soal Kuis Hijaiyah`
+      });
+    }
   }
 
   // --- TAB 3: PAPAN TULIS HIJAIYAH ---
@@ -774,6 +787,18 @@
         api().launchConfetti(55);
         showToast('hijaiyah-write-toast', `🎉 Masya Allah! Huruf ${cur.name} bagus sekali! ⭐`);
         api().speakIndonesian(`Masya Allah, tulisan huruf ${cur.speechName} kamu bagus sekali!`);
+        if (window.CalistungAuth && window.CalistungAuth.recordActivity) {
+          window.CalistungAuth.recordActivity({
+            level: 10,
+            mode: 'hijaiyah-write',
+            title: `Menulis Hijaiyah: ${cur.name}`,
+            category: 'tulis',
+            score: 1,
+            total: 1,
+            stars: 1,
+            summary: `Menebalkan huruf Hijaiyah ${cur.name} (${cur.glyph})`
+          });
+        }
       });
     }
   }
