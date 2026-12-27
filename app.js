@@ -153,7 +153,8 @@
       learn: $('screen-learn'),
       write: $('screen-write'),
       color: $('screen-color'),
-      avatar: $('screen-avatar')
+      avatar: $('screen-avatar'),
+      hijaiyah: $('screen-hijaiyah')
     },
     bottomNav: $('bottom-nav'),
     navTabs: document.querySelectorAll('.nav-tab'),
@@ -212,6 +213,7 @@
 
     btnLearnLetters: $('btn-learn-letters'),
     btnLearnNumbers: $('btn-learn-numbers'),
+    btnLearnHijaiyah: $('btn-learn-hijaiyah'),
     spotlightLetter: $('spotlight-letter'),
     spotlightEmoji: $('spotlight-emoji'),
     spotlightWord: $('spotlight-word'),
@@ -754,7 +756,7 @@
       node.classList.toggle('screen-active', key === name);
     });
 
-    const isFullFit = name === 'game' || name === 'write' || name === 'color' || name === 'avatar';
+    const isFullFit = name === 'game' || name === 'write' || name === 'color' || name === 'avatar' || name === 'hijaiyah';
     el.shell.classList.toggle('full-fit', isFullFit);
     el.bottomNav.classList.toggle('hidden', isFullFit);
 
@@ -1079,10 +1081,14 @@
 
   function renderLearnBoard() {
     el.alphabetGrid.innerHTML = '';
+    el.alphabetGrid.removeAttribute('dir');
+    el.spotlightLetter.classList.remove('is-arabic');
     el.btnLearnLetters.classList.toggle('active', state.learnTab === 'letters');
     el.btnLearnNumbers.classList.toggle('active', state.learnTab === 'numbers');
+    if (el.btnLearnHijaiyah) el.btnLearnHijaiyah.classList.toggle('active', state.learnTab === 'hijaiyah');
     el.btnLearnLetters.setAttribute('aria-selected', String(state.learnTab === 'letters'));
     el.btnLearnNumbers.setAttribute('aria-selected', String(state.learnTab === 'numbers'));
+    if (el.btnLearnHijaiyah) el.btnLearnHijaiyah.setAttribute('aria-selected', String(state.learnTab === 'hijaiyah'));
 
     if (state.learnTab === 'letters') {
       ALPHABET.forEach((item) => {
@@ -1096,7 +1102,7 @@
         el.alphabetGrid.appendChild(btn);
       });
       selectLearnLetter(ALPHABET[0], false);
-    } else {
+    } else if (state.learnTab === 'numbers') {
       NUMBERS_ID.forEach((item) => {
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -1108,7 +1114,36 @@
         el.alphabetGrid.appendChild(btn);
       });
       selectLearnNumber(NUMBERS_ID[0], false);
+    } else {
+      const hList = (window.CalistungHijaiyah && window.CalistungHijaiyah.HIJAIYAH) || [];
+      el.alphabetGrid.setAttribute('dir', 'rtl');
+      hList.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'alpha-key';
+        btn.dataset.key = item.id;
+        btn.setAttribute('role', 'listitem');
+        btn.innerHTML = `<span class="alpha-key-upper is-arabic" lang="ar">${item.glyph}</span><span class="alpha-key-lower">${item.name}</span>`;
+        btn.addEventListener('click', () => { unlockMobileAudio(); selectLearnHijaiyah(item, true); });
+        el.alphabetGrid.appendChild(btn);
+      });
+      if (hList[0]) selectLearnHijaiyah(hList[0], false);
     }
+  }
+
+  function selectLearnHijaiyah(item, shouldSpeak) {
+    if (shouldSpeak) playClick();
+    el.spotlightLetter.classList.add('is-arabic');
+    el.spotlightLetter.textContent = item.glyph;
+    el.spotlightEmoji.textContent = item.emoji;
+    el.spotlightWord.innerHTML = `<strong>${item.name}</strong> · ${item.word}`;
+    el.spotlightPhonetic.textContent = `${item.fRead} / ${item.kRead} / ${item.dRead} · ${item.word} (${item.meaning})`;
+    currentLearnSpeech = `Huruf hijaiyah ${item.speechName}! ${item.word}, artinya ${item.meaning}.`;
+
+    el.alphabetGrid.querySelectorAll('.alpha-key').forEach((n) => {
+      n.classList.toggle('active-letter', n.dataset.key === item.id);
+    });
+    if (shouldSpeak) speakIndonesian(currentLearnSpeech);
   }
 
   function selectLearnLetter(item, shouldSpeak) {
@@ -1507,6 +1542,13 @@
       state.learnTab = 'numbers';
       renderLearnBoard();
     });
+    if (el.btnLearnHijaiyah) {
+      el.btnLearnHijaiyah.addEventListener('click', () => {
+        playClick();
+        state.learnTab = 'hijaiyah';
+        renderLearnBoard();
+      });
+    }
     el.btnSpotlightSpeak.addEventListener('click', () => {
       unlockMobileAudio();
       playClick();
@@ -1625,6 +1667,8 @@
     }
     if (state.screen === 'write') {
       requestAnimationFrame(() => resizeWriteCanvas());
+    } else if (state.screen === 'hijaiyah' && window.CalistungHijaiyah) {
+      window.CalistungHijaiyah.onResize();
     }
   }
 
@@ -1644,6 +1688,7 @@
 
   window.CalistungApp = {
     speakIndonesian,
+    stopSpeaking,
     playClick,
     playCorrect,
     playWrong,
