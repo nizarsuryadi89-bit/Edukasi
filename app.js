@@ -153,7 +153,8 @@
       learn: $('screen-learn'),
       write: $('screen-write'),
       color: $('screen-color'),
-      avatar: $('screen-avatar')
+      avatar: $('screen-avatar'),
+      recap: $('screen-recap')
     },
     bottomNav: $('bottom-nav'),
     navTabs: document.querySelectorAll('.nav-tab'),
@@ -775,31 +776,50 @@
     if (!isFullFit) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  const MODE_META = {
+    letters: { level: 1, title: 'Tebak Huruf A–Z', category: 'baca' },
+    words: { level: 2, title: 'Huruf Awal Kata', category: 'baca' },
+    syllables: { level: 3, title: 'Tebak Suku Kata', category: 'baca' },
+    readwords: { level: 4, title: 'Baca Kata Utuh', category: 'baca' },
+    numbers: { level: 5, title: 'Kenal Angka 1–20', category: 'hitung' },
+    counting: { level: 6, title: 'Hitung Gambar (1–10)', category: 'hitung' },
+    math: { level: 7, title: 'Tambah & Kurang TK', category: 'hitung' }
+  };
+
   // --- Gameplay ---
   function startGame(mode) {
-    unlockMobileAudio();
-    playClick();
-    state.mode = mode;
-    state.questions = buildQuestions(mode);
-    state.currentIndex = 0;
-    state.score = 0;
-    state.answered = false;
-    state.results = [];
+    const meta = MODE_META[mode] || { level: 1, title: 'Calistung', category: 'baca' };
+    const run = () => {
+      unlockMobileAudio();
+      playClick();
+      state.mode = mode;
+      state.questions = buildQuestions(mode);
+      state.currentIndex = 0;
+      state.score = 0;
+      state.answered = false;
+      state.results = [];
 
-    const labels = {
-      letters: 'Level 1 · Huruf A–Z',
-      words: 'Level 2 · Awal Kata',
-      syllables: 'Level 3 · Suku Kata',
-      readwords: 'Level 4 · Baca Kata',
-      numbers: 'Level 5 · Angka 1–20',
-      counting: 'Level 6 · Hitung Gambar',
-      math: 'Level 7 · Tambah & Kurang'
+      const labels = {
+        letters: 'Level 1 · Huruf A–Z',
+        words: 'Level 2 · Awal Kata',
+        syllables: 'Level 3 · Suku Kata',
+        readwords: 'Level 4 · Baca Kata',
+        numbers: 'Level 5 · Angka 1–20',
+        counting: 'Level 6 · Hitung Gambar',
+        math: 'Level 7 · Tambah & Kurang'
+      };
+      el.gameModeTag.textContent = labels[mode] || 'Calistung';
+      el.scoreValue.textContent = '0';
+
+      showScreen('game');
+      renderQuestion();
     };
-    el.gameModeTag.textContent = labels[mode] || 'Calistung';
-    el.scoreValue.textContent = '0';
 
-    showScreen('game');
-    renderQuestion();
+    if (window.CalistungAuth && window.CalistungAuth.requireAuthForLevel) {
+      window.CalistungAuth.requireAuthForLevel(meta.level, meta.title, run);
+    } else {
+      run();
+    }
   }
 
   function renderProgressDots() {
@@ -1024,6 +1044,20 @@
     playFanfare();
     launchConfetti(90);
     speakIndonesian(`${title} Kamu berhasil menjawab ${c} dari ${total} soal dengan benar!`);
+
+    if (window.CalistungAuth && window.CalistungAuth.recordActivity) {
+      const meta = MODE_META[state.mode] || { level: 1, title: 'Calistung', category: 'baca' };
+      window.CalistungAuth.recordActivity({
+        level: meta.level,
+        mode: state.mode,
+        title: meta.title,
+        category: meta.category,
+        score: c,
+        total,
+        stars: c,
+        summary: `Menjawab ${c} dari ${total} soal dengan benar`
+      });
+    }
   }
 
   // --- Swipe Gestures ---
@@ -1296,12 +1330,19 @@
   }
 
   function openWriteScreen(shouldSpeak = true) {
-    unlockMobileAudio();
-    playClick();
-    showScreen('write');
-    const items = getWriteItems();
-    const cur = items[state.writeIndex] || items[0];
-    if (shouldSpeak) speakIndonesian(cur.speech);
+    const run = () => {
+      unlockMobileAudio();
+      playClick();
+      showScreen('write');
+      const items = getWriteItems();
+      const cur = items[state.writeIndex] || items[0];
+      if (shouldSpeak) speakIndonesian(cur.speech);
+    };
+    if (window.CalistungAuth && window.CalistungAuth.requireAuthForLevel) {
+      window.CalistungAuth.requireAuthForLevel(8, 'Latihan Menulis', run);
+    } else {
+      run();
+    }
   }
 
   // --- Confetti ---
@@ -1576,6 +1617,18 @@
       launchConfetti(55);
       showWriteToast('🎉 Bagus sekali! ⭐');
       speakIndonesian(cur.praise);
+      if (window.CalistungAuth && window.CalistungAuth.recordActivity) {
+        window.CalistungAuth.recordActivity({
+          level: 8,
+          mode: 'write',
+          title: `Menulis ${cur.label}`,
+          category: 'tulis',
+          score: 1,
+          total: 1,
+          stars: 1,
+          summary: `Berhasil menebalkan ${cur.label}`
+        });
+      }
     });
 
     // Keyboard shortcuts

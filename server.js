@@ -27,6 +27,8 @@ const ALLOWED_FILES = new Set([
   'app.js',
   'coloring.js',
   'avatar.js',
+  'firebase-auth-recap.js',
+  'firebase-applet-config.json',
   'manifest.webmanifest',
   'sw.js',
   'icon.svg'

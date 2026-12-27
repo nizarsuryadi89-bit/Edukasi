@@ -1,0 +1,101 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// - Collection users (ID: {userId} == auth.uid) -> fields: uid (string, immutable, == userId), displayName (string <= 100), email (string <= 320), photoURL (string <= 2048), totalStars (number >= 0), totalSessions (number >= 0), totalCorrect (number >= 0), totalQuestions (number >= 0), createdAt (timestamp, immutable), lastLoginAt (timestamp), updatedAt (timestamp)
+// - Collection activities (ID: auto) -> fields: ownerId (string, immutable, == auth.uid), level (number 1..10), mode (string <= 40), title (string <= 80), category (string in baca/hitung/tulis/warna), score (number >= 0), total (number >= 0), stars (number 0..100), summary (string <= 200), createdAt (timestamp, immutable)
+//
+// Access Matrix:
+// - Collection users -> get/delete: owner only; list: denied (PII protection); create/update: owner only with strict schema validation and immutable uid/createdAt
+// - Collection activities -> get/list/delete: owner only (ownerId == auth.uid); create: authenticated owner with strict schema validation; update: denied (append-only log)
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidEmailOrEmpty(email) {
+      return email is string && email.size() <= 320
+        && (email == '' || email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$"));
+    }
+
+    function isValidPhotoUrlOrEmpty(url) {
+      return url is string && url.size() <= 2048
+        && (url == '' || url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'email', 'photoURL',
+          'totalStars', 'totalSessions', 'totalCorrect', 'totalQuestions',
+          'createdAt', 'lastLoginAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'photoURL',
+          'totalStars', 'totalSessions', 'totalCorrect', 'totalQuestions',
+          'createdAt', 'lastLoginAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid.size() > 0 && data.uid.size() <= 128
+        && data.displayName is string && data.displayName.size() <= 100
+        && isValidEmailOrEmpty(data.email)
+        && isValidPhotoUrlOrEmpty(data.photoURL)
+        && data.totalStars is number && data.totalStars >= 0 && data.totalStars <= 1000000
+        && data.totalSessions is number && data.totalSessions >= 0 && data.totalSessions <= 1000000
+        && data.totalCorrect is number && data.totalCorrect >= 0 && data.totalCorrect <= 1000000
+        && data.totalQuestions is number && data.totalQuestions >= 0 && data.totalQuestions <= 1000000
+        && data.createdAt is timestamp
+        && data.lastLoginAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidActivityRecord(data) {
+      return data.keys().hasAll([
+          'ownerId', 'level', 'mode', 'title', 'category',
+          'score', 'total', 'stars', 'summary', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'level', 'mode', 'title', 'category',
+          'score', 'total', 'stars', 'summary', 'createdAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() > 0 && data.ownerId.size() <= 128
+        && data.level is number && data.level >= 1 && data.level <= 10
+        && data.mode is string && data.mode.size() > 0 && data.mode.size() <= 40
+        && data.mode.matches("^[a-z0-9_-]+$")
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 80
+        && data.category is string && data.category.matches("^(baca|hitung|tulis|warna)$")
+        && data.score is number && data.score >= 0 && data.score <= 10000
+        && data.total is number && data.total >= 0 && data.total <= 10000
+        && data.stars is number && data.stars >= 0 && data.stars <= 100
+        && data.summary is string && data.summary.size() > 0 && data.summary.size() <= 200
+        && data.createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get, delete: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && request.resource.data.uid == userId
+        && isValidUserProfile(request.resource.data);
+      allow update: if isOwner(userId)
+        && isValidUserProfile(request.resource.data)
+        && areImmutableFieldsUnchanged(['uid', 'createdAt']);
+    }
+
+    match /activities/{activityId} {
+      allow get, list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidActivityRecord(request.resource.data);
+      allow update: if false;
+      allow delete: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+  }
+}

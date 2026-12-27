@@ -1,0 +1,148 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Signed-in parent/child Google account profile and aggregate learning progress.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID",
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name from Google Sign-In",
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "description": "User email from Google Sign-In",
+          "maxLength": 320
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "User avatar photo URL",
+          "maxLength": 2048
+        },
+        "totalStars": {
+          "type": "number",
+          "description": "Cumulative stars earned"
+        },
+        "totalSessions": {
+          "type": "number",
+          "description": "Cumulative completed learning sessions"
+        },
+        "totalCorrect": {
+          "type": "number",
+          "description": "Cumulative correct answers"
+        },
+        "totalQuestions": {
+          "type": "number",
+          "description": "Cumulative answered questions"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Account first sign-in timestamp"
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "description": "Most recent sign-in timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Last progress update timestamp"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "photoURL",
+        "totalStars",
+        "totalSessions",
+        "totalCorrect",
+        "totalQuestions",
+        "createdAt",
+        "lastLoginAt",
+        "updatedAt"
+      ]
+    },
+    "ActivityRecord": {
+      "title": "Activity Record",
+      "description": "Individual completed learning/play session for the child's activity recap.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner",
+          "maxLength": 128
+        },
+        "level": {
+          "type": "number",
+          "description": "Level number from 1 to 10"
+        },
+        "mode": {
+          "type": "string",
+          "description": "Game mode identifier",
+          "maxLength": 40,
+          "pattern": "^[a-z0-9_-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Human-readable Indonesian activity title",
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "description": "Calistung category (baca, hitung, tulis, warna)",
+          "maxLength": 20,
+          "pattern": "^(baca|hitung|tulis|warna)$"
+        },
+        "score": {
+          "type": "number",
+          "description": "Score achieved in this activity"
+        },
+        "total": {
+          "type": "number",
+          "description": "Total items/questions in this activity"
+        },
+        "stars": {
+          "type": "number",
+          "description": "Stars earned in this activity"
+        },
+        "summary": {
+          "type": "string",
+          "description": "Short activity summary in Indonesian",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the activity was completed"
+        }
+      },
+      "required": [
+        "ownerId",
+        "level",
+        "mode",
+        "title",
+        "category",
+        "score",
+        "total",
+        "stars",
+        "summary",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Per-user profile and aggregate Calistung learning stats"
+    },
+    "/activities/{activityId}": {
+      "schema": "ActivityRecord",
+      "description": "Per-user learning activity recap log"
+    }
+  }
+}

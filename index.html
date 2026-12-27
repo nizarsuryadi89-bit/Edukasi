@@ -9,13 +9,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Calistung TK" />
-  <link rel="manifest" href="./manifest.webmanifest?v=9" />
+  <link rel="manifest" href="./manifest.webmanifest?v=10" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
   <!-- Soft sky background -->
@@ -39,6 +39,10 @@
       </button>
 
       <div class="header-actions">
+        <button id="btn-auth-pill" class="auth-pill" type="button" title="Akun Google & Rekap Kegiatan" aria-label="Akun Google dan Rekap Kegiatan">
+          <span id="auth-pill-avatar" class="auth-pill-avatar" aria-hidden="true">👤</span>
+          <span id="auth-pill-text">Masuk</span>
+        </button>
         <button id="btn-case-toggle" class="tool-pill" type="button" title="Ubah huruf besar/kecil" aria-label="Ubah bentuk huruf">
           <span id="case-label">Aa</span>
         </button>
@@ -108,6 +112,16 @@
           </div>
         </div>
 
+        <!-- Parent / Activity Recap Banner -->
+        <button id="btn-open-recap" class="recap-banner" type="button">
+          <div class="recap-banner-icon" aria-hidden="true">📊</div>
+          <div class="recap-banner-text">
+            <div class="recap-banner-title">Rekap Kegiatan Anak</div>
+            <div id="recap-banner-sub" class="recap-banner-sub">Masuk dengan Google untuk buka Level 4–10 &amp; simpan rekap belajar anak</div>
+          </div>
+          <span class="level-arrow" aria-hidden="true">›</span>
+        </button>
+
         <!-- Category Filter Chips -->
         <div class="cat-tabs" role="tablist" aria-label="Kategori Calistung">
           <button class="cat-chip active" data-cat="all" type="button" role="tab" aria-selected="true">✨ Semua</button>
@@ -151,10 +165,10 @@
               <span class="level-arrow" aria-hidden="true">›</span>
             </button>
 
-            <button class="level-item" data-mode="readwords" type="button" role="listitem">
+            <button class="level-item" data-mode="readwords" data-requires-auth="true" type="button" role="listitem">
               <div class="level-icon icon-rose" aria-hidden="true">⚽</div>
               <div class="level-info">
-                <div class="level-meta meta-new">Level 4 · Baca</div>
+                <div class="level-meta meta-new">Level 4 · Baca <span class="level-lock-badge">🔒 Masuk Google</span></div>
                 <div class="level-name">Baca Kata Utuh</div>
                 <div class="level-sub">Cocokkan gambar dengan kata (BO-LA)</div>
               </div>
@@ -167,30 +181,30 @@
         <div class="level-group" data-group="hitung">
           <h2 class="section-heading">🔢 Berhitung (Level 5–7)</h2>
           <div class="level-list" role="list">
-            <button class="level-item" data-mode="numbers" type="button" role="listitem">
+            <button class="level-item" data-mode="numbers" data-requires-auth="true" type="button" role="listitem">
               <div class="level-icon icon-blue" aria-hidden="true">12</div>
               <div class="level-info">
-                <div class="level-meta meta-new">Level 5 · Hitung</div>
+                <div class="level-meta meta-new">Level 5 · Hitung <span class="level-lock-badge">🔒 Masuk Google</span></div>
                 <div class="level-name">Kenal Angka 1–20</div>
                 <div class="level-sub">Tebak suara & bentuk angka</div>
               </div>
               <span class="level-arrow" aria-hidden="true">›</span>
             </button>
 
-            <button class="level-item" data-mode="counting" type="button" role="listitem">
+            <button class="level-item" data-mode="counting" data-requires-auth="true" type="button" role="listitem">
               <div class="level-icon icon-green" aria-hidden="true">⭐</div>
               <div class="level-info">
-                <div class="level-meta meta-new">Level 6 · Hitung</div>
+                <div class="level-meta meta-new">Level 6 · Hitung <span class="level-lock-badge">🔒 Masuk Google</span></div>
                 <div class="level-name">Hitung Gambar (1–10)</div>
                 <div class="level-sub">Hitung jumlah buah & benda di kartu</div>
               </div>
               <span class="level-arrow" aria-hidden="true">›</span>
             </button>
 
-            <button class="level-item" data-mode="math" type="button" role="listitem">
+            <button class="level-item" data-mode="math" data-requires-auth="true" type="button" role="listitem">
               <div class="level-icon icon-amber" aria-hidden="true">+−</div>
               <div class="level-info">
-                <div class="level-meta meta-new">Level 7 · Hitung</div>
+                <div class="level-meta meta-new">Level 7 · Hitung <span class="level-lock-badge">🔒 Masuk Google</span></div>
                 <div class="level-name">Tambah & Kurang TK</div>
                 <div class="level-sub">Penjumlahan & pengurangan seru 1–10</div>
               </div>
@@ -203,10 +217,10 @@
         <div class="level-group" data-group="tulis">
           <h2 class="section-heading">✏️ Menulis & Papan Suara</h2>
           <div class="level-list" role="list">
-            <button class="level-item" id="btn-open-write" type="button" role="listitem">
+            <button class="level-item" id="btn-open-write" data-requires-auth="true" type="button" role="listitem">
               <div class="level-icon icon-teal" aria-hidden="true">✏️</div>
               <div class="level-info">
-                <div class="level-meta meta-new">Level 8 · Tulis</div>
+                <div class="level-meta meta-new">Level 8 · Tulis <span class="level-lock-badge">🔒 Masuk Google</span></div>
                 <div class="level-name">Latihan Menulis A–Z & 1–10</div>
                 <div class="level-sub">Tebalkan huruf & angka dengan jari</div>
               </div>
@@ -229,20 +243,20 @@
         <div class="level-group" data-group="warna">
           <h2 class="section-heading">🎨 Kreatif: Mewarnai & Avatar (Level 9–10)</h2>
           <div class="level-list" role="list">
-            <button class="level-item" id="btn-open-color" type="button" role="listitem">
+            <button class="level-item" id="btn-open-color" data-requires-auth="true" type="button" role="listitem">
               <div class="level-icon icon-rose" aria-hidden="true">🎨</div>
               <div class="level-info">
-                <div class="level-meta meta-new">Level 9 · Warna</div>
+                <div class="level-meta meta-new">Level 9 · Warna <span class="level-lock-badge">🔒 Masuk Google</span></div>
                 <div class="level-name">Mewarnai Gambar & Warna</div>
                 <div class="level-sub">Poles 6 gambar lucu dengan 8 warna bersuara</div>
               </div>
               <span class="level-arrow" aria-hidden="true">›</span>
             </button>
 
-            <button class="level-item" id="btn-open-avatar" type="button" role="listitem">
+            <button class="level-item" id="btn-open-avatar" data-requires-auth="true" type="button" role="listitem">
               <div class="level-icon icon-blue" aria-hidden="true">👕</div>
               <div class="level-info">
-                <div class="level-meta meta-new">Level 10 · Baru!</div>
+                <div class="level-meta meta-new">Level 10 · Baru! <span class="level-lock-badge">🔒 Masuk Google</span></div>
                 <div class="level-name">Studio Avatar & Seragam</div>
                 <div class="level-sub">Bongkar pasang baju, seragam profesi, topi & sepatu</div>
               </div>
@@ -515,7 +529,85 @@
           </div>
         </div>
       </section>
+
+      <!-- SCREEN 8: REKAP KEGIATAN ANAK -->
+      <section id="screen-recap" class="screen" aria-labelledby="recap-heading">
+        <div class="subpage-head">
+          <button id="btn-recap-back" class="hud-back" type="button" aria-label="Kembali">←</button>
+          <h2 id="recap-heading">Rekap Kegiatan Anak</h2>
+        </div>
+
+        <div id="recap-guest-card" class="recap-guest-card">
+          <div class="recap-guest-emoji" aria-hidden="true">📊</div>
+          <h3>Masuk dengan Akun Google</h3>
+          <p>Simpan bintang belajar, buka <strong>Level 4–10</strong>, dan lihat rekap kegiatan yang sudah dikerjakan anak.</p>
+          <button id="btn-recap-signin" class="btn-google-signin" type="button">
+            <span>🔐</span>
+            <span>Masuk dengan Google</span>
+          </button>
+          <p id="recap-signin-error" class="auth-error-msg hidden" role="alert"></p>
+        </div>
+
+        <div id="recap-logged-in" class="hidden">
+          <div class="recap-profile-card">
+            <div id="recap-user-avatar" class="recap-user-avatar" aria-hidden="true">A</div>
+            <div class="recap-user-info">
+              <div id="recap-user-name" class="recap-user-name">Sobat Bubu</div>
+              <div id="recap-user-email" class="recap-user-email"></div>
+            </div>
+            <button id="btn-recap-signout" class="btn-signout-soft" type="button">Keluar</button>
+          </div>
+
+          <div class="recap-stats-grid">
+            <div class="recap-stat-card">
+              <span class="recap-stat-label">Total Bintang</span>
+              <strong id="recap-stat-stars">⭐ 0</strong>
+            </div>
+            <div class="recap-stat-card">
+              <span class="recap-stat-label">Kegiatan</span>
+              <strong id="recap-stat-sessions">0</strong>
+            </div>
+            <div class="recap-stat-card">
+              <span class="recap-stat-label">Jawaban Benar</span>
+              <strong id="recap-stat-correct">0</strong>
+            </div>
+            <div class="recap-stat-card">
+              <span class="recap-stat-label">Ketepatan</span>
+              <strong id="recap-stat-accuracy">0%</strong>
+            </div>
+          </div>
+
+          <div id="recap-cat-breakdown" class="recap-cat-breakdown"></div>
+
+          <h3 class="recap-section-title">Riwayat Kegiatan Terbaru</h3>
+          <div id="recap-activity-list" class="recap-activity-list"></div>
+        </div>
+      </section>
     </main>
+
+    <!-- Login Gate Modal for Level 4-10 -->
+    <div id="auth-gate-modal" class="auth-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <div class="auth-modal-card">
+        <div class="auth-modal-badge" aria-hidden="true">🦉🔐</div>
+        <h3 id="auth-modal-title" class="auth-modal-title">Buka Level 4–10</h3>
+        <p id="auth-modal-desc" class="auth-modal-desc">
+          Level 1–3 bisa dimainkan langsung tanpa login. Masuk dengan akun Google untuk membuka Level 4–10 dan mencatat rekap kegiatan anak!
+        </p>
+        <p id="auth-modal-error" class="auth-error-msg hidden" role="alert"></p>
+        <a id="auth-open-browser-link" class="auth-open-browser hidden" href="#" target="_blank" rel="noopener noreferrer">
+          🌐 Buka di Browser untuk Masuk
+        </a>
+        <div class="auth-modal-actions">
+          <button id="btn-google-signin" class="btn-google-signin" type="button">
+            <span>🔐</span>
+            <span>Masuk dengan Google</span>
+          </button>
+          <button id="btn-auth-modal-close" class="btn-write-soft" type="button">
+            Main Level 1–3 Dulu
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- Native-Style Bottom Tab Navigation (6 Calistung Tabs) -->
     <nav class="bottom-nav bottom-nav-6" id="bottom-nav" aria-label="Navigasi utama">
@@ -546,8 +638,9 @@
     </nav>
   </div>
 
-  <script src="app.js?v=9"></script>
-  <script src="coloring.js?v=9"></script>
-  <script src="avatar.js?v=9"></script>
+  <script src="app.js?v=10"></script>
+  <script src="coloring.js?v=10"></script>
+  <script src="avatar.js?v=10"></script>
+  <script type="module" src="firebase-auth-recap.js?v=10"></script>
 </body>
 </html>

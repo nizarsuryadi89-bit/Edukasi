@@ -445,6 +445,18 @@
         api().launchConfetti(90);
         showColorToast(`🎉 Sempurna! ${drawing.title} selesai! ⭐`, true);
         api().speakIndonesian(`Sempurna! Semua warna pada gambar ${drawing.title} benar semua! Hebat sekali!`);
+        if (window.CalistungAuth && window.CalistungAuth.recordActivity) {
+          window.CalistungAuth.recordActivity({
+            level: 9,
+            mode: 'coloring',
+            title: `Mewarnai ${drawing.title}`,
+            category: 'warna',
+            score: drawing.parts.length,
+            total: drawing.parts.length,
+            stars: 3,
+            summary: `Menyelesaikan Tantangan Mewarnai ${drawing.title}`
+          });
+        }
       } else {
         updateHeaderAndHighlights();
         const nextPart = drawing.parts[cState.missionStep];
@@ -466,6 +478,18 @@
       api().launchConfetti(85);
       showColorToast(`🎉 Hore! Gambar ${drawing.title} selesai! ⭐`, true);
       api().speakIndonesian(`${part.name} warna ${colorObj.name}! Hore, gambar ${drawing.title} kamu sudah selesai diwarnai! Bagus sekali!`);
+      if (window.CalistungAuth && window.CalistungAuth.recordActivity) {
+        window.CalistungAuth.recordActivity({
+          level: 9,
+          mode: 'coloring',
+          title: `Mewarnai ${drawing.title}`,
+          category: 'warna',
+          score: drawing.parts.length,
+          total: drawing.parts.length,
+          stars: 2,
+          summary: `Mewarnai bebas gambar ${drawing.title}`
+        });
+      }
     } else if (!alreadyDone || fillSolid) {
       updateHeaderAndHighlights();
       api().playClick();
@@ -651,12 +675,19 @@
   }
 
   function openColorScreen(shouldSpeak = true) {
-    api().unlockMobileAudio();
-    api().playClick();
-    api().showScreen('color');
-    renderPalette();
-    updateToolButtons();
-    loadDrawing(shouldSpeak);
+    const run = () => {
+      api().unlockMobileAudio();
+      api().playClick();
+      api().showScreen('color');
+      renderPalette();
+      updateToolButtons();
+      loadDrawing(shouldSpeak);
+    };
+    if (window.CalistungAuth && window.CalistungAuth.requireAuthForLevel) {
+      window.CalistungAuth.requireAuthForLevel(9, 'Mewarnai Gambar & Warna', run);
+    } else {
+      run();
+    }
   }
 
   function bindColorEvents() {
