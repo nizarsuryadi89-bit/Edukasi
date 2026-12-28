@@ -36,6 +36,8 @@ const OperationType = {
   WRITE: 'write'
 };
 
+const ADMIN_EMAIL = 'nizarsuryadi89@gmail.com';
+
 let app = null;
 let auth = null;
 let db = null;
@@ -43,7 +45,14 @@ let initPromise = null;
 let currentUser = null;
 let userProfile = null;
 let activities = [];
+let adminUsers = [];
+let adminActivities = [];
+let adminLoaded = false;
 let pendingAction = null;
+
+function isAdminUser(user) {
+  return Boolean(user && user.email === ADMIN_EMAIL && user.emailVerified);
+}
 
 const $ = (id) => document.getElementById(id);
 
@@ -97,6 +106,13 @@ async function ensureFirebase() {
         try {
           await syncUserProfile(currentUser);
           await loadUserActivities(currentUser.uid);
+          if (isAdminUser(currentUser)) {
+            await loadAdminDashboard();
+          } else {
+            adminUsers = [];
+            adminActivities = [];
+            adminLoaded = false;
+          }
         } catch (err) {
           console.warn('Sync profile/activities error:', err);
         }
@@ -112,6 +128,9 @@ async function ensureFirebase() {
       } else {
         userProfile = null;
         activities = [];
+        adminUsers = [];
+        adminActivities = [];
+        adminLoaded = false;
         updateAuthUI();
         renderRecapScreen();
       }
@@ -511,6 +530,117 @@ function renderRecapScreen() {
       `).join('');
     }
   }
+
+  renderAdminPanel();
+}
+
+async function loadAdminDashboard() {
+  if (!isAdminUser(currentUser) || !db) return;
+  try {
+    const usersSnap = await getDocs(query(collection(db, 'users'), limit(200)));
+    const uRows = [];
+    usersSnap.forEach((d) => uRows.push({ id: d.id, ...d.data() }));
+    uRows.sort((a, b) => {
+      const ta = a.lastLoginAt && a.lastLoginAt.toMillis ? a.lastLoginAt.toMillis() : 0;
+      const tb = b.lastLoginAt && b.lastLoginAt.toMillis ? b.lastLoginAt.toMillis() : 0;
+      return tb - ta;
+    });
+    adminUsers = uRows;
+
+    const actSnap = await getDocs(query(collection(db, 'activities'), limit(200)));
+    const aRows = [];
+    actSnap.forEach((d) => aRows.push({ id: d.id, ...d.data() }));
+    aRows.sort((a, b) => {
+      const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
+      const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
+      return tb - ta;
+    });
+    adminActivities = aRows;
+    adminLoaded = true;
+  } catch (err) {
+    console.warn('Gagal memuat dashboard admin:', err);
+  }
+}
+
+function renderAdminPanel() {
+  const panel = $('admin-panel');
+  if (!panel) return;
+  if (!isAdminUser(currentUser)) {
+    panel.classList.add('hidden');
+    return;
+  }
+
+  panel.classList.remove('hidden');
+  const summaryEl = $('admin-summary-row');
+  const usersEl = $('admin-users-list');
+  const actsEl = $('admin-activities-list');
+
+  const userMap = new Map();
+  adminUsers.forEach((u) => userMap.set(u.uid || u.id, u));
+
+  const totalStarsAll = adminUsers.reduce((s, u) => s + (u.totalStars || 0), 0);
+  const totalSessionsAll = adminUsers.reduce((s, u) => s + (u.totalSessions || 0), 0);
+
+  if (summaryEl) {
+    summaryEl.innerHTML = `
+      <span class="admin-summary-chip">👥 Pengguna: <strong>${adminUsers.length}</strong></span>
+      <span class="admin-summary-chip">🎯 Total Kegiatan: <strong>${totalSessionsAll}</strong></span>
+      <span class="admin-summary-chip">⭐ Total Bintang: <strong>${totalStarsAll}</strong></span>
+    `;
+  }
+
+  if (usersEl) {
+    if (!adminLoaded) {
+      usersEl.innerHTML = `<div class="recap-empty">Memuat daftar pengguna...</div>`;
+    } else if (adminUsers.length === 0) {
+      usersEl.innerHTML = `<div class="recap-empty">Belum ada pengguna yang login.</div>`;
+    } else {
+      usersEl.innerHTML = adminUsers.map((u) => {
+        const acc = u.totalQuestions > 0 ? Math.round((u.totalCorrect / u.totalQuestions) * 100) : 0;
+        const avatarHtml = u.photoURL
+          ? `<img src="${escapeHtml(u.photoURL)}" alt="" referrerpolicy="no-referrer" />`
+          : escapeHtml((u.displayName || 'U').charAt(0).toUpperCase());
+        return `
+          <div class="admin-user-row">
+            <div class="recap-user-avatar">${avatarHtml}</div>
+            <div class="recap-user-info">
+              <div class="recap-user-name">${escapeHtml(u.displayName || 'Sobat Bubu')}</div>
+              <div class="recap-user-email">${escapeHtml(u.email || u.uid)}</div>
+              <div class="recap-item-time">Login: ${escapeHtml(formatDateTime(u.lastLoginAt))}</div>
+            </div>
+            <div class="admin-user-meta">
+              <span>⭐ ${escapeHtml(u.totalStars || 0)}</span>
+              <span>${escapeHtml(u.totalSessions || 0)} sesi · ${acc}%</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+
+  if (actsEl) {
+    if (adminActivities.length === 0) {
+      actsEl.innerHTML = `<div class="recap-empty">Belum ada aktivitas terekam dari pengguna.</div>`;
+    } else {
+      actsEl.innerHTML = adminActivities.slice(0, 25).map((a) => {
+        const owner = userMap.get(a.ownerId);
+        const who = owner ? (owner.displayName || owner.email || a.ownerId) : a.ownerId;
+        return `
+          <div class="recap-item">
+            <div class="recap-item-icon">${getCategoryIcon(a.category)}</div>
+            <div class="recap-item-body">
+              <div class="recap-item-title">${escapeHtml(who)} · Lv.${escapeHtml(a.level)}</div>
+              <div class="recap-item-sub">${escapeHtml(a.title)} — ${escapeHtml(a.summary)}</div>
+            </div>
+            <div class="recap-item-meta">
+              <span class="recap-item-stars">⭐ +${escapeHtml(a.stars)}</span>
+              <span class="recap-item-time">${escapeHtml(formatDateTime(a.createdAt))}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  }
 }
 
 function bindAuthUI() {
@@ -535,6 +665,18 @@ function bindAuthUI() {
     btnRecapBack.addEventListener('click', () => {
       if (window.CalistungApp && window.CalistungApp.playClick) window.CalistungApp.playClick();
       if (window.CalistungApp && window.CalistungApp.showScreen) window.CalistungApp.showScreen('home');
+    });
+  }
+
+  const btnAdminRefresh = $('btn-admin-refresh');
+  if (btnAdminRefresh) {
+    btnAdminRefresh.addEventListener('click', async () => {
+      btnAdminRefresh.disabled = true;
+      btnAdminRefresh.textContent = 'Memuat...';
+      await loadAdminDashboard();
+      renderAdminPanel();
+      btnAdminRefresh.disabled = false;
+      btnAdminRefresh.textContent = '🔄 Muat Ulang';
     });
   }
 
