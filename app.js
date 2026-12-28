@@ -776,6 +776,12 @@
       requestAnimationFrame(() => resizeWriteCanvas());
     }
     if (!isFullFit) window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'screen_view', {
+        screen_name: name === 'game' ? `game_${state.mode || 'letters'}` : name
+      });
+    }
   }
 
   const MODE_META = {
