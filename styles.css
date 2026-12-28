@@ -3336,3 +3336,95 @@ body.auth-signed-in .level-lock-badge {
   margin: 4px 0 8px;
   color: var(--ink);
 }
+
+/* Feature / Material Suggestion Banner & Modal */
+.suggest-banner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0 8px;
+  padding: 11px 14px;
+  border-radius: 20px;
+  border: 2px solid #F6D58E;
+  background: linear-gradient(135deg, #FFF9E6 0%, #FFFDF8 100%);
+  box-shadow: 0 4px 0 #F4DFB0;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.12s ease;
+}
+.suggest-banner:active { transform: translateY(2px); box-shadow: 0 2px 0 #F4DFB0; }
+.suggest-banner-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: #FFEBB7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+}
+
+.suggest-modal-card {
+  max-width: 420px;
+}
+.suggest-cats {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.suggest-cat-btn {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: #FFFDF8;
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.suggest-cat-btn.active {
+  background: #FFF3CC;
+  border-color: #F6B93B;
+  color: #8A4F00;
+}
+.suggest-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: #FFFFFF;
+  resize: vertical;
+}
+.suggest-textarea:focus {
+  outline: none;
+  border-color: #4285F4;
+}
+.suggest-char-row {
+  display: flex;
+  justify-content: flex-end;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--muted);
+  margin: 4px 0 6px;
+}
+.auth-success-msg {
+  background: #EAF8EE;
+  border: 1.5px solid #9EE0B1;
+  color: #1F7A3E;
+  border-radius: 12px;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin: 8px 0;
+}

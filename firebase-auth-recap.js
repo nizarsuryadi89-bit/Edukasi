@@ -47,7 +47,9 @@ let userProfile = null;
 let activities = [];
 let adminUsers = [];
 let adminActivities = [];
+let adminSuggestions = [];
 let adminLoaded = false;
+let selectedSuggestCat = 'fitur';
 let pendingAction = null;
 
 function isAdminUser(user) {
@@ -558,6 +560,17 @@ async function loadAdminDashboard() {
       return tb - ta;
     });
     adminActivities = aRows;
+
+    const sugSnap = await getDocs(query(collection(db, 'suggestions'), limit(200)));
+    const sRows = [];
+    sugSnap.forEach((d) => sRows.push({ id: d.id, ...d.data() }));
+    sRows.sort((a, b) => {
+      const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
+      const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
+      return tb - ta;
+    });
+    adminSuggestions = sRows;
+
     adminLoaded = true;
   } catch (err) {
     console.warn('Gagal memuat dashboard admin:', err);
@@ -576,6 +589,7 @@ function renderAdminPanel() {
   const summaryEl = $('admin-summary-row');
   const usersEl = $('admin-users-list');
   const actsEl = $('admin-activities-list');
+  const sugEl = $('admin-suggestions-list');
 
   const userMap = new Map();
   adminUsers.forEach((u) => userMap.set(u.uid || u.id, u));
@@ -586,8 +600,9 @@ function renderAdminPanel() {
   if (summaryEl) {
     summaryEl.innerHTML = `
       <span class="admin-summary-chip">👥 Pengguna: <strong>${adminUsers.length}</strong></span>
-      <span class="admin-summary-chip">🎯 Total Kegiatan: <strong>${totalSessionsAll}</strong></span>
-      <span class="admin-summary-chip">⭐ Total Bintang: <strong>${totalStarsAll}</strong></span>
+      <span class="admin-summary-chip">🎯 Kegiatan: <strong>${totalSessionsAll}</strong></span>
+      <span class="admin-summary-chip">⭐ Bintang: <strong>${totalStarsAll}</strong></span>
+      <span class="admin-summary-chip">💡 Saran: <strong>${adminSuggestions.length}</strong></span>
     `;
   }
 
@@ -643,6 +658,110 @@ function renderAdminPanel() {
       }).join('');
     }
   }
+
+  if (sugEl) {
+    if (adminSuggestions.length === 0) {
+      sugEl.innerHTML = `<div class="recap-empty">Belum ada saran fitur/materi dari pengguna.</div>`;
+    } else {
+      const catLabel = { fitur: '🎮 Fitur Baru', materi: '📚 Materi Belajar', lainnya: '✨ Lainnya' };
+      sugEl.innerHTML = adminSuggestions.slice(0, 30).map((s) => `
+        <div class="recap-item">
+          <div class="recap-item-icon">💡</div>
+          <div class="recap-item-body">
+            <div class="recap-item-title">${escapeHtml(s.authorName || s.authorEmail)} · ${escapeHtml(catLabel[s.category] || 'Saran')}</div>
+            <div class="recap-item-sub">${escapeHtml(s.message)}</div>
+          </div>
+          <div class="recap-item-meta">
+            <span class="recap-item-time">${escapeHtml(formatDateTime(s.createdAt))}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+}
+
+function openSuggestionModal() {
+  if (!currentUser) {
+    pendingAction = () => openSuggestionModal();
+    openAuthModal(0, '');
+    return;
+  }
+  const modal = $('suggestion-modal');
+  const input = $('suggest-message-input');
+  const statusEl = $('suggest-status-msg');
+  const countEl = $('suggest-char-count');
+  if (!modal) return;
+
+  if (statusEl) {
+    statusEl.classList.add('hidden');
+    statusEl.className = 'auth-error-msg hidden';
+    statusEl.textContent = '';
+  }
+  if (input) input.value = '';
+  if (countEl) countEl.textContent = '0 / 500';
+  modal.classList.remove('hidden');
+}
+
+function closeSuggestionModal() {
+  const modal = $('suggestion-modal');
+  if (modal) modal.classList.add('hidden');
+}
+
+async function submitSuggestion() {
+  const input = $('suggest-message-input');
+  const statusEl = $('suggest-status-msg');
+  const btn = $('btn-submit-suggestion');
+  if (!input || !statusEl) return;
+
+  const text = input.value.trim();
+  if (text.length < 3) {
+    statusEl.className = 'auth-error-msg';
+    statusEl.textContent = 'Tuliskan saran minimal 3 huruf ya!';
+    statusEl.classList.remove('hidden');
+    return;
+  }
+
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Mengirim...';
+  }
+
+  try {
+    await ensureFirebase();
+    if (!currentUser || !db) throw new Error('Silakan masuk dengan Google terlebih dahulu.');
+
+    await addDoc(collection(db, 'suggestions'), {
+      ownerId: currentUser.uid,
+      authorName: (currentUser.displayName || 'Sobat Bubu').slice(0, 100),
+      authorEmail: (currentUser.email || '').slice(0, 320),
+      category: ['fitur', 'materi', 'lainnya'].includes(selectedSuggestCat) ? selectedSuggestCat : 'fitur',
+      message: text.slice(0, 500),
+      createdAt: serverTimestamp()
+    });
+
+    if (isAdminUser(currentUser)) {
+      await loadAdminDashboard();
+      renderAdminPanel();
+    }
+
+    input.value = '';
+    if ($('suggest-char-count')) $('suggest-char-count').textContent = '0 / 500';
+    statusEl.className = 'auth-success-msg';
+    statusEl.textContent = '✅ Terima kasih! Saranmu sudah terkirim ke developer.';
+    statusEl.classList.remove('hidden');
+    if (window.CalistungApp && window.CalistungApp.playCorrect) {
+      window.CalistungApp.playCorrect();
+    }
+  } catch (err) {
+    statusEl.className = 'auth-error-msg';
+    statusEl.textContent = 'Gagal mengirim saran. Silakan coba lagi.';
+    statusEl.classList.remove('hidden');
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '<span>📨</span><span>Kirim Saran</span>';
+    }
+  }
 }
 
 function bindAuthUI() {
@@ -660,6 +779,43 @@ function bindAuthUI() {
   const btnOpenRecap = $('btn-open-recap');
   if (btnOpenRecap) {
     btnOpenRecap.addEventListener('click', () => openRecapScreen());
+  }
+
+  const btnOpenSuggest = $('btn-open-suggestion');
+  if (btnOpenSuggest) {
+    btnOpenSuggest.addEventListener('click', () => openSuggestionModal());
+  }
+
+  const btnCloseSuggest = $('btn-close-suggestion');
+  if (btnCloseSuggest) {
+    btnCloseSuggest.addEventListener('click', closeSuggestionModal);
+  }
+
+  const suggestBackdrop = $('suggestion-modal');
+  if (suggestBackdrop) {
+    suggestBackdrop.addEventListener('click', (e) => {
+      if (e.target === suggestBackdrop) closeSuggestionModal();
+    });
+  }
+
+  document.querySelectorAll('.suggest-cat-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedSuggestCat = btn.dataset.suggestCat || 'fitur';
+      document.querySelectorAll('.suggest-cat-btn').forEach((b) => b.classList.toggle('active', b === btn));
+    });
+  });
+
+  const suggestInput = $('suggest-message-input');
+  const suggestCount = $('suggest-char-count');
+  if (suggestInput && suggestCount) {
+    suggestInput.addEventListener('input', () => {
+      suggestCount.textContent = `${suggestInput.value.length} / 500`;
+    });
+  }
+
+  const btnSubmitSuggest = $('btn-submit-suggestion');
+  if (btnSubmitSuggest) {
+    btnSubmitSuggest.addEventListener('click', submitSuggestion);
   }
 
   const btnRecapBack = $('btn-recap-back');

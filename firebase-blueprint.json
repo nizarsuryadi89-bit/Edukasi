@@ -133,6 +133,51 @@
         "summary",
         "createdAt"
       ]
+    },
+    "Suggestion": {
+      "title": "Feature or Material Suggestion",
+      "description": "User-submitted suggestion for new features or learning materials.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the sender",
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Sender display name",
+          "maxLength": 100
+        },
+        "authorEmail": {
+          "type": "string",
+          "description": "Sender email address",
+          "maxLength": 320
+        },
+        "category": {
+          "type": "string",
+          "description": "Suggestion category (fitur, materi, lainnya)",
+          "maxLength": 20,
+          "pattern": "^(fitur|materi|lainnya)$"
+        },
+        "message": {
+          "type": "string",
+          "description": "Suggestion message text",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the suggestion was submitted"
+        }
+      },
+      "required": [
+        "ownerId",
+        "authorName",
+        "authorEmail",
+        "category",
+        "message",
+        "createdAt"
+      ]
     }
   },
   "firestore": {
@@ -143,6 +188,10 @@
     "/activities/{activityId}": {
       "schema": "ActivityRecord",
       "description": "Per-user learning activity recap log"
+    },
+    "/suggestions/{suggestionId}": {
+      "schema": "Suggestion",
+      "description": "User suggestions for new features and learning materials"
     }
   }
 }

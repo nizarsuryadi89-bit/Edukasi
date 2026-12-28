@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Calistung TK" />
-  <link rel="manifest" href="./manifest.webmanifest?v=14" />
+  <link rel="manifest" href="./manifest.webmanifest?v=15" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <!-- Google tag (gtag.js) -->
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body>
   <!-- Soft sky background -->
@@ -126,6 +126,16 @@
           <div class="recap-banner-text">
             <div class="recap-banner-title">Rekap Kegiatan Anak</div>
             <div id="recap-banner-sub" class="recap-banner-sub">Masuk dengan Google untuk buka Level 4–10 &amp; simpan rekap belajar anak</div>
+          </div>
+          <span class="level-arrow" aria-hidden="true">›</span>
+        </button>
+
+        <!-- Suggestion Banner -->
+        <button id="btn-open-suggestion" class="suggest-banner" type="button">
+          <div class="suggest-banner-icon" aria-hidden="true">💡</div>
+          <div class="recap-banner-text">
+            <div class="recap-banner-title">Kirim Saran Fitur &amp; Materi</div>
+            <div class="recap-banner-sub">Punya ide game atau pelajaran baru untuk anak TK? Tulis saranmu di sini!</div>
           </div>
           <span class="level-arrow" aria-hidden="true">›</span>
         </button>
@@ -733,6 +743,8 @@
             <div id="admin-users-list" class="admin-users-list"></div>
             <h4 class="admin-subtitle">Aktivitas Terbaru Semua Pengguna</h4>
             <div id="admin-activities-list" class="recap-activity-list"></div>
+            <h4 class="admin-subtitle">💡 Saran Fitur &amp; Materi dari Pengguna</h4>
+            <div id="admin-suggestions-list" class="recap-activity-list"></div>
           </div>
 
           <div class="recap-stats-grid">
@@ -786,6 +798,40 @@
       </div>
     </div>
 
+    <!-- Feature / Material Suggestion Modal -->
+    <div id="suggestion-modal" class="auth-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="suggest-modal-title">
+      <div class="auth-modal-card suggest-modal-card">
+        <div class="auth-modal-badge" aria-hidden="true">💡✨</div>
+        <h3 id="suggest-modal-title" class="auth-modal-title">Kirim Saran Fitur &amp; Materi</h3>
+        <p class="auth-modal-desc">
+          Tulis ide fitur permainan atau materi belajar yang ingin ditambahkan di Calistung TK!
+        </p>
+
+        <div class="suggest-cats" role="radiogroup" aria-label="Jenis saran">
+          <button class="suggest-cat-btn active" data-suggest-cat="fitur" type="button">🎮 Fitur Baru</button>
+          <button class="suggest-cat-btn" data-suggest-cat="materi" type="button">📚 Materi Belajar</button>
+          <button class="suggest-cat-btn" data-suggest-cat="lainnya" type="button">✨ Lainnya</button>
+        </div>
+
+        <textarea id="suggest-message-input" class="suggest-textarea" rows="4" maxlength="500" placeholder="Contoh: Tambahkan belajar warna bahasa Inggris, atau game mencocokkan bentuk..."></textarea>
+        <div class="suggest-char-row">
+          <span id="suggest-char-count">0 / 500</span>
+        </div>
+
+        <p id="suggest-status-msg" class="auth-error-msg hidden" role="status"></p>
+
+        <div class="auth-modal-actions">
+          <button id="btn-submit-suggestion" class="btn-google-signin" type="button">
+            <span>📨</span>
+            <span>Kirim Saran</span>
+          </button>
+          <button id="btn-close-suggestion" class="btn-write-soft" type="button">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- Native-Style Bottom Tab Navigation (6 Calistung Tabs) -->
     <nav class="bottom-nav bottom-nav-6" id="bottom-nav" aria-label="Navigasi utama">
       <button class="nav-tab active" data-tab="home" type="button">
@@ -815,10 +861,10 @@
     </nav>
   </div>
 
-  <script src="app.js?v=14"></script>
-  <script src="coloring.js?v=14"></script>
-  <script src="avatar.js?v=14"></script>
-  <script src="hijaiyah.js?v=14"></script>
-  <script type="module" src="firebase-auth-recap.js?v=14"></script>
+  <script src="app.js?v=15"></script>
+  <script src="coloring.js?v=15"></script>
+  <script src="avatar.js?v=15"></script>
+  <script src="hijaiyah.js?v=15"></script>
+  <script type="module" src="firebase-auth-recap.js?v=15"></script>
 </body>
 </html>
