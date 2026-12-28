@@ -426,12 +426,14 @@ function openRecapScreen() {
 function formatDateTime(ts) {
   try {
     const d = ts && typeof ts.toDate === 'function' ? ts.toDate() : new Date(ts || Date.now());
-    return new Intl.DateTimeFormat('id-ID', {
+    return `${new Intl.DateTimeFormat('id-ID', {
+      timeZone: 'Asia/Jakarta',
       day: 'numeric',
       month: 'short',
       hour: '2-digit',
-      minute: '2-digit'
-    }).format(d);
+      minute: '2-digit',
+      hour12: false
+    }).format(d)} WIB`;
   } catch (_) {
     return 'Baru saja';
   }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'calistung-tk-v13';
+const CACHE_NAME = 'calistung-tk-v14';
 const ASSETS = [
   './',
   './index.html',
