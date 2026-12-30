@@ -3432,22 +3432,21 @@ body.auth-signed-in .level-lock-badge {
 /* =========================================================
    Level 12: Susun Kata Sehari-hari (Word Builder)
    ========================================================= */
-.screen-wb-fit {
+.screen.screen-active.screen-wb-fit {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 .wb-cat-row {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 6px;
-  overflow-x: auto;
   padding-bottom: 2px;
-  scrollbar-width: none;
 }
-.wb-cat-row::-webkit-scrollbar { display: none; }
 .wb-cat-chip {
   flex-shrink: 0;
-  padding: 6px 11px;
+  padding: 5px 10px;
   border-radius: 999px;
   border: 2px solid var(--border);
   background: #FFFDF8;
