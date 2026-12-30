@@ -155,6 +155,7 @@
       color: $('screen-color'),
       avatar: $('screen-avatar'),
       hijaiyah: $('screen-hijaiyah'),
+      wordbuilder: $('screen-wordbuilder'),
       recap: $('screen-recap')
     },
     bottomNav: $('bottom-nav'),
@@ -757,7 +758,7 @@
       node.classList.toggle('screen-active', key === name);
     });
 
-    const isFullFit = name === 'game' || name === 'write' || name === 'color' || name === 'avatar' || name === 'hijaiyah';
+    const isFullFit = name === 'game' || name === 'write' || name === 'color' || name === 'avatar' || name === 'hijaiyah' || name === 'wordbuilder';
     el.shell.classList.toggle('full-fit', isFullFit);
     el.bottomNav.classList.toggle('hidden', isFullFit);
 

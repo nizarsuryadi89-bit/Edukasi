@@ -3428,3 +3428,196 @@ body.auth-signed-in .level-lock-badge {
   font-weight: 800;
   margin: 8px 0;
 }
+
+/* =========================================================
+   Level 12: Susun Kata Sehari-hari (Word Builder)
+   ========================================================= */
+.screen-wb-fit {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.wb-cat-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.wb-cat-row::-webkit-scrollbar { display: none; }
+.wb-cat-chip {
+  flex-shrink: 0;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: #FFFDF8;
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.wb-cat-chip.active {
+  background: #FFF1CC;
+  border-color: #F6B93B;
+  color: #8A4F00;
+}
+
+.wb-card {
+  background: #FFFDF8;
+  border: 2.5px solid var(--border);
+  border-radius: 24px;
+  padding: 14px 14px 16px;
+  box-shadow: 0 5px 0 var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.wb-visual-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+}
+.wb-emoji {
+  font-size: 3.6rem;
+  line-height: 1;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.08));
+}
+.wb-meta-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+}
+.wb-cat-tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #E8F4FF;
+  color: #1D5AC7;
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+.wb-hint-text {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--muted);
+  max-width: 210px;
+}
+
+.wb-slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+.wb-slots.shake {
+  animation: wbShake 0.35s ease;
+}
+@keyframes wbShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.wb-slot {
+  width: 48px;
+  height: 54px;
+  border-radius: 15px;
+  border: 2.5px dashed #D8C5A8;
+  background: #FFF7E8;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.wb-slot.filled {
+  border-style: solid;
+  border-color: #F6B93B;
+  background: #FFFDF8;
+  box-shadow: 0 3px 0 #F2D399;
+}
+.wb-slot.correct {
+  border-color: #34A853;
+  background: #EAF8EE;
+  color: #1F7A3E;
+  box-shadow: 0 3px 0 #9EE0B1;
+}
+
+.wb-bank {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin: 2px 0;
+}
+.wb-tile {
+  width: 50px;
+  height: 54px;
+  border-radius: 16px;
+  border: 2.5px solid #4285F4;
+  background: #EEF5FF;
+  color: #174EA6;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #B6D0FA;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+.wb-tile:active { transform: translateY(2px); box-shadow: 0 2px 0 #B6D0FA; }
+.wb-tile.used {
+  opacity: 0.25;
+  cursor: default;
+  box-shadow: none;
+  transform: translateY(2px);
+}
+
+.wb-feedback {
+  width: 100%;
+  border-radius: 14px;
+  padding: 8px 12px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  background: #FFF6E3;
+  color: var(--muted);
+}
+.wb-feedback.ok {
+  background: #EAF8EE;
+  color: #1F7A3E;
+}
+.wb-feedback.warn {
+  background: #FFF1D6;
+  color: #9A5B00;
+}
+
+.wb-actions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  justify-content: center;
+}
+.wb-actions .btn-write-soft,
+.wb-actions .btn-write-done {
+  flex: 1;
+  max-width: 190px;
+}
+
+@media (min-width: 760px) {
+  .wb-slot { width: 58px; height: 64px; font-size: 1.8rem; }
+  .wb-tile { width: 60px; height: 64px; font-size: 1.85rem; }
+  .wb-emoji { font-size: 4.4rem; }
+}

@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Calistung TK" />
-  <link rel="manifest" href="./manifest.webmanifest?v=15" />
+  <link rel="manifest" href="./manifest.webmanifest?v=16" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <!-- Google tag (gtag.js) -->
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <!-- Soft sky background -->
@@ -190,6 +190,16 @@
                 <div class="level-meta meta-new">Level 4 · Baca <span class="level-lock-badge">🔒 Masuk Google</span></div>
                 <div class="level-name">Baca Kata Utuh</div>
                 <div class="level-sub">Cocokkan gambar dengan kata (BO-LA)</div>
+              </div>
+              <span class="level-arrow" aria-hidden="true">›</span>
+            </button>
+
+            <button class="level-item" id="btn-open-wordbuilder" data-requires-auth="true" type="button" role="listitem">
+              <div class="level-icon icon-amber" aria-hidden="true">🔤</div>
+              <div class="level-info">
+                <div class="level-meta meta-new">Level 12 · Baru! <span class="level-lock-badge">🔒 Masuk Google</span></div>
+                <div class="level-name">Susun Kata Sehari-hari</div>
+                <div class="level-sub">Susun huruf jadi kata hewan, buah &amp; tanaman</div>
               </div>
               <span class="level-arrow" aria-hidden="true">›</span>
             </button>
@@ -772,6 +782,52 @@
           <div id="recap-activity-list" class="recap-activity-list"></div>
         </div>
       </section>
+
+      <!-- SCREEN 9: LEVEL 12 SUSUN KATA SEHARI-HARI -->
+      <section id="screen-wordbuilder" class="screen screen-wb-fit" aria-labelledby="wb-heading">
+        <div class="hud-row">
+          <button id="btn-wb-back" class="hud-back" type="button" aria-label="Kembali ke beranda">←</button>
+          <div class="progress-bar-wrap">
+            <div class="progress-meta">
+              <span id="wb-heading" class="hud-mode">Level 12 · Susun Kata</span>
+              <span id="wb-counter" class="hud-count">1 / 8</span>
+            </div>
+          </div>
+          <div class="hud-score" aria-label="Skor bintang">
+            <span>⭐</span>
+            <span id="wb-score">0</span>
+          </div>
+        </div>
+
+        <div class="wb-cat-row" role="tablist" aria-label="Kategori kata sehari-hari">
+          <button class="wb-cat-chip active" data-wb-cat="all" type="button">✨ Semua</button>
+          <button class="wb-cat-chip" data-wb-cat="hewan" type="button">🐾 Hewan</button>
+          <button class="wb-cat-chip" data-wb-cat="buah" type="button">🍓 Buah</button>
+          <button class="wb-cat-chip" data-wb-cat="tanaman" type="button">🌿 Tanaman</button>
+          <button class="wb-cat-chip" data-wb-cat="benda" type="button">🏠 Benda</button>
+        </div>
+
+        <div class="wb-card">
+          <div class="wb-visual-head">
+            <div id="wb-emoji" class="wb-emoji" aria-hidden="true">🐄</div>
+            <div class="wb-meta-col">
+              <span id="wb-cat-tag" class="wb-cat-tag">Hewan</span>
+              <div id="wb-hint-text" class="wb-hint-text">Hewan yang menghasilkan susu</div>
+            </div>
+            <button id="btn-wb-speak" class="btn-speak-circle-sm" type="button" aria-label="Dengar kata">🔊</button>
+          </div>
+
+          <div id="wb-slots" class="wb-slots" aria-label="Kotak susunan huruf"></div>
+          <div id="wb-bank" class="wb-bank" aria-label="Pilihan huruf acak"></div>
+          <div id="wb-feedback" class="wb-feedback" role="status">Ketuk huruf di bawah untuk menyusun kata!</div>
+
+          <div class="wb-actions">
+            <button id="btn-wb-reset" class="btn-write-soft" type="button">↺ Ulang</button>
+            <button id="btn-wb-hint" class="btn-write-soft" type="button">💡 Petunjuk</button>
+            <button id="btn-wb-next" class="btn-write-done hidden" type="button">Kata Berikutnya →</button>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- Login Gate Modal for Level 4-10 -->
@@ -861,10 +917,11 @@
     </nav>
   </div>
 
-  <script src="app.js?v=15"></script>
-  <script src="coloring.js?v=15"></script>
-  <script src="avatar.js?v=15"></script>
-  <script src="hijaiyah.js?v=15"></script>
-  <script type="module" src="firebase-auth-recap.js?v=15"></script>
+  <script src="app.js?v=16"></script>
+  <script src="coloring.js?v=16"></script>
+  <script src="avatar.js?v=16"></script>
+  <script src="hijaiyah.js?v=16"></script>
+  <script src="wordbuilder.js?v=16"></script>
+  <script type="module" src="firebase-auth-recap.js?v=16"></script>
 </body>
 </html>

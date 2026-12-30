@@ -28,6 +28,7 @@ const ALLOWED_FILES = new Set([
   'coloring.js',
   'avatar.js',
   'hijaiyah.js',
+  'wordbuilder.js',
   'firebase-auth-recap.js',
   'firebase-applet-config.json',
   'manifest.webmanifest',

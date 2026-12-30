@@ -215,7 +215,7 @@ async function recordActivity(entry) {
   await ensureFirebase();
   if (!currentUser || !db) return;
 
-  const cleanLevel = Math.max(1, Math.min(10, Number(entry.level) || 1));
+  const cleanLevel = Math.max(1, Math.min(20, Number(entry.level) || 1));
   const cleanMode = String(entry.mode || 'game').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40) || 'game';
   const cleanTitle = String(entry.title || 'Aktivitas Calistung').slice(0, 80);
   const validCats = ['baca', 'hitung', 'tulis', 'warna'];
